@@ -19,8 +19,9 @@ Décidé avec l'utilisateur le 2026-12-14.
 - **7 Wonders Duel** : base + Pantheon + Agora. Promos exclues. Livrets FR officiels en texte (rprod.com).
 - **Gwent** : « GWENT : Le Jeu de Cartes Légendaire », édition Gigamic / No Loading Games.
   - Aucune Extension. Les modes de jeu sont des **Variantes** (nouveau terme dans CONTEXT.md).
-  - Livret fourni par l'utilisateur : https://lodysseedescoccinelles.com/wp-content/uploads/2025/10/Gwent-rulebookQwent-gameModes.pdf
-  - Le site bloque les téléchargements automatisés (o2switch « badbots », 403). Couche texte non vérifiée : l'utilisateur doit déposer le fichier à la main.
+  - Livret fourni par l'utilisateur : https://lodysseedescoccinelles.com/wp-content/uploads/2025/10/Gwent-rulebookQwent-gameModes.pdf. Ce site bloquait les téléchargements automatisés (o2switch « badbots », 403).
+  - **Mise à jour du 2026-12-14** : les deux PDF Gigamic (Règles, 12 p. ; Modes de jeu, 8 p.) se téléchargent directement. Ils sont embarqués dans `games/gwent/rulebooks/` (`rules.pdf`, `game-modes.pdf`), en tant que copie de l'éditeur. Le PDF combiné de 20 pages n'est pas retenu.
+  - **Couche texte vérifiée : aucune**. `pdftotext` sort 0 mot et `pdffonts` ne liste aucune police, pour les deux PDF Gigamic comme pour le PDF combiné. Ce sont des scans d'images : la politique « Scan sans texte » ci-dessous s'applique.
 - **Parks** : édition anglaise 2019, donc 1re édition VO.
   - Le PDF Keymaster actuel est celui de la 2e édition : il ne correspond pas.
   - Le livret VO 1re édition est à retrouver quand Parks sera ajouté (hors pilote).
