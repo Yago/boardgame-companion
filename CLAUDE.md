@@ -1,0 +1,55 @@
+# Boardgame Companion
+
+A French, mobile-first, offline PWA that helps people get back into a board game at the table: rules (Summary and full rules), a symbol reference, rules videos, the rulebook, and per-game tools. Pilot games: 7 Wonders Duel, then Gwent added only through skills.
+
+Read before working on an area:
+
+- `CONTEXT.md`: the domain glossary (Jeu, Partie, Synthèse, Bloc…) with each term's English code name. Use these terms, not their _Avoid_ synonyms.
+- `docs/README.md`, then the ADRs in `docs/adr/` that the area depends on. They are the decisions; don't contradict one without saying so.
+- Issues live on GitHub (labels `afk`/`hitl`, native "blocked by" dependencies). There is no local ticket list.
+
+## Layout
+
+Bun + Turborepo monorepo:
+
+- `apps/web/`: the Vite + React SPA.
+- `packages/ui/`: shared shadcn components (`src/components/`) and the Tailwind v4 theme (`src/styles/globals.css`).
+- `factory/`: the software factory (see below). Not app code.
+
+## Conventions
+
+- Code in English: identifiers, components, folders, URLs. UI text and content in French.
+- Commits: Gitmoji, then a short French description (`✨ ajouter la recherche plein écran`).
+- Format only the files you changed: `bunx prettier --write <files>` (`bun run format` rewrites every file).
+
+## Setup
+
+A fresh checkout or worktree needs `bun install` (Bun 1.4+). There are no env files.
+
+## Dev server
+
+`cd apps/web && bun run dev --port <port> --strictPort --bypass-lock`
+
+`--bypass-lock` lets two dev servers run from the same checkout (Vite 8 otherwise allows one per project). Stop only the server you started: `kill $(lsof -tiTCP:<port> -sTCP:LISTEN)`.
+
+## Validation
+
+`bash factory/checks.sh` runs everything the factory's gate runs, in this order:
+
+```bash
+bun install --frozen-lockfile
+bun run lint
+bun run typecheck
+bun run test     # turbo: every workspace's `test` script
+bun run build
+```
+
+A package gets its tests into the gate by having a `test` script; never edit `factory/checks.sh` for that.
+
+## Software factory
+
+`/factory run` builds every open GitHub issue labeled `factory` through intake → spec → build → gate → review → approve, one PR per issue. Issues with an open "blocked by" dependency wait until their blockers are closed. State is in `factory/jobs/` (gitignored); `factory/bin/job` is its only writer. Checks: `factory/checks.sh`. Dashboard: `factory/bin/dashboard`, then open http://localhost:8000/dashboard.html.
+
+The scripts in `factory/bin/` are Bun ports of the zazencodes reference (software-factory-claude-code-v2); their logic and tests are in `factory/src/` and `factory/test/`. `factory/`, `.claude/agents/` and `.claude/skills/factory/` are protected paths: no factory job may change them.
+
+Each job works in its own git worktree, a full checkout of the repo at `.worktrees/<job-id>` (gitignored). A tool run from the repo root that doesn't read `.gitignore` sees those copies too; exclude `.worktrees/` in its config.

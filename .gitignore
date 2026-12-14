@@ -31,3 +31,7 @@ dist-ssr
 
 # typescript
 *.tsbuildinfo
+
+# software factory: runtime state and job worktrees
+/factory/jobs/
+/.worktrees/
