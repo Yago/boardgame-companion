@@ -1,9 +1,18 @@
 // The deterministic gate: does the job's branch pass the repo's checks?
 // Bun port of the reference factory/bin/gate (Python).
-import { readFileSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
-import { join } from "node:path";
-import { type Config, REPO, type Runner, fnmatch, loadConfig, realRunner } from "./common.ts";
+import { readFileSync, writeFileSync } from "node:fs"
+import { homedir } from "node:os"
+import { join } from "node:path"
+import {
+  type Config,
+  REPO,
+  type Runner,
+  exitWith,
+  fnmatch,
+  loadConfig,
+  readJob,
+  realRunner,
+} from "./common.ts"
 
 export const USAGE = `The deterministic gate: does the job's branch pass the repo's checks?
 
@@ -15,73 +24,94 @@ Usage:
 The gate runs the main checkout's factory/checks.sh inside the job's worktree,
 so a branch can't change the checks it is judged by. It also fails when the
 branch modifies or deletes a file matching config.json \`protected_paths\`
-(fnmatch patterns, where \`*\` also matches \`/\`). Adding new files is fine.`;
+(fnmatch patterns, where \`*\` also matches \`/\`). Adding new files is fine.`
 
-const TAIL = 80;
+const TAIL = 80
 
-class GateError extends Error {}
+/** A refusal of the gate itself (bad usage, git failing); exits 2 like the reference's die(). */
+export class GateError extends Error {}
 
 /** Existing files under protected_paths that a `git diff --name-status` modified or deleted. */
-export function protectedChanges(nameStatus: string, patterns: string[]): string[] {
-  const hits: string[] = [];
+export function protectedChanges(
+  nameStatus: string,
+  patterns: string[]
+): string[] {
+  const hits: string[] = []
   for (const line of nameStatus.split("\n")) {
-    if (!line.trim()) continue;
-    const [status, ...paths] = line.split("\t");
-    if (status!.startsWith("A")) continue;
-    const old = paths[0]!; // for renames and copies, the original path
-    if (patterns.some((p) => fnmatch(old, p))) hits.push(`${status![0]} ${old}`);
+    if (!line.trim()) continue
+    const [status, ...paths] = line.split("\t")
+    if (status!.startsWith("A")) continue
+    const old = paths[0]! // for renames and copies, the original path
+    if (patterns.some((p) => fnmatch(old, p))) hits.push(`${status![0]} ${old}`)
   }
-  return hits;
+  return hits
 }
 
 /** The last n lines of a log, after trimming trailing whitespace. */
 export function tail(log: string, n: number): string {
-  return log.trimEnd().split(/\r?\n/).slice(-n).join("\n");
+  return log.trimEnd().split(/\r?\n/).slice(-n).join("\n")
 }
 
 export class Gate {
-  readonly factory: string;
-  readonly config: Config;
-  readonly run: Runner;
-  readonly checks: string;
+  readonly factory: string
+  readonly config: Config
+  readonly run: Runner
+  readonly checks: string
 
   constructor(opts: { repo?: string; config?: Config; run?: Runner } = {}) {
-    this.factory = join(opts.repo ?? REPO, "factory");
-    this.config = opts.config ?? loadConfig(this.factory);
-    this.run = opts.run ?? realRunner;
-    this.checks = join(this.factory, "checks.sh");
+    this.factory = join(opts.repo ?? REPO, "factory")
+    this.config = opts.config ?? loadConfig(this.factory)
+    this.run = opts.run ?? realRunner
+    this.checks = join(this.factory, "checks.sh")
   }
 
   git(worktree: string, ...args: string[]): string {
-    const res = this.run(["git", ...args], { cwd: worktree });
-    if (res.code !== 0) throw new GateError(`\`git ${args.join(" ")}\` failed: ${res.stderr.trim()}`);
-    return res.stdout;
+    const res = this.run(["git", ...args], { cwd: worktree })
+    if (res.code !== 0)
+      throw new GateError(
+        `\`git ${args.join(" ")}\` failed: ${res.stderr.trim()}`
+      )
+    return res.stdout
   }
 
   runChecks(worktree: string) {
-    const start = performance.now();
-    const res = this.run(["bash", this.checks], { cwd: worktree });
-    return { code: res.code, log: res.stdout + res.stderr, seconds: Math.floor((performance.now() - start) / 1000) };
+    const start = performance.now()
+    const res = this.run(["bash", this.checks], { cwd: worktree })
+    return {
+      code: res.code,
+      log: res.stdout + res.stderr,
+      seconds: Math.floor((performance.now() - start) / 1000),
+    }
   }
 
   /** Write round-N/checks.md (or merge-checks.md) and return the verdict. */
-  gate(jobId: string, merge: boolean): { verdict: "PASS" | "FAIL"; line: string } {
-    const job = JSON.parse(readFileSync(join(this.factory, "jobs", jobId, "job.json"), "utf8"));
-    const worktree: string = job.worktree;
-    if (job.round < 1) throw new GateError(`${jobId} hasn't started a build round`);
-    const roundDir = join(this.factory, "jobs", jobId, `round-${job.round}`);
-    const commit = this.git(worktree, "rev-parse", "HEAD").trim();
-    const diff = this.git(worktree, "diff", "--name-status", `origin/${this.config.base_branch}...HEAD`);
-    const prot = protectedChanges(diff, this.config.protected_paths);
-    const { code, log, seconds } = this.runChecks(worktree);
-    const verdict = code === 0 && !prot.length ? "PASS" : "FAIL";
-    const name = merge ? "merge-checks" : "checks";
-    writeFileSync(join(roundDir, `${name}.log`), log);
+  gate(
+    jobId: string,
+    merge: boolean
+  ): { verdict: "PASS" | "FAIL"; line: string } {
+    const job = readJob(this.factory, jobId)
+    const worktree = job.worktree
+    if (job.round < 1)
+      throw new GateError(`${jobId} hasn't started a build round`)
+    const roundDir = join(this.factory, "jobs", jobId, `round-${job.round}`)
+    const commit = this.git(worktree, "rev-parse", "HEAD").trim()
+    const diff = this.git(
+      worktree,
+      "diff",
+      "--name-status",
+      `origin/${this.config.base_branch}...HEAD`
+    )
+    const prot = protectedChanges(diff, this.config.protected_paths)
+    const { code, log, seconds } = this.runChecks(worktree)
+    const verdict = code === 0 && !prot.length ? "PASS" : "FAIL"
+    const name = merge ? "merge-checks" : "checks"
+    writeFileSync(join(roundDir, `${name}.log`), log)
     const summary = [
       `checks.sh ${code === 0 ? "passed" : `failed with exit ${code}`} in ${seconds}s`,
       `Protected paths: ${prot.length ? "changed: " + prot.join(", ") : "none changed"}`,
-      `Commit ${commit.slice(0, 7)}` + (merge ? ", synced with the latest main before merging" : ""),
-    ];
+      `Commit ${commit.slice(0, 7)}` +
+        (merge ? ", synced with the latest main before merging" : ""),
+    ]
     writeFileSync(
       join(roundDir, `${name}.md`),
       `GATE: ${verdict}\nCOMMIT: ${commit}\n\n` +
@@ -89,54 +119,61 @@ export class Gate {
         summary.map((s) => `- ${s}`).join("\n") +
         "\n\n## Protected paths\n" +
         (prot.length ? prot.map((p) => `- ${p}`).join("\n") : "None changed.") +
-        `\n\n## checks.sh\nExit ${code} in ${seconds}s. Last ${TAIL} lines of ${name}.log:\n\n\`\`\`\n${tail(log, TAIL)}\n\`\`\`\n`,
-    );
+        `\n\n## checks.sh\nExit ${code} in ${seconds}s. Last ${TAIL} lines of ${name}.log:\n\n\`\`\`\n${tail(log, TAIL)}\n\`\`\`\n`
+    )
     const line =
       `GATE: ${verdict} (${jobId} round ${job.round}, checks.sh exit ${code} in ${seconds}s` +
       (prot.length ? `, protected paths changed: ${prot.join(", ")}` : "") +
-      ")";
-    return { verdict, line };
+      ")"
+    return { verdict, line }
   }
 
   /** Builder Stop hook: one nudge per stop when checks.sh fails. Returns the exit code. */
   hook(eventJson: string, err: (s: string) => void): number {
-    const event = JSON.parse(eventJson);
-    if (event.stop_hook_active) return 0; // one nudge per stop; the gate decides
-    const path = String(event.agent_transcript_path).replace(/^~(?=\/)/, homedir());
-    const content = JSON.parse(readFileSync(path, "utf8").split("\n", 1)[0]!).message.content;
+    const event = JSON.parse(eventJson)
+    if (event.stop_hook_active) return 0 // one nudge per stop; the gate decides
+    const path = String(event.agent_transcript_path).replace(
+      /^~(?=\/)/,
+      homedir()
+    )
+    const content = JSON.parse(readFileSync(path, "utf8").split("\n", 1)[0]!)
+      .message.content
     const prompt: string =
-      typeof content === "string" ? content : content.map((b: { text?: string }) => b.text ?? "").join(" ");
-    const jobId = prompt.split("Job: ").slice(1).join("Job: ").split(".", 1)[0]!;
-    const job = JSON.parse(readFileSync(join(this.factory, "jobs", jobId, "job.json"), "utf8"));
-    const { code, log } = this.runChecks(job.worktree);
-    if (code === 0) return 0;
+      typeof content === "string"
+        ? content
+        : content.map((b: { text?: string }) => b.text ?? "").join(" ")
+    const jobId = prompt.split("Job: ").slice(1).join("Job: ").split(".", 1)[0]!
+    const { code, log } = this.runChecks(readJob(this.factory, jobId).worktree)
+    if (code === 0) return 0
     err(
       `factory/checks.sh fails in your worktree (exit ${code}). The gate will reject this ` +
-        `build. Fix it, or write STATUS: BLOCKED in build.md if you can't.\n\n${tail(log, 40)}`,
-    );
-    return 2;
+        `build. Fix it, or write STATUS: BLOCKED in build.md if you can't.\n\n${tail(log, 40)}`
+    )
+    return 2
   }
 }
 
+/**
+ * Exit codes follow the reference: 0 PASS, 1 FAIL, 2 for the gate's own
+ * refusals. Anything unexpected is thrown, so Bun exits 1; for the --hook that
+ * means a crash never blocks the builder's Stop.
+ */
 export function cli(argv: string[]) {
-  const fatal = (msg: string): never => {
-    console.error(`gate: ${msg}`);
-    process.exit(2);
-  };
+  const [first, flag] = argv
   try {
-    const gate = new Gate();
-    if (argv.length === 1 && argv[0] === "--hook") {
-      process.exit(gate.hook(readFileSync(0, "utf8"), (s) => console.error(s)));
-    } else if (argv.length === 1 && !argv[0]!.startsWith("-")) {
-      const { verdict, line } = gate.gate(argv[0]!, false);
-      console.log(line);
-      process.exit(verdict === "PASS" ? 0 : 1);
-    } else if (argv.length === 2 && argv[1] === "--merge") {
-      const { verdict, line } = gate.gate(argv[0]!, true);
-      console.log(line);
-      process.exit(verdict === "PASS" ? 0 : 1);
-    } else fatal(USAGE);
+    const gate = new Gate()
+    if (argv.length === 1 && first === "--hook") {
+      process.exit(gate.hook(readFileSync(0, "utf8"), (s) => console.error(s)))
+    }
+    const merge = argv.length === 2 && flag === "--merge"
+    if (!first || first.startsWith("-") || !(argv.length === 1 || merge)) {
+      exitWith("gate", USAGE, 2)
+    }
+    const { verdict, line } = gate.gate(first, merge)
+    console.log(line)
+    process.exit(verdict === "PASS" ? 0 : 1)
   } catch (e) {
-    fatal(e instanceof Error ? e.message : String(e));
+    if (!(e instanceof GateError)) throw e
+    exitWith("gate", e.message, 2)
   }
 }

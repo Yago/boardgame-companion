@@ -3,5 +3,6 @@ node_modules/
 .turbo/
 coverage/
 pnpm-lock.yaml
-.pnpm-store/.worktrees/
+.pnpm-store/
+.worktrees/
 factory/jobs/

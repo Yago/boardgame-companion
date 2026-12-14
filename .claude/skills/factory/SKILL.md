@@ -83,8 +83,9 @@ Job: <id>. Job folder: <repo>/factory/jobs/<id>/. Main checkout: <repo>. Worktre
 the job's cost is found by that string.
 
 Agents that open pages get ports. With `n` the job number (`004` → 4), the
-builder gets `5100 + 10n`, `reviewer-ux` `5101 + 10n` and `reviewer-ui`
-`5102 + 10n` (`ports` in `config.json`).
+builder gets `5200 + 10n`, `reviewer-ux` `5201 + 10n` and `reviewer-ui`
+`5202 + 10n` (`ports` in `config.json`; `base` moved from 5100 to 5200 because
+Vite's default dev port, 5173, is in 5100–5199).
 
 Name the builder `builder-<id>`. Resume it with `SendMessage` to that name
 when this session spawned it; otherwise spawn a new `builder` with that name.
@@ -234,7 +235,7 @@ new feature, ask.
   new number:
 
   ```bash
-  gh issue create --label factory --title "<short imperative title>" --body "<the feature, verbatim>"
+  gh issue create --label factory --title "<short imperative title, in French>" --body "<the feature, verbatim>"
   ```
 
 ## Guardrails
