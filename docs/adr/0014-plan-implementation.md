@@ -13,7 +13,7 @@ Dans quel ordre et en quels tickets d'exécution découper le pilote ? Socle de 
 
 ## Answer
 
-Découpage en **tranche verticale d'abord**, puis tranches qui l'élargissent. Les 18 tickets d'exécution vivent dans une liste locale séparée : [docs/issues/](../issues/README.md).
+Découpage en **tranche verticale d'abord**, puis tranches qui l'élargissent. Les 18 tickets d'exécution sont des [issues GitHub](https://github.com/Yago/boardgame-companion/issues) (#1 à #18), reliées par leurs dépendances « blocked by ».
 
 - **Ordre** : préparation (Livrets, scan Gwent, projet Vercel) → tranche verticale (un Bloc de 7WD de bout en bout, déployé) → identité « Étagère » et navigation → **règles d'abord** (contenu de base par Section, Référence et Symboles, recherche) → Partie et Extensions → contenu Pantheon + Agora → Outils Points et Coûts → Vidéo et Livret → hors-ligne → mode sombre → bilan 7WD → skills (deux parties) → Gwent via `add-game`.
 - **Contenu 7WD** : rédigé depuis les Livrets FR (Règles complètes puis Synthèse). Pour chaque Section, une liste d'écarts avec l'ancienne app est tranchée par le Livret, les ambiguïtés étant soumises à l'utilisateur. L'ancienne app est un filet, jamais une source.

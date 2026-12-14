@@ -19,7 +19,7 @@ Une spec prête à implémenter (architecture, modèle de contenu, squelette d'o
 - Ancienne app de référence : https://github.com/Yago/7-wonders-duel-guide (Next 13, contenu markdown + i18next, outils `costs` et `points`, extensions Pantheon/Agora mélangées au jeu de base).
 - Skills à consulter à chaque session : grilling, domain-modeling.
 - Nomenclature du code **en anglais** (identifiants, composants, dossiers, URLs). Interface et contenu en français. Correspondance FR → EN dans CONTEXT.md.
-- Organisation : décisions dans [adr/](adr/) (front matter `status`, `date`, `type`, `depends_on`), tickets d'exécution du pilote dans [issues/](issues/README.md), rapports de recherche dans [research/](research/), glossaire dans [CONTEXT.md](../CONTEXT.md). Pas de remote git.
+- Organisation : décisions dans [adr/](adr/) (front matter `status`, `date`, `type`, `depends_on`), tickets d'exécution du pilote en [issues GitHub](https://github.com/Yago/boardgame-companion/issues) (labels `afk`/`hitl`, dépendances « blocked by » natives), rapports de recherche dans [research/](research/), glossaire dans [CONTEXT.md](../CONTEXT.md). Dépôt : https://github.com/Yago/boardgame-companion (public).
 
 ## Decisions so far
 
@@ -49,11 +49,11 @@ Une spec prête à implémenter (architecture, modèle de contenu, squelette d'o
 
 - [Stratégie de tests](adr/0013-strategie-tests.md) : Vitest sur les calculs purs des Outils (cas du Livret, sinon cas construits relus), le contrôleur de contenu (fixtures) et le magasin de Partie (état versionné par Outil, remis à zéro si écart) ; fumée Playwright locale sur tous les Jeux du registre, hors-ligne compris ; build Vercel = typecheck + contrôle + unitaires.
 
-- [Plan d'implémentation du pilote](adr/0014-plan-implementation.md) : tranche verticale puis règles d'abord, Outils, hors-ligne, bilan 7WD, skills, Gwent ; 18 tickets d'exécution dans [issues/](issues/README.md).
+- [Plan d'implémentation du pilote](adr/0014-plan-implementation.md) : tranche verticale puis règles d'abord, Outils, hors-ligne, bilan 7WD, skills, Gwent ; 18 tickets d'exécution en [issues GitHub](https://github.com/Yago/boardgame-companion/issues).
 
 ## Not yet specified
 
-Rien : tout est décidé. L'exécution est suivie dans [issues/](issues/README.md).
+Rien : tout est décidé. L'exécution est suivie dans les [issues GitHub](https://github.com/Yago/boardgame-companion/issues) ; la software factory (`/factory run`) prend les issues `factory` dont les bloqueurs sont fermés.
 
 ## Out of scope
 
