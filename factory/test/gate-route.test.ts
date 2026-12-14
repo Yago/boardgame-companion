@@ -1,0 +1,101 @@
+import { describe, expect, test } from "bun:test";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fnmatch } from "../src/common.ts";
+import { Gate, protectedChanges } from "../src/gate.ts";
+import { routeReviewers } from "../src/route.ts";
+import { CONFIG, FakeRunner } from "./helpers.ts";
+
+describe("fnmatch", () => {
+  test("behaves like Python's fnmatchcase", () => {
+    expect(fnmatch("factory/bin/job", "factory/*")).toBe(true); // * crosses /
+    expect(fnmatch("factory/checks.sh", "factory/checks.sh")).toBe(true);
+    expect(fnmatch("factory.json", "factory/*")).toBe(false);
+    expect(fnmatch(".claude/agents/builder.md", ".claude/agents/*")).toBe(true);
+    expect(fnmatch("a.ts", "?.ts")).toBe(true);
+    expect(fnmatch("b.ts", "[!a].ts")).toBe(true);
+    expect(fnmatch("a.ts", "[!a].ts")).toBe(false);
+    expect(fnmatch("a+b", "a+b")).toBe(true);
+  });
+});
+
+describe("protectedChanges", () => {
+  test("flags modified, deleted and renamed protected files, never added ones", () => {
+    const diff = [
+      "M\tfactory/checks.sh",
+      "A\tfactory/new-file.ts",
+      "D\t.claude/agents/approver.md",
+      "R087\tfactory/bin/job\tfactory/bin/job2",
+      "M\tapps/web/src/App.tsx",
+    ].join("\n");
+    expect(protectedChanges(diff, CONFIG.protected_paths)).toEqual([
+      "M factory/checks.sh",
+      "D .claude/agents/approver.md",
+      "R factory/bin/job",
+    ]);
+  });
+});
+
+describe("gate", () => {
+  const setupGate = (checksExit: number, diff = "M\tapps/web/src/App.tsx\n") => {
+    const repo = mkdtempSync(join(tmpdir(), "gate-test-"));
+    const jobDir = join(repo, "factory", "jobs", "001-x");
+    mkdirSync(join(jobDir, "round-2"), { recursive: true });
+    writeFileSync(join(jobDir, "job.json"), JSON.stringify({ id: "001-x", round: 2, worktree: "/wt" }));
+    const fake = new FakeRunner()
+      .on("git rev-parse HEAD", { stdout: "abcdef1234\n" })
+      .on("git diff --name-status origin/main...HEAD", { stdout: diff })
+      .on("bash", { code: checksExit, stdout: "lint ok\n", stderr: checksExit ? "test failed\n" : "" });
+    return { gate: new Gate({ repo, config: CONFIG, run: fake.runner }), jobDir, fake };
+  };
+
+  test("PASS writes checks.md for the commit", () => {
+    const { gate, jobDir, fake } = setupGate(0);
+    const res = gate.gate("001-x", false);
+    expect(res.verdict).toBe("PASS");
+    expect(res.line).toMatch(/^GATE: PASS \(001-x round 2, checks.sh exit 0 in \d+s\)$/);
+    const md = readFileSync(join(jobDir, "round-2", "checks.md"), "utf8");
+    expect(md.startsWith("GATE: PASS\nCOMMIT: abcdef1234\n\n## Summary\n")).toBe(true);
+    expect(readFileSync(join(jobDir, "round-2", "checks.log"), "utf8")).toBe("lint ok\n");
+    expect(fake.calls.find((c) => c.startsWith("bash"))).toEndWith("factory/checks.sh");
+  });
+
+  test("a failing checks.sh or a protected change fails, as merge-checks with --merge", () => {
+    expect(setupGate(1).gate.gate("001-x", false).verdict).toBe("FAIL");
+    const { gate, jobDir } = setupGate(0, "M\tfactory/config.json\n");
+    const res = gate.gate("001-x", true);
+    expect(res.verdict).toBe("FAIL");
+    expect(res.line).toContain("protected paths changed: M factory/config.json");
+    expect(readFileSync(join(jobDir, "round-2", "merge-checks.md"), "utf8")).toContain(
+      "synced with the latest main before merging",
+    );
+  });
+
+  test("the hook nudges the builder once when checks fail", () => {
+    const { gate, jobDir } = setupGate(1);
+    const transcript = join(jobDir, "transcript.jsonl");
+    writeFileSync(transcript, JSON.stringify({ message: { content: [{ type: "text", text: "Job: 001-x. Job folder: …" }] } }) + "\n");
+    const errs: string[] = [];
+    expect(gate.hook(JSON.stringify({ agent_transcript_path: transcript }), (e) => errs.push(e))).toBe(2);
+    expect(errs[0]).toContain("factory/checks.sh fails in your worktree (exit 1)");
+    expect(gate.hook(JSON.stringify({ agent_transcript_path: transcript, stop_hook_active: true }), () => {})).toBe(0);
+  });
+});
+
+describe("route", () => {
+  test("adds surface reviewers to the risk's reviewers", () => {
+    expect(routeReviewers({ risk: "low", surfaces: [] }, CONFIG)).toEqual({ code: "haiku" });
+    expect(routeReviewers({ risk: "medium", surfaces: ["ui", "security"] }, CONFIG)).toEqual({
+      code: "sonnet",
+      ux: "sonnet",
+      ui: "haiku",
+      security: "opus",
+    });
+  });
+
+  test("refuses unknown risks and surfaces", () => {
+    expect(() => routeReviewers({ risk: "huge", surfaces: [] }, CONFIG)).toThrow("risk 'huge' isn't in config.json routing");
+    expect(() => routeReviewers({ risk: "low", surfaces: ["db"] }, CONFIG)).toThrow("surface 'db' isn't in");
+  });
+});
