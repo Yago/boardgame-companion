@@ -50,7 +50,9 @@ For ACCEPT, rate:
   money, auth, migrations, concurrency, or anything hard to undo).
 - **Surfaces**: `ui` if a user will see the change on a page or screen,
   `security` if it touches auth, permissions, user input reaching queries,
-  shells or HTML, secrets, or payments. Both, or `none`.
+  shells or HTML, secrets, or payments, `content` if it adds or changes rules
+  content (Synthèse, Règles complètes, Référence) taken from a Livret. Any
+  combination, or `none`.
 
 ## Language
 
@@ -64,7 +66,7 @@ identifiers: the factory's scripts and the dashboard parse them.
 ```markdown
 DECISION: ACCEPT | NEEDS-INFO | REJECT
 RISK: low | medium | high
-SURFACES: ui, security | ui | security | none
+SURFACES: <comma-separated: ui, security, content> | none
 RESCOPED: yes | no
 
 ## Summary

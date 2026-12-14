@@ -89,6 +89,11 @@ Only when you escalate: the exact decision or check you need from them, and the
 files to look at.
 ```
 
+When the job has a `review-content.md`, escalate rules content even if every
+review passed, and copy that review's Findings, Coverage and Built cases under
+`## For the human`: the human checks the content from that report, so it has to
+be on the PR.
+
 `## Summary` comes right after the header: 3 to 5 short bullets a human can
 skim on the dashboard. The detail goes in the sections below it.
 
