@@ -1,0 +1,52 @@
+---
+status: accepted
+date: 2026-12-14
+type: grilling
+depends_on: [0003-pipeline-extraction, 0005-squelette-onglets, 0006-choix-stack]
+---
+
+# Modèle de contenu d'un Jeu
+
+## Question
+
+Comment est stocké et structuré le contenu d'un Jeu : format source, lien entre Synthèse, Règles complètes et onglet de référence (symboles), insertion des Extensions et des Variantes (sections ajoutées ou modifiées), visuels, Livret embarqué (avec provenance, éventuellement en VO), chapitres de Vidéo de règles et indexation pour la recherche ?
+
+## Answer
+
+Décidé avec l'utilisateur le 2026-12-14. Nouveaux termes dans CONTEXT.md : **Fiche**, **Symbole**. La Section **Aperçu** est ajoutée.
+
+**Structure d'un package de jeu**
+```
+games/<slug>/
+  game.ts                 manifeste typé par game-kit
+  rules/<section>.mdx    une Section = un fichier MDX
+  reference/<category>.yaml   Fiches, validées par Zod
+  assets/                 visuels WebP optimisés à l'extraction (Vite ne fait que copier)
+  rulebooks/              un PDF par boîte (base + chaque Extension)
+  tools/                  Outils React
+```
+
+**Règles**
+- **Sections communes**, dans cet ordre : `overview` (Aperçu : but du jeu, matériel, vue d'ensemble), `setup`, `turn`, `end`. Les Sections propres à un jeu sont déclarées dans `game.ts`.
+- **Bloc** : `<Block id="…" page={N} expansion="…" | variant="…" rulebook="…">` contient `<Summary>…</Summary>` puis le texte des Règles complètes. Les deux niveaux sont obligatoires.
+- **Extensions et Variantes** : elles n'ajoutent que des Blocs, jamais de remplacement. Une modification d'une règle de base devient un Bloc marqué, placé juste après le Bloc de base concerné.
+
+**Référence et Symboles**
+- **Fiche** (YAML) : `id`, `image`, `name`, `summary` (Synthèse), `details` (Règles complètes), `expansion` facultative.
+- `<Symbol id="…" />` affiche l'icône de la Fiche au fil du texte. Un tap ouvre la Fiche dans l'onglet Référence.
+
+**Manifeste `game.ts`**
+- Méta, Sections, Extensions, Variantes, Outils.
+- **Livrets** : un par boîte, avec fichier, langue et provenance. `page` vise par défaut le Livret de l'Extension du Bloc, sinon le Livret de base. `rulebook` force un autre Livret.
+- **Vidéos** : chapitres par vidéo (horodatage, libellé, Bloc lié facultatif). Le lien ▶ d'un Bloc en est dérivé.
+
+**Build**
+- **Contrôle de cohérence strict** : le build échoue si un id est en double, si un Symbole, une Extension ou une Variante cité n'existe pas, si un chapitre vise un Bloc inexistant, ou si un Bloc n'a pas ses deux niveaux.
+- **Index MiniSearch extrait au build** :
+  - une entrée par Bloc et par niveau, plus une par Fiche ;
+  - le nom du Symbole substitué à la balise ;
+  - l'Extension ou la Variante portée par chaque entrée, pour filtrer selon la Partie.
+
+Pas d'ADR : ces choix restent réversibles tant qu'il n'y a que deux jeux.
+
+> Noms passés en anglais le 2026-12-14 (règle « code en anglais » issue de [Contrat d'un Outil et de la Partie](0008-contrat-outil-partie.md)).

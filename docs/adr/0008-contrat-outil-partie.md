@@ -1,0 +1,39 @@
+---
+status: accepted
+date: 2026-12-14
+type: grilling
+depends_on: [0006-choix-stack]
+---
+
+# Contrat d'un Outil et de la Partie, et outils de 7WD
+
+## Question
+
+Comment un Outil sur mesure se branche sur l'app (enregistrement, lien avec les Extensions activées), comment la Partie est stockée localement et réinitialisée, et quels outils 7 Wonders Duel doit avoir (en partant des outils coûts et points de l'ancienne app) ?
+
+## Answer
+
+Décidé avec l'utilisateur le 2026-12-14. Règle transverse : **toute la nomenclature du code est en anglais**, URLs comprises (`/7-wonders-duel/rules/turn`). L'interface et le contenu restent en français. Les noms de code de chaque terme sont dans CONTEXT.md (Jeu → `Game`, Partie → `Session`, Outil → `Tool`, Joueur → `Player`…).
+
+**Déclaration d'un Outil**
+- Dans `game.ts` : `{ id, name /* libellé FR */, component, requires?: ExpansionId[] }`.
+- Le code vit dans `games/<slug>/tools/`.
+- Un Outil qui exige une Extension n'apparaît que si elle est active dans la Partie.
+
+**Contrat `game-kit`**
+- `useSession()` donne les Extensions et Variantes actives et les Joueurs de la Partie du jeu courant.
+- `useSessionToolState(initial)` donne un état propre à l'Outil, persisté automatiquement dans la Partie. L'Outil ne connaît pas le stockage.
+
+**Partie (`Session`)**
+- Une Partie en cours **par Jeu**, stockée en localStorage via zustand `persist`.
+- Demande `navigator.storage.persist()` au premier lancement.
+- Contenu : Extensions, Variantes, Joueurs (saisis une fois, partagés par les Outils), état de chaque Outil.
+- « Nouvelle partie » remet à zéro l'état des Outils. Elle garde les Extensions, les Variantes et les Joueurs.
+
+**Outils 7 Wonders Duel** : on porte les deux outils de l'ancienne app.
+- **Calculateur de points** : 10 catégories.
+  - Lignes Dieux (Pantheon) et Politiciens (Agora) affichées selon les Extensions actives.
+  - Noms issus des Joueurs de la Partie.
+- **Calculateur de coûts** : production de chaque joueur, ressources à prix fixe, ressources voulues, pièces.
+
+Corrections appliquées à [Modèle de contenu d'un Jeu](0007-modele-contenu.md) pour passer les noms en anglais.

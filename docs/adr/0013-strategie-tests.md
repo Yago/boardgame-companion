@@ -1,0 +1,42 @@
+---
+status: accepted
+date: 2026-12-14
+type: grilling
+depends_on: []
+---
+
+# Stratégie de tests
+
+## Question
+
+Que teste-t-on et avec quoi : la logique des Outils (calculs de points et de coûts), le contrôle de cohérence du contenu au build, la Partie persistée, la navigation et le hors-ligne de la PWA ? Quel niveau de tests est attendu des skills pour les Outils d'un nouveau Jeu ?
+
+## Answer
+
+Lanceur : **Vitest** (natif Vite) pour les tests unitaires, **Playwright** pour la fumée de bout en bout.
+
+**Outils**
+- Les calculs (points, coûts…) sont des fonctions pures, séparées de l'interface.
+- Tests unitaires Vitest dont les cas viennent des exemples chiffrés du Livret.
+- L'interface des Outils n'est pas testée.
+
+**Contrôle de cohérence du contenu**
+- Le contrôleur est testé sur des fixtures valides et cassées (Symbole inconnu, Bloc sans Synthèse, chapitre orphelin…) : chaque règle du contrôle a au moins un test.
+
+**Partie**
+- Chaque Outil déclare une version de son état. Si la version stockée diffère, seul l'état de cet Outil est remis à zéro ; Joueurs et autres Outils sont conservés. Pas de migrations écrites.
+- Tests unitaires du magasin de Partie : « Nouvelle partie » (Outils seuls réinitialisés), écart de version, Joueurs conservés.
+
+**PWA**
+- Tests de fumée Playwright sur le build de production (`vite preview`) : ouvrir un Jeu, changer d'onglet, chercher, utiliser un Outil, Partie conservée au rechargement, rechargement hors-ligne.
+- Scénarios génériques paramétrés sur le registre des Jeux : tout Jeu ajouté est couvert sans écrire de test.
+
+**Exécution**
+- Le build Vercel enchaîne typecheck + contrôle du contenu + tests unitaires : aucun déploiement au rouge.
+- Playwright tourne en local via `bun run e2e`, avant un déploiement (pas de navigateur dans le build Vercel).
+
+**Skills (phase `build-tools`)**
+- Tests des calculs obligatoires : absents ou rouges = build en échec.
+- Cas issus des exemples du Livret ; à défaut, cas construits à partir des règles, marqués « construits » et soumis au point d'arrêt de relecture humaine.
+
+**Critère de réussite de Gwent** : skills seuls + build vert + fumée e2e verte (mis à jour dans [Catalogue des skills « ajouter un jeu »](0009-catalogue-skills.md)).
