@@ -10,6 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GameSlugRouteRouteImport } from './routes/$gameSlug/route'
+import { Route as GameSlugIndexRouteImport } from './routes/$gameSlug/index'
+import { Route as GameSlugReferenceRouteImport } from './routes/$gameSlug/reference'
+import { Route as GameSlugToolsRouteImport } from './routes/$gameSlug/tools'
+import { Route as GameSlugVideoRouteImport } from './routes/$gameSlug/video'
 import { Route as GameSlugRulesSectionIdRouteImport } from './routes/$gameSlug/rules/$sectionId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -17,36 +22,96 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GameSlugRulesSectionIdRoute = GameSlugRulesSectionIdRouteImport.update({
-  id: '/$gameSlug/rules/$sectionId',
-  path: '/$gameSlug/rules/$sectionId',
+const GameSlugRouteRoute = GameSlugRouteRouteImport.update({
+  id: '/$gameSlug',
+  path: '/$gameSlug',
   getParentRoute: () => rootRouteImport,
+} as any)
+const GameSlugIndexRoute = GameSlugIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => GameSlugRouteRoute,
+} as any)
+const GameSlugReferenceRoute = GameSlugReferenceRouteImport.update({
+  id: '/reference',
+  path: '/reference',
+  getParentRoute: () => GameSlugRouteRoute,
+} as any)
+const GameSlugToolsRoute = GameSlugToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
+  getParentRoute: () => GameSlugRouteRoute,
+} as any)
+const GameSlugVideoRoute = GameSlugVideoRouteImport.update({
+  id: '/video',
+  path: '/video',
+  getParentRoute: () => GameSlugRouteRoute,
+} as any)
+const GameSlugRulesSectionIdRoute = GameSlugRulesSectionIdRouteImport.update({
+  id: '/rules/$sectionId',
+  path: '/rules/$sectionId',
+  getParentRoute: () => GameSlugRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$gameSlug': typeof GameSlugRouteRouteWithChildren
+  '/$gameSlug/reference': typeof GameSlugReferenceRoute
+  '/$gameSlug/tools': typeof GameSlugToolsRoute
+  '/$gameSlug/video': typeof GameSlugVideoRoute
+  '/$gameSlug/': typeof GameSlugIndexRoute
   '/$gameSlug/rules/$sectionId': typeof GameSlugRulesSectionIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$gameSlug/reference': typeof GameSlugReferenceRoute
+  '/$gameSlug/tools': typeof GameSlugToolsRoute
+  '/$gameSlug/video': typeof GameSlugVideoRoute
+  '/$gameSlug': typeof GameSlugIndexRoute
   '/$gameSlug/rules/$sectionId': typeof GameSlugRulesSectionIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$gameSlug': typeof GameSlugRouteRouteWithChildren
+  '/$gameSlug/reference': typeof GameSlugReferenceRoute
+  '/$gameSlug/tools': typeof GameSlugToolsRoute
+  '/$gameSlug/video': typeof GameSlugVideoRoute
+  '/$gameSlug/': typeof GameSlugIndexRoute
   '/$gameSlug/rules/$sectionId': typeof GameSlugRulesSectionIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$gameSlug/rules/$sectionId'
+  fullPaths:
+    | '/'
+    | '/$gameSlug'
+    | '/$gameSlug/reference'
+    | '/$gameSlug/tools'
+    | '/$gameSlug/video'
+    | '/$gameSlug/'
+    | '/$gameSlug/rules/$sectionId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$gameSlug/rules/$sectionId'
-  id: '__root__' | '/' | '/$gameSlug/rules/$sectionId'
+  to:
+    | '/'
+    | '/$gameSlug/reference'
+    | '/$gameSlug/tools'
+    | '/$gameSlug/video'
+    | '/$gameSlug'
+    | '/$gameSlug/rules/$sectionId'
+  id:
+    | '__root__'
+    | '/'
+    | '/$gameSlug'
+    | '/$gameSlug/reference'
+    | '/$gameSlug/tools'
+    | '/$gameSlug/video'
+    | '/$gameSlug/'
+    | '/$gameSlug/rules/$sectionId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  GameSlugRulesSectionIdRoute: typeof GameSlugRulesSectionIdRoute
+  GameSlugRouteRoute: typeof GameSlugRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -58,19 +123,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$gameSlug': {
+      id: '/$gameSlug'
+      path: '/$gameSlug'
+      fullPath: '/$gameSlug'
+      preLoaderRoute: typeof GameSlugRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$gameSlug/': {
+      id: '/$gameSlug/'
+      path: '/'
+      fullPath: '/$gameSlug/'
+      preLoaderRoute: typeof GameSlugIndexRouteImport
+      parentRoute: typeof GameSlugRouteRoute
+    }
+    '/$gameSlug/reference': {
+      id: '/$gameSlug/reference'
+      path: '/reference'
+      fullPath: '/$gameSlug/reference'
+      preLoaderRoute: typeof GameSlugReferenceRouteImport
+      parentRoute: typeof GameSlugRouteRoute
+    }
+    '/$gameSlug/tools': {
+      id: '/$gameSlug/tools'
+      path: '/tools'
+      fullPath: '/$gameSlug/tools'
+      preLoaderRoute: typeof GameSlugToolsRouteImport
+      parentRoute: typeof GameSlugRouteRoute
+    }
+    '/$gameSlug/video': {
+      id: '/$gameSlug/video'
+      path: '/video'
+      fullPath: '/$gameSlug/video'
+      preLoaderRoute: typeof GameSlugVideoRouteImport
+      parentRoute: typeof GameSlugRouteRoute
+    }
     '/$gameSlug/rules/$sectionId': {
       id: '/$gameSlug/rules/$sectionId'
-      path: '/$gameSlug/rules/$sectionId'
+      path: '/rules/$sectionId'
       fullPath: '/$gameSlug/rules/$sectionId'
       preLoaderRoute: typeof GameSlugRulesSectionIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof GameSlugRouteRoute
     }
   }
 }
 
+interface GameSlugRouteRouteChildren {
+  GameSlugReferenceRoute: typeof GameSlugReferenceRoute
+  GameSlugToolsRoute: typeof GameSlugToolsRoute
+  GameSlugVideoRoute: typeof GameSlugVideoRoute
+  GameSlugIndexRoute: typeof GameSlugIndexRoute
+  GameSlugRulesSectionIdRoute: typeof GameSlugRulesSectionIdRoute
+}
+
+const GameSlugRouteRouteChildren: GameSlugRouteRouteChildren = {
+  GameSlugReferenceRoute: GameSlugReferenceRoute,
+  GameSlugToolsRoute: GameSlugToolsRoute,
+  GameSlugVideoRoute: GameSlugVideoRoute,
+  GameSlugIndexRoute: GameSlugIndexRoute,
+  GameSlugRulesSectionIdRoute: GameSlugRulesSectionIdRoute,
+}
+
+const GameSlugRouteRouteWithChildren = GameSlugRouteRoute._addFileChildren(
+  GameSlugRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  GameSlugRulesSectionIdRoute: GameSlugRulesSectionIdRoute,
+  GameSlugRouteRoute: GameSlugRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
