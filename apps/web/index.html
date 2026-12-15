@@ -7,6 +7,22 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f2650f" />
+    <script>
+      // Before the first paint: same key and colours as src/lib/theme.ts.
+      try {
+        var theme = localStorage.getItem("theme")
+      } catch (error) {}
+      if (
+        theme === "dark" ||
+        (theme !== "light" &&
+          matchMedia("(prefers-color-scheme: dark)").matches)
+      ) {
+        document.documentElement.classList.add("dark")
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute("content", "#1a110b")
+      }
+    </script>
     <title>Boardgame Companion</title>
   </head>
   <body>
