@@ -35,3 +35,7 @@ dist-ssr
 # software factory: runtime state and job worktrees
 /factory/jobs/
 /.worktrees/
+
+# playwright
+test-results/
+playwright-report/

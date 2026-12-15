@@ -28,7 +28,7 @@ games/<slug>/
 
 **Règles**
 - **Sections communes**, dans cet ordre : `overview` (Aperçu : but du jeu, matériel, vue d'ensemble), `setup`, `turn`, `end`. Les Sections propres à un jeu sont déclarées dans `game.ts`.
-- **Bloc** : `<Block id="…" page={N} expansion="…" | variant="…" rulebook="…">` contient `<Summary>…</Summary>` puis le texte des Règles complètes. Les deux niveaux sont obligatoires. `page` est l'index de page du fichier PDF (1 = première page), pas le numéro imprimé : c'est la page que vise le saut de PDF.js.
+- **Bloc** : `<Block id="…" title="…" page={N} expansion="…" | variant="…" rulebook="…">` contient `<Summary>…</Summary>` puis le texte des Règles complètes. Les deux niveaux sont obligatoires. `title` est le nom français du Bloc (ex. « Chaînage »), affiché dans les deux niveaux et repris par la recherche (ajouté par l'issue #2). `page` est l'index de page du fichier PDF (1 = première page), pas le numéro imprimé : c'est la page que vise le saut de PDF.js.
 - **Extensions et Variantes** : elles n'ajoutent que des Blocs, jamais de remplacement. Une modification d'une règle de base devient un Bloc marqué, placé juste après le Bloc de base concerné.
 
 **Référence et Symboles**

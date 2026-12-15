@@ -33,7 +33,7 @@ Décidé avec l'utilisateur le 2026-12-14. ADR : [0001 — SPA Vite et un packag
   - Index JSON construit au build depuis les Blocs.
   - Accents retirés, recherche par préfixe et approximative.
 - **Livret** : lecteur PDF.js intégré, avec saut à la page.
-- **URL** : elle reflète jeu / onglet / section dans le chemin, le niveau en paramètre et le Bloc en ancre. Ex. `/7-wonders-duel/regles/tour-de-jeu?niveau=complet#chainage`.
+- **URL** : elle reflète jeu / onglet / section dans le chemin, le niveau en paramètre et le Bloc en ancre. Ex. `/7-wonders-duel/rules/turn?level=full#chaining` (URLs en anglais depuis [Contrat d'un Outil et de la Partie](0008-contrat-outil-partie.md)).
 
 **Laissé aux autres tickets**
 - Format source du contenu à l'intérieur d'un package de jeu : « Modèle de contenu d'un Jeu ».
