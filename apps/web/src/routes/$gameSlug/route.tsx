@@ -42,12 +42,12 @@ function GameHeader({ game }: { game: Game }) {
   return (
     <header
       style={{ "--game-accent": game.accent } as CSSProperties}
-      className="flex flex-col items-start gap-2 rounded-b-[1.5rem] bg-linear-to-b from-[color-mix(in_oklab,var(--game-accent)_85%,black)] to-[color-mix(in_oklab,var(--game-accent)_55%,black)] px-4 pt-3 pb-5 text-white"
+      className="flex flex-col items-start gap-2 rounded-b-[1.5rem] bg-linear-to-b from-[color-mix(in_oklab,var(--game-accent)_85%,black)] to-[color-mix(in_oklab,var(--game-accent)_55%,black)] px-4 pt-1 pb-5 text-white"
     >
       <Link
         to="/"
         aria-label="Retour à Mes jeux"
-        className="-ml-2 rounded-full px-2 text-2xl leading-none"
+        className="-ml-3 flex min-h-11 min-w-11 items-center justify-center rounded-full text-2xl leading-none"
       >
         ←
       </Link>

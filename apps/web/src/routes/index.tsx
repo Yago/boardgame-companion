@@ -30,7 +30,7 @@ function Home() {
           placeholder="Filtrer par nom"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          className="h-11 w-full rounded-full border-0 bg-card px-5 shadow-[0_2px_10px_rgb(74_39_23/0.07)] outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="h-11 w-full rounded-full border-0 bg-card px-5 shadow-field outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
         />
       </div>
       {shown.length === 0 ? (
@@ -60,7 +60,7 @@ function GameRow({ game }: { game: Game }) {
       <span
         aria-hidden
         style={{ "--game-accent": game.accent } as CSSProperties}
-        className="flex h-14 w-11 shrink-0 items-center justify-center rounded-lg bg-linear-to-b from-[color-mix(in_oklab,var(--game-accent)_85%,white)] to-[color-mix(in_oklab,var(--game-accent)_70%,black)] text-sm font-extrabold text-white shadow-[0_3px_8px_rgb(74_39_23/0.18)]"
+        className="flex h-14 w-11 shrink-0 items-center justify-center rounded-lg bg-linear-to-b from-(--game-accent) to-[color-mix(in_oklab,var(--game-accent)_70%,black)] text-sm font-extrabold text-white shadow-thumb"
       >
         {initials(game)}
       </span>
