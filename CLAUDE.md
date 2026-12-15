@@ -15,7 +15,7 @@ Bun + Turborepo monorepo:
 - `apps/web/`: the Vite + React SPA.
 - `packages/ui/`: shared shadcn components (`src/components/`) and the Tailwind v4 theme (`src/styles/globals.css`).
 - `packages/game-kit/`: the contract between the app and the Games (types, content check and its `game-kit check` CLI).
-- `games/<slug>/`: one workspace package per Game (`game.ts`, `rules/*.mdx`, `rulebooks/`), registered in `apps/web/src/games.ts`.
+- `games/<slug>/`: one workspace package per Game (`game.ts`, `rules/*.mdx`, `rulebooks/`), registered in `apps/web/src/games.ts`. Besides its Sections, `game.ts` declares `accent`, `players`, `duration` and `age`.
 - `factory/`: the software factory (see below). Not app code.
 
 ## Conventions

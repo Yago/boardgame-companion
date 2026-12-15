@@ -30,8 +30,12 @@ export function Block({
   )
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-4">
-      <h2 id={`${id}-title`} className="mb-2 text-lg font-semibold">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className="scroll-mt-4 rounded-xl bg-card p-4 shadow-card"
+    >
+      <h2 id={`${id}-title`} className="mb-2 text-lg font-extrabold">
         {title}
       </h2>
       <div className="flex flex-col gap-3">{parts}</div>
@@ -42,8 +46,15 @@ export function Block({
 const components: MDXComponents = {
   Block,
   Summary,
-  ol: (props) => <ol className="list-decimal space-y-1 pl-6" {...props} />,
-  ul: (props) => <ul className="list-disc space-y-1 pl-6" {...props} />,
+  ol: (props) => (
+    <ol
+      className="list-decimal space-y-1 pl-6 marker:text-primary"
+      {...props}
+    />
+  ),
+  ul: (props) => (
+    <ul className="list-disc space-y-1 pl-6 marker:text-primary" {...props} />
+  ),
 }
 
 /** Renders a Section's MDX at the given level. */

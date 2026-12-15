@@ -4,13 +4,111 @@ import { games } from "../src/games"
 
 // Generic over the registry: every Game added is covered without a new test.
 for (const game of games) {
+  const firstSection = game.sections[0]
+  const rulesPath = `/${game.slug}/rules/${firstSection?.id}`
+
   test.describe(game.name, () => {
+    test("l'accueil liste le Jeu et le filtre par nom", async ({ page }) => {
+      await page.goto("/")
+      await expect(
+        page.getByRole("heading", { level: 1, name: "Mes jeux" })
+      ).toBeVisible()
+      const row = page.getByRole("link", { name: game.name })
+      await expect(row).toContainText("joueurs")
+
+      const filter = page.getByLabel("Filtrer les jeux")
+      await filter.fill(game.name.toLowerCase())
+      await expect(row).toBeVisible()
+
+      await filter.fill("zzz")
+      await expect(page.getByText("Aucun jeu ne correspond")).toBeVisible()
+      await expect(page.getByRole("link", { name: game.name })).toHaveCount(0)
+    })
+
     test("la page d'accueil mène à sa première Section", async ({ page }) => {
       await page.goto("/")
       await page.getByRole("link", { name: game.name }).click()
-      await expect(page).toHaveURL(
-        new RegExp(`/${game.slug}/rules/${game.sections[0]?.id}$`)
-      )
+      await expect(page).toHaveURL(new RegExp(`${rulesPath}$`))
+      await expect(
+        page.getByRole("heading", { level: 1, name: game.name })
+      ).toBeVisible()
+      await expect(
+        page
+          .getByRole("navigation", { name: "Sections" })
+          .getByRole("link", { name: firstSection?.name })
+      ).toHaveAttribute("aria-current", "page")
+      await expect(page.locator("main section[id]").first()).toBeVisible()
+    })
+
+    test("le lien de retour ramène à Mes jeux", async ({ page }) => {
+      await page.goto(rulesPath)
+      await page.getByRole("link", { name: "Retour à Mes jeux" }).click()
+      await expect(page).toHaveURL(/\/$/)
+      await expect(
+        page.getByRole("heading", { level: 1, name: "Mes jeux" })
+      ).toBeVisible()
+    })
+
+    test("la barre d'onglets mène à chaque onglet", async ({ page }) => {
+      await page.goto(rulesPath)
+      const tabs = page.getByRole("navigation", { name: "Onglets" })
+      const steps = [
+        ["Référence", `/${game.slug}/reference`],
+        ["Outils", `/${game.slug}/tools`],
+        ["Vidéo", `/${game.slug}/video`],
+        ["Règles", rulesPath],
+      ] as const
+      for (const [name, path] of steps) {
+        const tab = tabs.getByRole("link", { name })
+        await tab.click()
+        await expect(page).toHaveURL(new RegExp(`${path}$`))
+        await expect(tab).toHaveAttribute("aria-current", "page")
+      }
+    })
+
+    test("le niveau suit d'un onglet et d'une Section à l'autre", async ({
+      page,
+    }) => {
+      await page.goto(`${rulesPath}?level=full`)
+      const tabs = page.getByRole("navigation", { name: "Onglets" })
+      const level = page.getByRole("group", { name: "Niveau de lecture" })
+
+      await tabs.getByRole("link", { name: "Référence" }).click()
+      await expect(page).toHaveURL(/\/reference\?level=full$/)
+      await expect(
+        level.getByRole("link", { name: "Règles complètes" })
+      ).toHaveAttribute("aria-current", "true")
+
+      await tabs.getByRole("link", { name: "Règles" }).click()
+      await expect(page).toHaveURL(new RegExp(`${rulesPath}\\?level=full$`))
+
+      await page
+        .getByRole("navigation", { name: "Sections" })
+        .getByRole("link", { name: firstSection?.name })
+        .click()
+      await expect(page).toHaveURL(new RegExp(`${rulesPath}\\?level=full$`))
+    })
+
+    test("les onglets sans contenu affichent leur état vide", async ({
+      page,
+    }) => {
+      await page.goto(`/${game.slug}/tools`)
+      await expect(
+        page.getByText("Les Outils de ce jeu arrivent bientôt.")
+      ).toBeVisible()
+
+      await page.goto(`/${game.slug}/video`)
+      await expect(
+        page.getByText("La Vidéo de règles de ce jeu arrive bientôt.")
+      ).toBeVisible()
+
+      await page.goto(`/${game.slug}/reference`)
+      await expect(
+        page.getByText("Les Fiches de ce jeu arrivent bientôt.")
+      ).toBeVisible()
+      await expect(
+        page.getByRole("group", { name: "Niveau de lecture" })
+      ).toBeVisible()
     })
 
     for (const section of game.sections) {
@@ -19,19 +117,26 @@ for (const game of games) {
       }) => {
         await page.goto(`/${game.slug}/rules/${section.id}`)
         await expect(
-          page.getByRole("heading", { level: 1, name: section.name })
+          page.getByRole("heading", { level: 1, name: game.name })
         ).toBeVisible()
+
+        const level = page.getByRole("group", { name: "Niveau de lecture" })
+        const summaryLink = level.getByRole("link", { name: "Synthèse" })
+        const fullLink = level.getByRole("link", { name: "Règles complètes" })
+        await expect(summaryLink).toHaveAttribute("aria-current", "true")
 
         const blocks = page.locator("main section[id]")
         await expect(blocks.first()).toBeVisible()
         const summary = await blocks.first().innerText()
 
-        await page
-          .getByRole("link", { name: "Voir les Règles complètes" })
-          .click()
+        await fullLink.click()
         await expect(page).toHaveURL(/level=full/)
-        await expect(blocks.first()).toBeVisible()
-        expect(await blocks.first().innerText()).not.toBe(summary)
+        await expect(fullLink).toHaveAttribute("aria-current", "true")
+        await expect(blocks.first()).not.toHaveText(summary)
+
+        await summaryLink.click()
+        await expect(page).not.toHaveURL(/level=/)
+        await expect(summaryLink).toHaveAttribute("aria-current", "true")
       })
     }
   })

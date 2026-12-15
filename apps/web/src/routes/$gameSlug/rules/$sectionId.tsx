@@ -1,46 +1,50 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router"
-import type { Level } from "@workspace/game-kit"
+import { createFileRoute, notFound } from "@tanstack/react-router"
 
+import { CurrentLink } from "@/components/current-link"
+import { LevelToggle } from "@/components/level-toggle"
 import { RulesContent } from "@/components/rules-content"
-import { findGame } from "@/games"
 
 export const Route = createFileRoute("/$gameSlug/rules/$sectionId")({
-  validateSearch: (search: Record<string, unknown>): { level?: Level } =>
-    search.level === "full" ? { level: "full" } : {},
-  loader: async ({ params }) => {
-    const game = findGame(params.gameSlug)
-    const section = game?.sections.find(({ id }) => id === params.sectionId)
-    if (!game || !section) throw notFound()
+  loader: async ({ context, params }) => {
+    const section = context.game.sections.find(
+      ({ id }) => id === params.sectionId
+    )
+    if (!section) throw notFound()
     const { default: Content } = await section.content()
-    return { game, section, Content }
+    return { Content }
   },
   component: SectionPage,
 })
 
 function SectionPage() {
-  const { game, section, Content } = Route.useLoaderData()
-  const { level = "summary" } = Route.useSearch()
-  const other: Level = level === "summary" ? "full" : "summary"
+  const { game } = Route.useRouteContext()
+  const { Content } = Route.useLoaderData()
+  const { sectionId } = Route.useParams()
+  const { level } = Route.useSearch()
 
   return (
-    <main className="flex flex-col gap-4">
-      <header className="flex flex-col gap-1">
-        <Link to="/" className="text-sm underline">
-          ← Mes jeux
-        </Link>
-        <p className="text-sm">{game.name}</p>
-        <h1 className="text-2xl font-semibold">{section.name}</h1>
-        <Link
-          from={Route.fullPath}
-          search={other === "full" ? { level: "full" } : {}}
-          className="text-sm underline"
-        >
-          {other === "full" ? "Voir les Règles complètes" : "Voir la Synthèse"}
-        </Link>
-      </header>
-      <RulesContent level={level}>
+    <>
+      <LevelToggle />
+      <nav
+        aria-label="Sections"
+        className="-mx-4 flex gap-2 overflow-x-auto px-4"
+      >
+        {game.sections.map((section) => (
+          <CurrentLink
+            key={section.id}
+            to="/$gameSlug/rules/$sectionId"
+            params={{ gameSlug: game.slug, sectionId: section.id }}
+            search={level ? { level } : {}}
+            current={section.id === sectionId ? "page" : undefined}
+            className="shrink-0 rounded-full px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap text-muted-foreground aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground"
+          >
+            {section.name}
+          </CurrentLink>
+        ))}
+      </nav>
+      <RulesContent level={level ?? "summary"}>
         <Content />
       </RulesContent>
-    </main>
+    </>
   )
 }

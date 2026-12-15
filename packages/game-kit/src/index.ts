@@ -16,6 +16,14 @@ export interface Game {
   slug: string
   /** French display name. */
   name: string
+  /** CSS hex color of the Game, e.g. "#b45309": tints its header only. */
+  accent: string
+  /** Player count range, e.g. { min: 2, max: 2 }. */
+  players: { min: number; max: number }
+  /** Typical play time, in minutes. */
+  duration: number
+  /** Minimum player age, in years. */
+  age: number
   /** Sections of the Rules Tab, in reading order. */
   sections: Section[]
 }
