@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router"
 import type { Game } from "@workspace/game-kit"
 import { useState, type CSSProperties } from "react"
 
+import { ThemeToggle } from "@/components/theme-toggle"
 import { games } from "@/games"
 import {
   formatDuration,
@@ -22,7 +23,10 @@ function Home() {
 
   return (
     <main className="flex flex-col pb-8">
-      <h1 className="px-4 pt-9 pb-2 text-[2.1rem]">Mes jeux</h1>
+      <header className="flex items-center justify-between gap-2 px-4 pt-9 pb-2">
+        <h1 className="text-[2.1rem]">Mes jeux</h1>
+        <ThemeToggle />
+      </header>
       <div className="sticky top-0 z-10 bg-background px-4 py-3">
         <input
           type="search"
