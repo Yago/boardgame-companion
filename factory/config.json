@@ -9,13 +9,14 @@
     "needs_human": "factory:needs-human"
   },
   "routing": {
-    "low":    { "code": "haiku" },
+    "low":    { "code": "sonnet" },
     "medium": { "code": "sonnet" },
     "high":   { "code": "sonnet" }
   },
   "surface_reviewers": {
     "ui": { "ux": "sonnet", "ui": "haiku" },
-    "security": { "security": "opus" }
+    "security": { "security": "opus" },
+    "content": { "content": "opus" }
   },
   "protected_paths": [
     "factory/checks.sh",

@@ -156,7 +156,13 @@ describe("gate", () => {
 describe("route", () => {
   test("adds surface reviewers to the risk's reviewers", () => {
     expect(routeReviewers({ risk: "low", surfaces: [] }, CONFIG)).toEqual({
-      code: "haiku",
+      code: "sonnet",
+    })
+    expect(
+      routeReviewers({ risk: "low", surfaces: ["content"] }, CONFIG)
+    ).toEqual({
+      code: "sonnet",
+      content: "opus",
     })
     expect(
       routeReviewers({ risk: "medium", surfaces: ["ui", "security"] }, CONFIG)

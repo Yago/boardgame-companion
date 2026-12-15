@@ -567,13 +567,45 @@ describe("merge", () => {
     expect(s.out).toEqual(["001-some-feature: merged PR #42"])
   })
 
-  test("a conflict with main escalates", () => {
+  test("a first conflict with main sends the job back to the builder, off budget", () => {
+    s = setup()
+    const job = makeJob(s, {
+      stage: "approve",
+      round: 3,
+      round_limit: 3,
+      agents: reviewers,
+      pr: 42,
+    })
+    write(s, job, "decision.md", "APPROVE\n")
+    s.fake
+      .json("gh pr view 42 --json state", { state: "OPEN" })
+      .on("git merge --no-edit", {
+        code: 1,
+        stdout: "CONFLICT (content): Merge conflict in a.ts",
+      })
+    s.factory.cmdMerge(job)
+    expect(s.fake.called("git merge --abort")).toHaveLength(1)
+    const next = s.factory.load(job.id)
+    expect(next.stage).toBe("build")
+    expect(next.rebased).toBe(true)
+    expect(next.round).toBe(4)
+    expect(next.round_limit).toBe(4)
+    expect(
+      readFileSync(join(s.factory.jobDir(job.id), "conflict.md"), "utf8")
+    ).toContain("Merge conflict in a.ts")
+    expect(s.out).toEqual([
+      "001-some-feature: build: conflicts with main, rebase round 4",
+    ])
+  })
+
+  test("a second conflict with main escalates", () => {
     s = setup()
     const job = makeJob(s, {
       stage: "approve",
       round: 1,
       agents: reviewers,
       pr: 42,
+      rebased: true,
     })
     write(s, job, "decision.md", "APPROVE\n")
     s.fake

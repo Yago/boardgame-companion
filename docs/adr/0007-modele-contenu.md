@@ -22,13 +22,13 @@ games/<slug>/
   rules/<section>.mdx    une Section = un fichier MDX
   reference/<category>.yaml   Fiches, validées par Zod
   assets/                 visuels WebP optimisés à l'extraction (Vite ne fait que copier)
-  rulebooks/              un PDF par boîte (base + chaque Extension)
+  rulebooks/              un PDF par boîte (base + chaque Extension), sa retranscription .md et README.md (provenance)
   tools/                  Outils React
 ```
 
 **Règles**
 - **Sections communes**, dans cet ordre : `overview` (Aperçu : but du jeu, matériel, vue d'ensemble), `setup`, `turn`, `end`. Les Sections propres à un jeu sont déclarées dans `game.ts`.
-- **Bloc** : `<Block id="…" page={N} expansion="…" | variant="…" rulebook="…">` contient `<Summary>…</Summary>` puis le texte des Règles complètes. Les deux niveaux sont obligatoires.
+- **Bloc** : `<Block id="…" page={N} expansion="…" | variant="…" rulebook="…">` contient `<Summary>…</Summary>` puis le texte des Règles complètes. Les deux niveaux sont obligatoires. `page` est l'index de page du fichier PDF (1 = première page), pas le numéro imprimé : c'est la page que vise le saut de PDF.js.
 - **Extensions et Variantes** : elles n'ajoutent que des Blocs, jamais de remplacement. Une modification d'une règle de base devient un Bloc marqué, placé juste après le Bloc de base concerné.
 
 **Référence et Symboles**

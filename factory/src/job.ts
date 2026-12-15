@@ -46,7 +46,8 @@ Usage:
   job queue                      what /factory run should do with each labeled issue
   job create <issue>             new job for an open, unblocked \`factory\` issue; prints the job id
   job advance <job> <stage>      move a job to <stage>, or refuse
-  job merge <job>                APPROVE → sync with the base branch, gate, merge the PR
+  job merge <job>                APPROVE → sync with the base branch, gate, merge the PR;
+                                 a first conflict goes back to build, off budget
   job feedback <job>             needs-human → build, with your feedback (stdin) as feedback-<k>.md
   job reject <job>               needs-info or needs-human → rejected, with your reason (stdin) as rejection.md
   job agents <job> <json>        record the routed agent set (called by factory/bin/route)
@@ -78,7 +79,7 @@ export const TRANSITIONS: Partial<Record<Stage, Stage[]>> = {
   gate: ["review", "build", "needs-human"],
   review: ["approve", "build", "needs-human"],
   approve: ["merging", "needs-human"],
-  merging: ["needs-human"],
+  merging: ["build", "needs-human"],
   "needs-human": ["build", "rejected"],
 }
 export const TERMINAL = new Set<Stage>(["merged", "rejected"])
@@ -104,6 +105,8 @@ export interface Job {
   stage: Stage
   round: number
   round_limit: number
+  /** Whether a merge conflict already sent the job back to the builder once. */
+  rebased?: boolean
   intake: Intake | null
   agents: { reviewers: Reviewers } | null
   gate: string | null
@@ -745,6 +748,15 @@ export class Factory {
         line === want,
         `decision.md starts with ${quoteOrNone(line)}, not ${want}`
       )
+    } else if (old === "merging" && stage === "build") {
+      // → build: one extra round to resolve a conflict with the base.
+      ensure(
+        existsSync(f("conflict.md")) && !job.rebased,
+        "only a first merge conflict sends the job back to the builder"
+      )
+      job.rebased = true
+      job.round_limit += 1
+      this.nextRound(job)
     } else if (old === "needs-human") {
       const feedback = readdirSync(d)
         .filter((n) => /^feedback-\d+\.md$/.test(n))
@@ -962,9 +974,14 @@ export class Factory {
     )
     if (merged.code !== 0) {
       this.git(job, ["merge", "--abort"], false)
-      return fail(
-        `The branch conflicts with ${this.base}:\n\n\`\`\`\n${merged.stdout.trim()}\n\`\`\``
+      const why = `The branch conflicts with ${this.base}:\n\n\`\`\`\n${merged.stdout.trim()}\n\`\`\``
+      if (job.rebased) return fail(why)
+      writeFileSync(join(this.jobDir(job.id), "conflict.md"), why + "\n")
+      this.save(this.advance(this.sync(job), "build"))
+      this.out(
+        `${job.id}: build: conflicts with ${this.base}, rebase round ${job.round}`
       )
+      return
     }
     const gate = this.run(
       [join(this.bin, "gate"), job.id, "--merge"],

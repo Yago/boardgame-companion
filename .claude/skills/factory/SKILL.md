@@ -143,8 +143,12 @@ finished:
 **approve.** When the approver returns, read `decision.md`'s first line:
 
 - `APPROVE`: `factory/bin/job merge <id>`. It syncs the branch with the base,
-  runs the gate again, pushes, and merges the PR, ending in `merged`. If any
-  of that fails it moves the job to `needs-human` and says why.
+  runs the gate again, pushes, and merges the PR, ending in `merged`. On a
+  first conflict with the base it writes `conflict.md` and moves the job to
+  `build` for one extra round outside the budget: resume the builder with
+  `The branch conflicts with <base>: read conflict.md, merge origin/<base> into the branch, resolve the conflicts, push, and update build.md for round <N>.`
+  and continue as usual (gate, reviewers, approver). If anything else fails,
+  or the job conflicts again, it moves the job to `needs-human` and says why.
 - `ESCALATE`: `factory/bin/job advance <id> needs-human`. It marks the PR ready,
   posts the decision on it and labels the issue `factory:needs-human`.
 
@@ -174,6 +178,14 @@ then moves the job to `merged`; stop any agents still running for it.
    for the jobs this run touched, then list what waits on a human: PRs to
    review (merge one to approve it, or give feedback with `/factory`) and
    questions waiting on authors.
+5. **Lessons.** Read the first lines of every `decision.md`, `feedback-*.md`,
+   `rejection.md` and `build.md` with `STATUS: BLOCKED` from jobs touched since
+   the last lessons report. When a cause comes back in two jobs or more (the
+   same review finding, the same escalation reason, the same feedback), list it
+   with the jobs it hit and a concrete edit to `CLAUDE.md`, `CONTEXT.md`, an ADR
+   or an agent that would prevent it. Only propose: the user applies them, and
+   agents and this skill are protected paths. Say "Aucune leçon récurrente."
+   when there is none.
 
 **Resuming.** State lives in files, so a new session picks up where a dead one
 stopped. For a `resume` job, run its stage's step again: `intake` and `spec`
