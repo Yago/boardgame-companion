@@ -9,6 +9,11 @@ export const game: Game = {
   age: 10,
   sections: [
     {
+      id: "overview",
+      name: "Aperçu",
+      content: () => import("./rules/overview.mdx"),
+    },
+    {
       id: "setup",
       name: "Mise en place",
       content: () => import("./rules/setup.mdx"),
