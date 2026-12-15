@@ -3,6 +3,10 @@ import type { Game } from "@workspace/game-kit"
 export const game: Game = {
   slug: "7-wonders-duel",
   name: "7 Wonders Duel",
+  accent: "#b45309",
+  players: { min: 2, max: 2 },
+  duration: 30,
+  age: 10,
   sections: [
     {
       id: "setup",
