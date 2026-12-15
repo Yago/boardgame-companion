@@ -8,7 +8,7 @@ import {
 } from "@/lib/theme"
 
 const option =
-  "rounded-full px-2.5 py-1.5 text-center text-xs font-semibold text-muted-foreground aria-pressed:bg-card aria-pressed:text-accent-foreground aria-pressed:shadow-raised"
+  "rounded-full px-2.5 py-1.5 text-center text-xs font-semibold text-muted-foreground aria-pressed:bg-card aria-pressed:text-accent-foreground aria-pressed:shadow-raised dark:aria-pressed:bg-accent"
 
 const choices: { value: ThemePreference; label: string }[] = [
   { value: "light", label: "Clair" },
