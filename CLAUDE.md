@@ -14,6 +14,8 @@ Bun + Turborepo monorepo:
 
 - `apps/web/`: the Vite + React SPA.
 - `packages/ui/`: shared shadcn components (`src/components/`) and the Tailwind v4 theme (`src/styles/globals.css`).
+- `packages/game-kit/`: the contract between the app and the Games (types, content check and its `game-kit check` CLI).
+- `games/<slug>/`: one workspace package per Game (`game.ts`, `rules/*.mdx`, `rulebooks/`), registered in `apps/web/src/games.ts`.
 - `factory/`: the software factory (see below). Not app code.
 
 ## Conventions
@@ -24,7 +26,7 @@ Bun + Turborepo monorepo:
 
 ## Setup
 
-A fresh checkout or worktree needs `bun install` (Bun 1.4+). There are no env files.
+A fresh checkout or worktree needs `bun install` (Bun 1.4+). There are no env files. The Playwright smoke in `apps/web` needs Chromium once per machine: `cd apps/web && bunx playwright install chromium`.
 
 ## Dev server
 
@@ -40,8 +42,8 @@ A fresh checkout or worktree needs `bun install` (Bun 1.4+). There are no env fi
 bun install --frozen-lockfile
 bun run lint
 bun run typecheck
-bun run test     # turbo: every workspace's `test` script
-bun run build
+bun run test     # turbo: every workspace's `test` script (Vitest, then the Playwright smoke)
+bun run build    # turbo: typecheck + content check + unit tests + vite build
 ```
 
 A package gets its tests into the gate by having a `test` script; never edit `factory/checks.sh` for that.

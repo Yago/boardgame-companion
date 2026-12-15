@@ -32,8 +32,10 @@ Lanceur : **Vitest** (natif Vite) pour les tests unitaires, **Playwright** pour 
 - Scénarios génériques paramétrés sur le registre des Jeux : tout Jeu ajouté est couvert sans écrire de test.
 
 **Exécution**
-- Le build Vercel enchaîne typecheck + contrôle du contenu + tests unitaires : aucun déploiement au rouge.
-- Playwright tourne en local via `bun run e2e`, avant un déploiement (pas de navigateur dans le build Vercel).
+- `bun run build` (le build Vercel) enchaîne typecheck + contrôle du contenu + tests unitaires : aucun déploiement au rouge.
+- Playwright tourne dans le script `test` d'`apps/web`, donc dans `bun run test` et le gate de la software factory, sur un port libre construit à la volée. Pas de navigateur dans le build Vercel.
+
+> Révisé le 2026-12-15 (issue #2) : la fumée Playwright passe de `bun run e2e`, lancé à la main, au script `test`, pour que le gate de la software factory la voie.
 
 **Skills (phase `build-tools`)**
 - Tests des calculs obligatoires : absents ou rouges = build en échec.

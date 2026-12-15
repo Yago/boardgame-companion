@@ -47,7 +47,7 @@ Une spec prête à implémenter (architecture, modèle de contenu, squelette d'o
 
 - [Identité visuelle](adr/0012-identite-visuelle.md) : direction « Étagère » (d'après Overboard) — crème, brun, accent orange, cartes et pilules arrondies, grotesque grasse ; chaque Jeu déclare un `accent` qui teinte son en-tête ; mode sombre au choix manuel (Clair / Sombre / Système).
 
-- [Stratégie de tests](adr/0013-strategie-tests.md) : Vitest sur les calculs purs des Outils (cas du Livret, sinon cas construits relus), le contrôleur de contenu (fixtures) et le magasin de Partie (état versionné par Outil, remis à zéro si écart) ; fumée Playwright locale sur tous les Jeux du registre, hors-ligne compris ; build Vercel = typecheck + contrôle + unitaires.
+- [Stratégie de tests](adr/0013-strategie-tests.md) : Vitest sur les calculs purs des Outils (cas du Livret, sinon cas construits relus), le contrôleur de contenu (fixtures) et le magasin de Partie (état versionné par Outil, remis à zéro si écart) ; fumée Playwright sur tous les Jeux du registre, hors-ligne compris, dans `bun run test` ; build Vercel = typecheck + contrôle + unitaires.
 
 - [Plan d'implémentation du pilote](adr/0014-plan-implementation.md) : tranche verticale puis règles d'abord, Outils, hors-ligne, bilan 7WD, skills, Gwent ; 18 tickets d'exécution en [issues GitHub](https://github.com/Yago/boardgame-companion/issues).
 

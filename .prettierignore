@@ -6,3 +6,6 @@ pnpm-lock.yaml
 .pnpm-store/
 .worktrees/
 factory/jobs/
+apps/web/src/routeTree.gen.ts
+test-results/
+playwright-report/

@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "build": "turbo build",
+    "build": "turbo run typecheck check test:unit build",
     "dev": "turbo dev",
     "lint": "turbo lint",
     "format": "turbo format",
@@ -23,6 +23,7 @@
   "workspaces": [
     "apps/*",
     "packages/*",
+    "games/*",
     "factory"
   ]
 }
