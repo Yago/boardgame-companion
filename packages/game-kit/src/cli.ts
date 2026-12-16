@@ -6,15 +6,18 @@
 import { readFile } from "node:fs/promises"
 import { join, relative, resolve } from "node:path"
 import { Glob } from "bun"
+import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs"
 
 import type { Game } from "./index.ts"
 import {
   checkDuplicateIds,
   checkReference,
+  checkRulebooks,
   checkSection,
   formatIssue,
   type EntryId,
   type Issue,
+  type RulebookPages,
 } from "./check/index.ts"
 
 const [command, dir = "."] = process.argv.slice(2)
@@ -45,11 +48,36 @@ for await (const path of new Glob("reference/*.yaml").scan(root)) {
 issues.push(...checkDuplicateIds(ids))
 const entryIds = ids.map(({ id }) => id)
 
+const rulebookFiles: string[] = []
+for await (const path of new Glob("rulebooks/*").scan(root))
+  rulebookFiles.push(relative("rulebooks", path))
+issues.push(
+  ...checkRulebooks(
+    game.rulebooks,
+    rulebookFiles,
+    await readFile(join(root, "game.ts"), "utf8"),
+    label("game.ts")
+  )
+)
+const rulebooks: RulebookPages[] = []
+for (const rulebook of game.rulebooks) {
+  if (!rulebookFiles.includes(rulebook.file)) {
+    rulebooks.push(rulebook)
+    continue
+  }
+  const data = await readFile(join(root, "rulebooks", rulebook.file))
+  const task = getDocument({ data: new Uint8Array(data) })
+  rulebooks.push({ ...rulebook, pages: (await task.promise).numPages })
+  await task.destroy()
+}
+
 let files = 0
 for await (const path of new Glob("rules/**/*.mdx").scan(root)) {
   files++
   const source = await readFile(join(root, path), "utf8")
-  issues.push(...checkSection(source, label(path), declared, entryIds))
+  issues.push(
+    ...checkSection(source, label(path), declared, entryIds, rulebooks)
+  )
 }
 
 for (const issue of issues) console.error(formatIssue(issue))
@@ -57,4 +85,6 @@ if (issues.length > 0) {
   console.error(`\n${issues.length} erreur(s) de contenu.`)
   process.exit(1)
 }
-console.log(`Contenu cohérent (${files} Section(s), ${ids.length} Fiche(s)).`)
+console.log(
+  `Contenu cohérent (${files} Section(s), ${ids.length} Fiche(s), ${rulebooks.length} Livret(s)).`
+)

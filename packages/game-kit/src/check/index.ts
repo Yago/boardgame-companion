@@ -6,7 +6,9 @@ import remarkParse from "remark-parse"
 import { unified } from "unified"
 import { isMap, isSeq, LineCounter, parseDocument } from "yaml"
 
+import type { Rulebook } from "../index.ts"
 import { referenceEntrySchema } from "../reference.ts"
+import { rulebookFor } from "../rulebook.ts"
 
 /** A content error found by the consistency check. */
 export interface Issue {
@@ -20,6 +22,8 @@ export interface Issue {
     | "missing-image"
     | "duplicate-id"
     | "invalid-entry"
+    | "missing-rulebook"
+    | "invalid-page"
   message: string
 }
 
@@ -27,6 +31,14 @@ export interface Issue {
 export interface Declared {
   expansions: string[]
   variants: string[]
+}
+
+/**
+ * A Rulebook a Game declares, with its page count: none when its file is
+ * missing, which the rule "missing-rulebook" reports.
+ */
+export type RulebookPages = Pick<Rulebook, "id" | "expansion"> & {
+  pages?: number
 }
 
 const parser = unified().use(remarkParse).use(remarkMdx)
@@ -44,6 +56,21 @@ function attribute(
       attribute.type === "mdxJsxAttribute" && attribute.name === name
   )
   return typeof found?.value === "string" ? found.value : undefined
+}
+
+/** The source of an attribute, string or expression: `page={4}` gives "4". */
+function attributeSource(
+  block: MdxJsxFlowElement,
+  name: string
+): string | undefined {
+  const found = block.attributes.find(
+    (attribute) =>
+      attribute.type === "mdxJsxAttribute" && attribute.name === name
+  )
+  if (typeof found?.value === "string") return found.value
+  if (found?.value?.type === "mdxJsxAttributeValueExpression")
+    return found.value.value
+  return undefined
 }
 
 function blockId(block: MdxJsxFlowElement): string {
@@ -119,6 +146,45 @@ function checkDeclared(
   return issues
 }
 
+/**
+ * Rule "invalid-page": a Block's `page` is an integer from 1, its Rulebook
+ * (see `rulebookFor`) exists and has that page.
+ */
+function checkPage(
+  block: MdxJsxFlowElement,
+  file: string,
+  rulebooks: RulebookPages[]
+): Issue[] {
+  const source = attributeSource(block, "page")
+  if (source === undefined) return []
+  const issue = (message: string): Issue[] => [
+    {
+      file,
+      line: block.position?.start.line ?? 0,
+      rule: "invalid-page",
+      message: `Bloc « ${blockId(block)} » : ${message}`,
+    },
+  ]
+  const page = Number(source.trim())
+  if (!Number.isInteger(page) || page < 1)
+    return issue(
+      `la page « ${source} » n'est pas un entier supérieur ou égal à 1.`
+    )
+  const expansion = attribute(block, "expansion")
+  const rulebook = rulebookFor(rulebooks, { expansion })
+  if (!rulebook)
+    return issue(
+      expansion === undefined
+        ? "aucun Livret de base n'est déclaré dans game.ts pour sa page."
+        : `aucun Livret de l'Extension « ${expansion} » n'est déclaré dans game.ts pour sa page.`
+    )
+  if (rulebook.pages !== undefined && page > rulebook.pages)
+    return issue(
+      `la page ${page} dépasse les ${rulebook.pages} pages du Livret « ${rulebook.id} ».`
+    )
+  return []
+}
+
 function* symbols(
   nodes: RootContent[]
 ): Generator<MdxJsxFlowElement | MdxJsxTextElement> {
@@ -155,25 +221,52 @@ function checkSymbol(
 }
 
 /**
- * Checks one Section's MDX source against the ids its Game declares and the
- * ids of its Fiches. `file` only labels the issues.
+ * Checks one Section's MDX source against the ids its Game declares, the ids
+ * of its Fiches and its Rulebooks. `file` only labels the issues.
  */
 export function checkSection(
   source: string,
   file: string,
   declared: Declared,
-  entryIds: string[]
+  entryIds: string[],
+  rulebooks: RulebookPages[]
 ): Issue[] {
   const tree = parser.parse(source) as Root
   return [
     ...[...blocks(tree.children)].flatMap((block) => [
       ...checkBlockLevels(block, file),
       ...checkDeclared(block, file, declared),
+      ...checkPage(block, file, rulebooks),
     ]),
     ...[...symbols(tree.children)].flatMap((symbol) =>
       checkSymbol(symbol, file, entryIds)
     ),
   ].sort((a, b) => a.line - b.line)
+}
+
+/**
+ * Rule "missing-rulebook": the `file` of every Rulebook exists in the Game's
+ * `rulebooks/`, whose file names `files` lists. `source` is the Game's
+ * `game.ts`, to locate the issues; `file` only labels them.
+ */
+export function checkRulebooks(
+  rulebooks: Pick<Rulebook, "id" | "file">[],
+  files: string[],
+  source: string,
+  file: string
+): Issue[] {
+  const lines = source.split("\n")
+  return rulebooks
+    .filter((rulebook) => !files.includes(rulebook.file))
+    .map((rulebook) => ({
+      file,
+      line:
+        lines.findIndex((line) =>
+          line.includes(JSON.stringify(rulebook.file))
+        ) + 1,
+      rule: "missing-rulebook",
+      message: `Livret « ${rulebook.id} » : le fichier « ${rulebook.file} » n'existe pas dans rulebooks/.`,
+    }))
 }
 
 /** A Fiche's id and where it is, for the rule "duplicate-id". */

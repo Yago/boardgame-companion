@@ -3,13 +3,17 @@ import {
   createRootRoute,
   createRoute,
   createRouter,
+  Outlet,
   RouterProvider,
 } from "@tanstack/react-router"
+import { game } from "@games/7-wonders-duel"
+import { SessionProvider } from "@workspace/game-kit"
 import type { Level, ReferenceEntry } from "@workspace/game-kit"
+import type { ReactNode } from "react"
 import { renderToString } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
-import { RulesContent, SymbolIcon } from "./rules-content"
+import { Block, RulesContent, Summary, SymbolIcon } from "./rules-content"
 
 const clay: ReferenceEntry = {
   id: "clay",
@@ -63,5 +67,80 @@ describe("<Symbol>", () => {
   it("renders nothing for an unknown id", async () => {
     const html = await renderSymbol("inconnu", "summary")
     expect(html).not.toMatch(/<a |<img /)
+  })
+})
+
+/** Renders `content` in a Section of 7 Wonders Duel at `level`, as HTML. */
+async function renderSection(content: ReactNode, level: Level = "summary") {
+  const rootRoute = createRootRoute()
+  const gameRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "$gameSlug",
+    beforeLoad: () => ({ game }),
+    component: () => (
+      <SessionProvider game={game}>
+        <Outlet />
+      </SessionProvider>
+    ),
+  })
+  const sectionRoute = createRoute({
+    getParentRoute: () => gameRoute,
+    path: "rules/setup",
+    component: () => (
+      <RulesContent level={level} entries={[]}>
+        {content}
+      </RulesContent>
+    ),
+  })
+  const rulebookRoute = createRoute({
+    getParentRoute: () => gameRoute,
+    path: "rulebooks/$rulebookId",
+  })
+  const router = createRouter({
+    routeTree: rootRoute.addChildren([
+      gameRoute.addChildren([sectionRoute, rulebookRoute]),
+    ]),
+    history: createMemoryHistory({
+      initialEntries: ["/7-wonders-duel/rules/setup"],
+    }),
+  })
+  await router.load()
+  return renderToString(<RouterProvider router={router} />)
+}
+
+describe("<Block> « p. N »", () => {
+  it("links its page to the base Rulebook", async () => {
+    const html = await renderSection(
+      <Block id="goal" title="But" page={3}>
+        <Summary>Gagner.</Summary>
+      </Block>
+    )
+    expect(html).toContain('aria-label="Livret, page 3"')
+    expect(html).toContain(
+      'href="/7-wonders-duel/rulebooks/base?page=3">p. 3</a>'
+    )
+  })
+
+  it("keeps the Règles complètes in its link", async () => {
+    const html = await renderSection(
+      <Block id="goal" title="But" page={3}>
+        <Summary>Gagner.</Summary>
+        Gagner, en détail.
+      </Block>,
+      "full"
+    )
+    expect(html).toContain(
+      'href="/7-wonders-duel/rulebooks/base?level=full&amp;page=3"'
+    )
+  })
+
+  it("shows no link without a page", async () => {
+    const html = await renderSection(
+      <Block id="goal" title="But">
+        <Summary>Gagner.</Summary>
+      </Block>
+    )
+    expect(html).toContain("But")
+    expect(html).not.toContain("Livret, page")
   })
 })

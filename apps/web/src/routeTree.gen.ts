@@ -15,6 +15,7 @@ import { Route as GameSlugIndexRouteImport } from './routes/$gameSlug/index'
 import { Route as GameSlugReferenceRouteImport } from './routes/$gameSlug/reference'
 import { Route as GameSlugToolsRouteImport } from './routes/$gameSlug/tools'
 import { Route as GameSlugVideoRouteImport } from './routes/$gameSlug/video'
+import { Route as GameSlugRulebooksRulebookIdRouteImport } from './routes/$gameSlug/rulebooks/$rulebookId'
 import { Route as GameSlugRulesSectionIdRouteImport } from './routes/$gameSlug/rules/$sectionId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,12 @@ const GameSlugVideoRoute = GameSlugVideoRouteImport.update({
   path: '/video',
   getParentRoute: () => GameSlugRouteRoute,
 } as any)
+const GameSlugRulebooksRulebookIdRoute =
+  GameSlugRulebooksRulebookIdRouteImport.update({
+    id: '/rulebooks/$rulebookId',
+    path: '/rulebooks/$rulebookId',
+    getParentRoute: () => GameSlugRouteRoute,
+  } as any)
 const GameSlugRulesSectionIdRoute = GameSlugRulesSectionIdRouteImport.update({
   id: '/rules/$sectionId',
   path: '/rules/$sectionId',
@@ -60,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/$gameSlug/tools': typeof GameSlugToolsRoute
   '/$gameSlug/video': typeof GameSlugVideoRoute
   '/$gameSlug/': typeof GameSlugIndexRoute
+  '/$gameSlug/rulebooks/$rulebookId': typeof GameSlugRulebooksRulebookIdRoute
   '/$gameSlug/rules/$sectionId': typeof GameSlugRulesSectionIdRoute
 }
 export interface FileRoutesByTo {
@@ -68,6 +76,7 @@ export interface FileRoutesByTo {
   '/$gameSlug/tools': typeof GameSlugToolsRoute
   '/$gameSlug/video': typeof GameSlugVideoRoute
   '/$gameSlug': typeof GameSlugIndexRoute
+  '/$gameSlug/rulebooks/$rulebookId': typeof GameSlugRulebooksRulebookIdRoute
   '/$gameSlug/rules/$sectionId': typeof GameSlugRulesSectionIdRoute
 }
 export interface FileRoutesById {
@@ -78,6 +87,7 @@ export interface FileRoutesById {
   '/$gameSlug/tools': typeof GameSlugToolsRoute
   '/$gameSlug/video': typeof GameSlugVideoRoute
   '/$gameSlug/': typeof GameSlugIndexRoute
+  '/$gameSlug/rulebooks/$rulebookId': typeof GameSlugRulebooksRulebookIdRoute
   '/$gameSlug/rules/$sectionId': typeof GameSlugRulesSectionIdRoute
 }
 export interface FileRouteTypes {
@@ -89,6 +99,7 @@ export interface FileRouteTypes {
     | '/$gameSlug/tools'
     | '/$gameSlug/video'
     | '/$gameSlug/'
+    | '/$gameSlug/rulebooks/$rulebookId'
     | '/$gameSlug/rules/$sectionId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -97,6 +108,7 @@ export interface FileRouteTypes {
     | '/$gameSlug/tools'
     | '/$gameSlug/video'
     | '/$gameSlug'
+    | '/$gameSlug/rulebooks/$rulebookId'
     | '/$gameSlug/rules/$sectionId'
   id:
     | '__root__'
@@ -106,6 +118,7 @@ export interface FileRouteTypes {
     | '/$gameSlug/tools'
     | '/$gameSlug/video'
     | '/$gameSlug/'
+    | '/$gameSlug/rulebooks/$rulebookId'
     | '/$gameSlug/rules/$sectionId'
   fileRoutesById: FileRoutesById
 }
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GameSlugVideoRouteImport
       parentRoute: typeof GameSlugRouteRoute
     }
+    '/$gameSlug/rulebooks/$rulebookId': {
+      id: '/$gameSlug/rulebooks/$rulebookId'
+      path: '/rulebooks/$rulebookId'
+      fullPath: '/$gameSlug/rulebooks/$rulebookId'
+      preLoaderRoute: typeof GameSlugRulebooksRulebookIdRouteImport
+      parentRoute: typeof GameSlugRouteRoute
+    }
     '/$gameSlug/rules/$sectionId': {
       id: '/$gameSlug/rules/$sectionId'
       path: '/rules/$sectionId'
@@ -173,6 +193,7 @@ interface GameSlugRouteRouteChildren {
   GameSlugToolsRoute: typeof GameSlugToolsRoute
   GameSlugVideoRoute: typeof GameSlugVideoRoute
   GameSlugIndexRoute: typeof GameSlugIndexRoute
+  GameSlugRulebooksRulebookIdRoute: typeof GameSlugRulebooksRulebookIdRoute
   GameSlugRulesSectionIdRoute: typeof GameSlugRulesSectionIdRoute
 }
 
@@ -181,6 +202,7 @@ const GameSlugRouteRouteChildren: GameSlugRouteRouteChildren = {
   GameSlugToolsRoute: GameSlugToolsRoute,
   GameSlugVideoRoute: GameSlugVideoRoute,
   GameSlugIndexRoute: GameSlugIndexRoute,
+  GameSlugRulebooksRulebookIdRoute: GameSlugRulebooksRulebookIdRoute,
   GameSlugRulesSectionIdRoute: GameSlugRulesSectionIdRoute,
 }
 

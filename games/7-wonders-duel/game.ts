@@ -1,4 +1,5 @@
 /// <reference types="@workspace/game-kit/yaml" />
+/// <reference types="@workspace/game-kit/pdf" />
 import type { Game } from "@workspace/game-kit"
 
 export const game: Game = {
@@ -43,4 +44,48 @@ export const game: Game = {
   ],
   variants: [],
   tools: [],
+  rulebooks: [
+    {
+      id: "base",
+      name: "Jeu de base",
+      file: "base.pdf",
+      url: () => import("./rulebooks/base.pdf?url"),
+      language: "fr",
+      source:
+        "https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/7wonders-duel/fr/7du-rules-fr-1599056130lyX89.pdf",
+      retrieved: "2026-12-14",
+    },
+    {
+      id: "pantheon",
+      name: "Extension Pantheon",
+      file: "pantheon.pdf",
+      url: () => import("./rulebooks/pantheon.pdf?url"),
+      language: "fr",
+      source:
+        "https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/7wonders-duel-pantheon/fr/7dpa-rules-fr-1624535212Z5igQ.pdf",
+      retrieved: "2026-12-14",
+      expansion: "pantheon",
+    },
+    {
+      id: "agora",
+      name: "Extension Agora",
+      file: "agora.pdf",
+      url: () => import("./rulebooks/agora.pdf?url"),
+      language: "fr",
+      source:
+        "https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/7wonders-duel-agora/fr/7dag-rules-fr-1624535760uABke.pdf",
+      retrieved: "2026-12-14",
+      expansion: "agora",
+    },
+    {
+      id: "helpsheet",
+      name: "Aide de jeu",
+      file: "helpsheet.pdf",
+      url: () => import("./rulebooks/helpsheet.pdf?url"),
+      language: "fr",
+      source:
+        "https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/7wonders-duel/fr/7du-helpsheet-fr-modif-15992106210hddA.pdf",
+      retrieved: "2026-12-14",
+    },
+  ],
 }
