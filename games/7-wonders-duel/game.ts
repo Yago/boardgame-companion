@@ -1,3 +1,4 @@
+/// <reference types="@workspace/game-kit/yaml" />
 import type { Game } from "@workspace/game-kit"
 
 export const game: Game = {
@@ -17,6 +18,13 @@ export const game: Game = {
       id: "setup",
       name: "Mise en place",
       content: () => import("./rules/setup.mdx"),
+    },
+  ],
+  reference: [
+    {
+      id: "resources",
+      name: "Ressources",
+      entries: () => import("./reference/resources.yaml"),
     },
   ],
   expansions: [

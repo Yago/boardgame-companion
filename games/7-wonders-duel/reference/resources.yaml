@@ -1,0 +1,60 @@
+- id: clay
+  image: clay.webp
+  name: Argile
+  summary: >-
+    Matière première, produite par les cartes marron. Elle n'est pas dépensée
+    quand vous construisez.
+  details: |-
+    L'Argile est une matière première : elle est produite par les Bâtiments de matières premières (cartes marron), comme le Bois et la Pierre. Certaines cartes jaunes et certaines Merveilles peuvent aussi en produire.
+
+    Les ressources ne sont pas dépensées lors de la construction : elles peuvent être utilisées chaque tour, durant toute la partie. Exemple : la Caserne coûte 1 Argile.
+
+    Commerce : chaque Argile manquante s'achète à la banque au prix de 2 pièces + le nombre de symboles Argile produits par les cartes marron et grises de la cité adverse.
+- id: wood
+  image: wood.webp
+  name: Bois
+  summary: >-
+    Matière première, produite par les cartes marron. Il n'est pas dépensé
+    quand vous construisez.
+  details: |-
+    Le Bois est une matière première : il est produit par les Bâtiments de matières premières (cartes marron), comme la Pierre et l'Argile. Certaines cartes jaunes et certaines Merveilles peuvent aussi en produire.
+
+    Les ressources ne sont pas dépensées lors de la construction : elles peuvent être utilisées chaque tour, durant toute la partie. Exemple : l'Arène nécessite 1 Argile, 1 Pierre et 1 Bois.
+
+    Commerce : chaque Bois manquant s'achète à la banque au prix de 2 pièces + le nombre de symboles Bois produits par les cartes marron et grises de la cité adverse.
+- id: stone
+  image: stone.webp
+  name: Pierre
+  summary: >-
+    Matière première, produite par les cartes marron. Elle n'est pas dépensée
+    quand vous construisez.
+  details: |-
+    La Pierre est une matière première : elle est produite par les Bâtiments de matières premières (cartes marron), comme le Bois et l'Argile. Certaines cartes jaunes et certaines Merveilles peuvent aussi en produire.
+
+    Les ressources ne sont pas dépensées lors de la construction : elles peuvent être utilisées chaque tour, durant toute la partie. Exemple : les Bains nécessitent 1 Pierre.
+
+    Commerce : chaque Pierre manquante s'achète à la banque au prix de 2 pièces + le nombre de symboles Pierre produits par les cartes marron et grises de la cité adverse. Exemple : si l'adversaire produit 2 Pierres avec sa Carrière, chaque Pierre coûte 4 pièces.
+- id: glass
+  image: glass.webp
+  name: Verre
+  summary: >-
+    Produit manufacturé, produit par les cartes grises. Il n'est pas dépensé
+    quand vous construisez.
+  details: |-
+    Le Verre est un produit manufacturé : il est produit par les Bâtiments de produits manufacturés (cartes grises), comme le Papyrus. Certaines cartes jaunes et certaines Merveilles peuvent aussi en produire.
+
+    Les ressources ne sont pas dépensées lors de la construction : elles peuvent être utilisées chaque tour, durant toute la partie. Exemple : l'Apothicaire coûte 1 Verre.
+
+    Commerce : chaque Verre manquant s'achète à la banque au prix de 2 pièces + le nombre de symboles Verre produits par les cartes marron et grises de la cité adverse.
+- id: papyrus
+  image: papyrus.webp
+  name: Papyrus
+  summary: >-
+    Produit manufacturé, produit par les cartes grises. Il n'est pas dépensé
+    quand vous construisez.
+  details: |-
+    Le Papyrus est un produit manufacturé : il est produit par les Bâtiments de produits manufacturés (cartes grises), comme le Verre. Certaines cartes jaunes et certaines Merveilles peuvent aussi en produire.
+
+    Les ressources ne sont pas dépensées lors de la construction : elles peuvent être utilisées chaque tour, durant toute la partie.
+
+    Commerce : chaque Papyrus manquant s'achète à la banque au prix de 2 pièces + le nombre de symboles Papyrus produits par les cartes marron et grises de la cité adverse. Exemple : si l'adversaire ne produit pas de Papyrus, il coûte 2 pièces.
