@@ -1,0 +1,417 @@
+import accessibleCards from "../assets/accessible-cards.webp"
+import ageStructures from "../assets/age-structures.webp"
+import chaining from "../assets/chaining.webp"
+import city from "../assets/city.webp"
+import coinsAndResources from "../assets/coins-and-resources.webp"
+import discard from "../assets/discard.webp"
+import freeConstruction from "../assets/free-construction.webp"
+import militaryScience from "../assets/military-science.webp"
+import production from "../assets/production.webp"
+import resourceCost from "../assets/resource-cost.webp"
+import sevenWonders from "../assets/seven-wonders.webp"
+import tradeAqueduct from "../assets/trade-aqueduct.webp"
+import tradeFortifications from "../assets/trade-fortifications.webp"
+import wonderConstruction from "../assets/wonder-construction.webp"
+
+<Block id="building" title="Construire dans 7 Wonders Duel" page={8}>
+<Summary>
+
+Un Bâtiment peut être gratuit, coûter des ressources, des pièces, ou les deux ; certains deviennent gratuits par chaînage. Les Merveilles coûtent toujours des ressources. Une carte sans coût se construit gratuitement.
+
+</Summary>
+
+Tout au long de la partie, les joueurs vont construire des Bâtiments et des Merveilles. La plupart des Bâtiments ont un coût en ressources. Certains sont gratuits et d’autres possèdent un coût en pièces. Certains, enfin, possèdent un coût en ressources mais également une condition de construction gratuite. Les Merveilles ont toutes un coût en ressources.
+
+### Construction gratuite
+
+Certaines cartes n’ont aucun coût et peuvent être mises en jeu gratuitement.
+
+_Exemple : La construction du Chantier est gratuite._
+
+<Figure
+  src={freeConstruction}
+  alt="La carte Chantier, dont la zone de coût, entourée en rouge, est vide."
+/>
+
+</Block>
+
+<Block id="resource-cost" title="Coût en ressources et production" page={8}>
+<Summary>
+
+Les ressources viennent des cartes marron et grises, de certaines cartes jaunes et de certaines Merveilles. Il faut produire ou acheter chaque ressource du coût. **Les ressources ne sont jamais dépensées** : elles servent à chaque tour, toute la partie.
+
+</Summary>
+
+### Coût en ressources
+
+Certaines cartes ont un coût en ressources.
+
+Pour les construire, le joueur doit produire les ressources correspondantes ET/OU les acheter à la banque via les règles de commerce.
+
+### Production
+
+Les ressources d’une cité sont produites par ses cartes marron, ses cartes grises, certaines cartes jaunes et certaines Merveilles.
+
+_Exemple : Antoine produit avec sa cité 1 Pierre, 3 Argile et 1 Papyrus._
+
+<Figure
+  src={production}
+  alt="La cité d’Antoine : des cartes empilées qui produisent 1 Pierre, 3 Argile et 1 Papyrus."
+/>
+
+Si un joueur dispose dans sa cité de toutes les ressources mentionnées sur le Bâtiment, il peut construire ce Bâtiment.
+
+_Exemple : Antoine peut construire les Bains (1 Pierre), la Caserne (1 Argile) car sa cité produit les ressources nécessaires. Par contre, sans passer par le commerce, il ne peut pas construire l’Apothicaire (1 Verre)._
+
+<Figure
+  src={resourceCost}
+  alt="Les cartes Bains, Caserne et Apothicaire, avec leur coût entouré en rouge : 1 Pierre, 1 Argile et 1 Verre."
+/>
+
+**Important : Les ressources ne sont pas dépensées lors de la construction. Elles peuvent être utilisées chaque tour, durant toute la partie. Sauf exception, la production d’une cité ne diminue jamais.**
+
+</Block>
+
+<Block id="trade" title="Commerce" page={8}>
+<Summary>
+
+Une ressource manquante s’achète toujours à la banque, sans limite de quantité : **2 pièces + 1 par symbole de cette ressource sur les cartes marron et grises de l’adversaire**. Les cartes jaunes et les Merveilles adverses ne comptent pas. Certaines cartes jaunes fixent le prix d’une ressource à 1 pièce.
+
+<Figure
+  src={tradeFortifications}
+  alt="Exemple d’achat : Bruno produit 2 Pierres, Antoine 1 Argile. Pour les Fortifications (2 Pierres, 1 Argile, 1 Papyrus), Bruno paie 0 + 0 + 3 + 2 = 5 pièces."
+/>
+
+</Summary>
+
+Souvent, un joueur voudra construire un Bâtiment ou une Merveille alors qu’il lui manque une ou plusieurs ressources nécessaires. Dans ce cas, il peut toujours acheter les ressources manquantes à la banque. Le coût de chaque ressource manquante varie au cours de la partie. Il est calculé comme suit :
+
+> **COÛT = 2 + nombre de symboles de la même ressource produite par les cartes marron et grises de la cité adverse**
+
+_Précisions_
+
+- _Attention, le coût d’achat est calculé en fonction des ressources présentes dans la cité de l’adversaire mais les achats sont payés à la banque._
+- _Il n’y a pas de limite au nombre de ressources qu’un joueur peut acheter durant son tour._
+- _Les ressources produites par les cartes jaunes et les Merveilles ne comptent pas dans le coût du commerce._
+- _Certains Bâtiments commerciaux (cartes jaunes) changent la règle du commerce et fixent le coût de certaines ressources à 1 pièce._
+
+_Exemple : Bruno produit 2 Pierres avec sa Carrière._
+
+- _Si Antoine veut acheter 1 ou des Pierres, il doit les payer chacune 4 pièces._
+- _Si Bruno a besoin d’une troisième Pierre il doit la payer 2 puisque Antoine n’en produit pas avec ses cartes marron._
+
+_Bruno veut construire les Fortifications dont le coût est le suivant : 2 Pierres, 1 Argile et 1 Papyrus. Il dispose dans sa cité de 2 Pierres. Il doit donc acheter l’Argile et le Papyrus manquants. Comme son adversaire, Antoine, dispose de 1 Argile dans sa cité mais pas de Papyrus, Bruno doit donc payer 5 pièces à la banque : 3 pour l’Argile (2 de base +1) et 2 pour le Papyrus (2 de base +0)._
+
+<Figure
+  src={tradeFortifications}
+  alt="Exemple d’achat : Bruno produit 2 Pierres, Antoine 1 Argile. Pour les Fortifications (2 Pierres, 1 Argile, 1 Papyrus), Bruno paie 0 + 0 + 3 + 2 = 5 pièces."
+/>
+
+_Antoine veut construire l’Aqueduc qui coûte 3 Pierres. Comme il n’en produit aucune, il doit payer 12 pièces à la banque. En effet, Bruno produit 2 Pierres avec ses cartes marron, ce qui donne un coût d’achat par Pierre de 4 pièces (2+2) et Antoine en a besoin de 3._
+
+<Figure
+  src={tradeAqueduct}
+  alt="Exemple d’achat : Bruno produit 2 Pierres, Antoine aucune. Pour l’Aqueduc (3 Pierres), Antoine paie 4 + 4 + 4 = 12 pièces."
+/>
+
+</Block>
+
+<Block id="coin-cost" title="Coût en pièces" page={9}>
+<Summary>
+
+Le coût en pièces se paie à la banque au moment de la construction.
+
+</Summary>
+
+Certaines cartes ont un coût en pièces qui doit alors être payé à la banque lorsqu’elles sont construites.
+
+_Exemple : La construction du Scriptorium coûte 2 pièces, la construction de la Mine coûte 1 pièce._
+
+</Block>
+
+<Block id="coin-and-resource-cost" title="Coût en pièces et en ressources" page={9}>
+<Summary>
+
+On paie les pièces à la banque, puis on produit ou achète les ressources : les deux s’additionnent.
+
+</Summary>
+
+Certaines cartes ont un coût en pièces et en ressources. Le joueur doit payer le coût en pièces à la banque et soit produire les ressources, soit les obtenir via le commerce.
+
+_Exemple : Bruno veut construire le Caravansérail qui coûte 2 pièces, 1 Verre et 1 Papyrus. Bruno doit payer 7 pièces en tout, 2 pièces pour le coût de la carte, 3 pièces pour le Verre (Antoine en produit 1) et 2 pièces pour le Papyrus (Antoine n’en produit pas)._
+
+<Figure
+  src={coinsAndResources}
+  alt="Bruno ne produit rien, Antoine produit 1 Verre. Pour le Caravansérail (2 pièces, 1 Verre, 1 Papyrus), Bruno paie 2 + 3 + 2 = 7 pièces."
+/>
+
+</Block>
+
+<Block id="chaining" title="Condition de construction gratuite (chaînages)" page={9}>
+<Summary>
+
+Dès l’Âge II, un Bâtiment dont le coût montre un symbole de chaînage blanc est gratuit si sa cité contient déjà le Bâtiment qui porte ce symbole.
+
+<Figure
+  src={chaining}
+  alt="Les Bains portent le symbole Goutte, qu’on retrouve dans le coût de l’Aqueduc ; la Palissade porte le symbole Tour, qu’on retrouve dans le coût des Fortifications."
+/>
+
+</Summary>
+
+Certains Bâtiments octroient un symbole de chaînage (blanc).
+
+Certains Bâtiments des Âges II et III comportent, en dessous de leur coût en ressources, un symbole blanc lié à un Bâtiment d’un Âge précédent.
+
+Si le joueur a, dans sa cité, le Bâtiment qui comporte ce symbole, il peut construire gratuitement cette carte.
+
+_Exemple :_
+
+_Antoine a construit les Bains. Lors de l’Âge II, il peut construire gratuitement l’Aqueduc puisque l’icône Goutte se trouve sur les Bains._
+
+_Bruno a construit la Palissade. Lors de l’Âge III, il pourra construire gratuitement les Fortifications._
+
+<Figure
+  src={chaining}
+  alt="Les Bains portent le symbole Goutte, qu’on retrouve dans le coût de l’Aqueduc ; la Palissade porte le symbole Tour, qu’on retrouve dans le coût des Fortifications."
+/>
+
+</Block>
+
+<Block id="game-flow" title="Déroulement d’une partie" page={10}>
+<Summary>
+
+Âge I, puis Âge II, puis Âge III. Une victoire par suprématie (militaire ou scientifique) arrête la partie aussitôt.
+
+</Summary>
+
+Une partie commence par l’Âge I, se poursuit par l’Âge II et se termine par l’Âge III. En cas de victoire par suprématie (militaire ou scientifique), la partie s’arrête immédiatement : voir la Section « Fin & décompte ».
+
+</Block>
+
+<Block id="age-structure" title="Préparation de la structure" page={10}>
+<Summary>
+
+Au début de chaque Âge, mélanger le paquet et poser les 20 cartes selon la structure de l’Âge, en commençant par la rangée du haut. Les rangées alternent face visible et face cachée.
+
+<Figure
+  src={ageStructures}
+  alt="Les structures des trois Âges, cartes blanches visibles et cartes colorées cachées : Âge I en pyramide (2 cartes en haut, 6 en bas), Âge II en pyramide inversée (6 en haut, 2 en bas), Âge III en 7 rangées de 2, 3, 4, 2, 4, 3 et 2 cartes. Une flèche montre la première carte à poser, en haut à gauche."
+/>
+
+</Summary>
+
+Au début de chaque Âge, mélangez le paquet correspondant puis disposez les 20 cartes selon la structure de l’Âge en cours (cf. Aide de jeu en dernière page de ces règles). Attention, certaines cartes sont posées face visible et d’autres face cachée.
+
+#### Structure des cartes en fonction de l’Âge
+
+_Attention, certaines cartes sont posées face visible et d’autres face cachée._
+
+_Pour plus de facilité, commencez par le point indiqué_ (la flèche, à gauche de la première carte de la rangée du haut).
+
+Chaque rangée chevauche à moitié la précédente. Rangées de haut en bas :
+
+Âge I :
+
+- Rangée 1 : 2 visibles
+- Rangée 2 : 3 cachées
+- Rangée 3 : 4 visibles
+- Rangée 4 : 5 cachées
+- Rangée 5 : 6 visibles
+
+Âge II :
+
+- Rangée 1 : 6 visibles
+- Rangée 2 : 5 cachées
+- Rangée 3 : 4 visibles
+- Rangée 4 : 3 cachées
+- Rangée 5 : 2 visibles
+
+Âge III :
+
+- Rangée 1 : 2 visibles
+- Rangée 2 : 3 cachées
+- Rangée 3 : 4 visibles
+- Rangée 4 : 2 cachées (une à chaque extrémité)
+- Rangée 5 : 4 visibles
+- Rangée 6 : 3 cachées
+- Rangée 7 : 2 visibles
+
+<Figure
+  src={ageStructures}
+  alt="Les structures des trois Âges, cartes blanches visibles et cartes colorées cachées : Âge I en pyramide (2 cartes en haut, 6 en bas), Âge II en pyramide inversée (6 en haut, 2 en bas), Âge III en 7 rangées de 2, 3, 4, 2, 4, 3 et 2 cartes. Une flèche montre la première carte à poser, en haut à gauche."
+/>
+
+</Block>
+
+<Block id="player-turn" title="Tour de jeu" page={10}>
+<Summary>
+
+Chacun son tour ; le premier joueur débute l’Âge I. Prendre une carte accessible (que rien ne recouvre, même en partie) et la jouer de l’une des 3 façons : construire le Bâtiment, la défausser pour des pièces, ou construire une Merveille. Puis retourner les cartes cachées devenues accessibles. Un effet Rejouer obtenu sur la dernière carte de l’Âge est perdu.
+
+<Figure
+  src={accessibleCards}
+  alt="Le bas d’une structure d’Âge I : les quatre cartes de la rangée inférieure, que rien ne recouvre, sont entourées en rouge ; ce sont les cartes accessibles."
+/>
+
+</Summary>
+
+Dans 7 Wonders Duel, les joueurs jouent chacun à leur tour.
+
+Le premier joueur débute l’Âge I.
+
+À son tour, le joueur actif doit choisir une carte « accessible » de la structure de cartes et la jouer. Une carte accessible est une carte qui n’est pas partiellement recouverte par d’autres cartes.
+
+_Exemple : Les Bains, la Mine, le Chantier et le Scriptorium sont accessibles. Toutes les autres cartes ne sont pas accessibles pour le moment._
+
+<Figure
+  src={accessibleCards}
+  alt="Le bas d’une structure d’Âge I : les quatre cartes de la rangée inférieure, que rien ne recouvre, sont entourées en rouge ; ce sont les cartes accessibles."
+/>
+
+Le joueur peut jouer la carte qu’il a choisie de 3 façons différentes :
+
+1. Construire le Bâtiment.
+2. Défausser la carte pour obtenir des pièces.
+3. Construire une Merveille.
+
+Après avoir joué sa carte, le joueur actif doit retourner toutes les éventuelles cartes cachées devenues accessibles.
+
+_Notes :_
+
+- _Certaines Merveilles permettent au joueur actif de rejouer. Il commence son nouveau tour après avoir révélé les cartes devenues accessibles._
+- _Si un joueur bénéficie d’un effet rejouer à la fin d’un Âge (lorsque la structure est vide), cet effet est perdu._
+
+</Block>
+
+<Block id="build-building" title="1. Construire un Bâtiment" page={10}>
+<Summary>
+
+Payer le coût du Bâtiment et le poser devant soi, dans sa cité. Ranger ses Bâtiments par couleur.
+
+</Summary>
+
+Pour construire un Bâtiment, le joueur s’acquitte du coût du Bâtiment et le place devant lui. Ce Bâtiment appartient désormais à sa cité.
+
+Au fur et à mesure que la partie avance, classez vos Bâtiments par couleur pour faciliter la lecture de votre cité.
+
+<Figure
+  src={city}
+  alt="Une cité dont les cartes sont rangées en colonnes par couleur : marron, grise, bleue, rouge et verte."
+/>
+
+</Block>
+
+<Block id="discard" title="2. Défausser pour obtenir des pièces" page={10}>
+<Summary>
+
+Défausser la carte face cachée et prendre **2 pièces + 1 par carte jaune** de sa cité. La défausse se consulte à tout moment.
+
+</Summary>
+
+Le joueur défausse la carte et prend de la banque 2 pièces + 1 pièce par carte jaune dans sa cité. L’argent s’ajoute au trésor de sa cité.
+
+Les cartes défaussées sont mises face cachée à côté du plateau. Les joueurs sont libres de consulter la défausse à tout moment.
+
+_Exemple : Bruno défausse l’Aqueduc. Il gagne 4 pièces car il possède dans sa cité la Taverne et le Dépôt d’Argile._
+
+<Figure
+  src={discard}
+  alt="Les deux cartes jaunes de Bruno, la Taverne et le Dépôt d’Argile ; la carte défaussée rejoint face cachée la défausse, et Bruno reçoit une pièce de 3 et une pièce de 1."
+/>
+
+</Block>
+
+<Block id="build-wonder" title="3. Construire une Merveille" page={11}>
+<Summary>
+
+Payer le coût de la Merveille (pas celui de la carte Âge), puis glisser la carte Âge face cachée sous la Merveille : elle n’a aucun effet. **7 Merveilles au plus par partie** : dès que la 7e est construite, la dernière Merveille non construite retourne dans la boîte.
+
+</Summary>
+
+Le joueur s’acquitte du coût de la Merveille (pas celui de la carte Âge) puis il place la carte Âge face cachée partiellement sous la carte Merveille.
+
+La carte Âge utilisée est sans effet, elle sert uniquement à indiquer que la Merveille est construite.
+
+_Exemple : Antoine prend une carte accessible au choix pour construire le Colosse qui coûte 3 Argile et 1 Verre. Après s’être acquitté du coût du Colosse (pas de la carte), il la glisse face cachée sous le côté droit du Colosse et avance le pion Conflit de 2 cases._
+
+<Figure
+  src={wonderConstruction}
+  alt="Le Colosse (coût : 3 Argile et 1 Verre ; effet : 2 Boucliers et 3 points de victoire), avec une carte Âge face cachée glissée sous son côté droit."
+/>
+
+> **7 Merveilles, pas une de plus !**
+>
+> Seulement 7 Merveilles peuvent être construites durant une partie. Dès que le joueur actif construit la 7e Merveille du jeu, la dernière Merveille qui n’est pas encore construite est immédiatement remise dans la boîte.
+>
+> _Exemple : Antoine vient de construire le Colosse. 7 Merveilles ont été construites dans la partie (4 par Bruno, 3 par Antoine). Antoine remet dans la boîte les Pyramides._
+
+<Figure
+  src={sevenWonders}
+  alt="Bruno a construit ses 4 Merveilles, Antoine 3, chacune avec une carte Âge glissée dessous ; une flèche retire de la partie les Pyramides, la Merveille d’Antoine restée non construite."
+/>
+
+</Block>
+
+<Block id="end-of-age" title="Fin d’un Âge" page={11}>
+<Summary>
+
+L’Âge finit quand les 20 cartes de la structure sont jouées. Préparer la structure suivante. **Le joueur mené militairement** (pion Conflit de son côté) choisit qui débute l’Âge suivant ; pion au centre, c’est le dernier joueur actif qui choisit.
+
+</Summary>
+
+Un Âge prend fin lorsque les 20 cartes de la structure ont été jouées.
+
+Préparez la structure de l’Âge suivant.
+
+Le joueur mené militairement choisit quel joueur débute l’Âge suivant.
+
+On considère qu’un joueur est mené militairement si le pion Conflit est de son côté du plateau.
+
+Dans le cas où le pion est au centre du plateau, le joueur qui débute l’Âge est choisi par le dernier joueur actif (c’est-à-dire celui qui a joué la dernière carte de l’Âge précédent).
+
+</Block>
+
+<Block id="military" title="Militaire" page={12}>
+<Summary>
+
+Chaque Bouclier (cartes rouges, Merveilles) avance aussitôt le pion Conflit d’une case vers la capitale adverse ; le pion peut faire des allers-retours. Quand il entre dans une zone, le joueur actif applique le jeton Militaire de la zone puis le remet dans la boîte. Pion sur la capitale adverse : victoire immédiate (voir « Fin & décompte »).
+
+</Summary>
+
+Chaque bouclier représenté sur les Bâtiments militaires (cartes rouges) ou les Merveilles permet à son propriétaire d’avancer immédiatement d’une case le pion Conflit dans la direction de la capitale adverse. Le pion Conflit est donc susceptible de faire des allers-retours sur la piste.
+
+Quand le pion Conflit entre dans une zone (délimitée par des pointillés), le joueur actif applique l’effet du jeton correspondant puis remet le jeton dans la boîte.
+
+_Exemple : Antoine construit le Champs de Tir, un Bâtiment militaire qui comporte 2 boucliers. Il avance aussitôt le pion Conflit de deux cases en direction de la capitale adverse. Il entre dans une nouvelle zone et applique le jeton Militaire. Bruno se défausse de 2 pièces puis le jeton est remis dans la boîte._
+
+Si le pion Conflit atteint la case capitale de l’adversaire, la partie s’arrête aussitôt : voir la Section « Fin & décompte ».
+
+<Figure
+  src={militaryScience}
+  alt="Le plateau. À gauche, le Champs de Tir et ses 2 Boucliers entourés ; le pion Conflit avance de deux cases et entre dans la zone d’un jeton Militaire de 2 pièces, retiré du plateau ; une flèche montre la case capitale. À droite, deux cartes vertes forment une paire de symboles Pilon et mortier, reliée aux 5 jetons Progrès du plateau."
+/>
+
+</Block>
+
+<Block id="science" title="Science et progrès" page={12}>
+<Summary>
+
+Chaque paire de symboles scientifiques identiques donne aussitôt un jeton Progrès du plateau, au choix, gardé jusqu’à la fin. Les symboles viennent des cartes vertes et d’un jeton Progrès. 6 symboles différents : victoire immédiate (voir « Fin & décompte »).
+
+</Summary>
+
+Il existe dans le jeu 7 symboles scientifiques différents : Sphère armillaire, Balance, Cadran solaire, Pilon et mortier, Fil à plomb, Plume et Roue.
+
+Chaque fois qu’un joueur réunit une paire de symboles scientifiques identiques, il choisit immédiatement l’un des jetons Progrès sur le plateau de jeu. Ce jeton sera conservé dans sa cité jusqu’à la fin de la partie.
+
+_Précision : Les symboles scientifiques se trouvent sur les Bâtiments scientifiques (cartes vertes) et sur un jeton Progrès._
+
+Si un joueur réunit 6 symboles scientifiques différents, la partie s’arrête aussitôt : voir la Section « Fin & décompte ».
+
+<Figure
+  src={militaryScience}
+  alt="Le plateau. À gauche, le Champs de Tir et ses 2 Boucliers entourés ; le pion Conflit avance de deux cases et entre dans la zone d’un jeton Militaire de 2 pièces, retiré du plateau ; une flèche montre la case capitale. À droite, deux cartes vertes forment une paire de symboles Pilon et mortier, reliée aux 5 jetons Progrès du plateau."
+/>
+
+</Block>
