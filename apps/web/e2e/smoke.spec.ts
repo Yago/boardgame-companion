@@ -1,6 +1,22 @@
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
 import { expect, test } from "@playwright/test"
+import type { Game, ReferenceEntry } from "@workspace/game-kit"
+import { parse } from "yaml"
 
 import { games } from "../src/games"
+
+/** The Fiches of a category, read from its YAML: the app bundles them. */
+function readEntries(game: Game, category: string): ReferenceEntry[] {
+  const file = join(
+    import.meta.dirname,
+    "../../../games",
+    game.slug,
+    "reference",
+    `${category}.yaml`
+  )
+  return parse(readFileSync(file, "utf8")) as ReferenceEntry[]
+}
 
 // Generic over the registry: every Game added is covered without a new test.
 for (const game of games) {
@@ -102,14 +118,67 @@ for (const game of games) {
         page.getByText("La Vidéo de règles de ce jeu arrive bientôt.")
       ).toBeVisible()
 
-      await page.goto(`/${game.slug}/reference`)
-      await expect(
-        page.getByText("Les Fiches de ce jeu arrivent bientôt.")
-      ).toBeVisible()
-      await expect(
-        page.getByRole("group", { name: "Niveau de lecture" })
-      ).toBeVisible()
+      if (game.reference.length === 0) {
+        await page.goto(`/${game.slug}/reference`)
+        await expect(
+          page.getByText("Les Fiches de ce jeu arrivent bientôt.")
+        ).toBeVisible()
+        await expect(
+          page.getByRole("group", { name: "Niveau de lecture" })
+        ).toBeVisible()
+      }
     })
+
+    if (game.reference.length > 0) {
+      const categories = game.reference.map((category) => ({
+        category,
+        // Without an Expansion, only the base Fiches show.
+        entries: readEntries(game, category.id).filter(
+          (entry) => entry.expansion === undefined
+        ),
+      }))
+      const entries = categories.flatMap(({ entries }) => entries)
+
+      test("la Référence affiche ses Fiches dans les deux niveaux", async ({
+        page,
+      }) => {
+        await page.goto(`/${game.slug}/reference`)
+        await expect(
+          page.getByRole("group", { name: "Niveau de lecture" })
+        ).toBeVisible()
+        for (const { category } of categories)
+          await expect(
+            page.getByRole("heading", { level: 2, name: category.name })
+          ).toBeVisible()
+        for (const entry of entries)
+          await expect(
+            page.locator(`[id="${entry.id}"]`).getByRole("heading", {
+              level: 3,
+              name: entry.name,
+            })
+          ).toBeAttached()
+
+        const [first] = entries
+        const card = page.locator(`[id="${first?.id}"]`)
+        const summary = await card.innerText()
+        await page
+          .getByRole("group", { name: "Niveau de lecture" })
+          .getByRole("link", { name: "Règles complètes" })
+          .click()
+        await expect(page).toHaveURL(/level=full/)
+        await expect(card).not.toHaveText(summary)
+      })
+
+      test.describe("sur un petit écran", () => {
+        test.use({ viewport: { width: 390, height: 844 } })
+
+        test("l'ancre d'une Fiche l'amène à l'écran", async ({ page }) => {
+          const last = entries.at(-1)
+          await page.goto(`/${game.slug}/reference#${last?.id}`)
+          await expect(page.locator(`[id="${last?.id}"]`)).toBeInViewport()
+        })
+      })
+    }
 
     const [expansion] = game.expansions
     if (expansion) {

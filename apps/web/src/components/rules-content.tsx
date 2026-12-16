@@ -1,6 +1,12 @@
-import { useRouteContext } from "@tanstack/react-router"
+import { Link, useParams, useRouteContext } from "@tanstack/react-router"
 import { isBlockShown, useSession } from "@workspace/game-kit"
-import type { BlockProps, FigureProps, Level } from "@workspace/game-kit"
+import type {
+  BlockProps,
+  FigureProps,
+  Level,
+  ReferenceEntry,
+  SymbolProps,
+} from "@workspace/game-kit"
 import { MDXProvider } from "@mdx-js/react"
 import type { MDXComponents } from "mdx/types"
 import { ExpansionBadge, VariantBadge } from "@/components/session-badge"
@@ -13,6 +19,7 @@ import {
 } from "react"
 
 const LevelContext = createContext<Level>("summary")
+const ReferenceContext = createContext<ReferenceEntry[]>([])
 
 /** Wraps a Block's Synthèse in a Section's MDX. */
 export function Summary({ children }: { children?: ReactNode }) {
@@ -77,10 +84,39 @@ export function Figure({ src, alt }: FigureProps) {
   )
 }
 
+/**
+ * `<Symbol>`: the pictogram of a Fiche at the height of the text, linking to
+ * the Fiche in the Reference Tab. An unknown id renders nothing: the content
+ * check rejects it at build time.
+ */
+export function SymbolIcon({ id }: SymbolProps) {
+  const entries = use(ReferenceContext)
+  const level = use(LevelContext)
+  const { gameSlug } = useParams({ strict: false })
+  const entry = entries.find((entry) => entry.id === id)
+  if (!entry || !gameSlug) return null
+
+  return (
+    <Link
+      to="/$gameSlug/reference"
+      params={{ gameSlug }}
+      search={level === "full" ? { level } : {}}
+      hash={entry.id}
+    >
+      <img
+        src={entry.image}
+        alt={entry.name}
+        className="inline-block h-[1em] w-auto align-baseline"
+      />
+    </Link>
+  )
+}
+
 const components: MDXComponents = {
   Block,
   Figure,
   Summary,
+  Symbol: SymbolIcon,
   ol: (props) => (
     <ol
       className="list-decimal space-y-1 pl-6 marker:text-primary"
@@ -92,17 +128,21 @@ const components: MDXComponents = {
   ),
 }
 
-/** Renders a Section's MDX at the given level. */
+/** Renders a Section's MDX at the given level, its Symbols from `entries`. */
 export function RulesContent({
   level,
+  entries,
   children,
 }: {
   level: Level
+  entries: ReferenceEntry[]
   children: ReactNode
 }) {
   return (
     <LevelContext value={level}>
-      <MDXProvider components={components}>{children}</MDXProvider>
+      <ReferenceContext value={entries}>
+        <MDXProvider components={components}>{children}</MDXProvider>
+      </ReferenceContext>
     </LevelContext>
   )
 }

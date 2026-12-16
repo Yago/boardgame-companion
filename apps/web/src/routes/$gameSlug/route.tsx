@@ -24,6 +24,15 @@ export const Route = createFileRoute("/$gameSlug")({
     if (!game) throw notFound()
     return { game }
   },
+  // The Fiches serve both the Reference Tab and the Symbols of the Sections.
+  loader: async ({ context }) => ({
+    reference: await Promise.all(
+      context.game.reference.map(async (category) => ({
+        category,
+        entries: (await category.entries()).default,
+      }))
+    ),
+  }),
   component: GameLayout,
 })
 
