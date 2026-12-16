@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-import { expect, test } from "@playwright/test"
-import type { Game, ReferenceEntry } from "@workspace/game-kit"
+import { expect, test, type Page } from "@playwright/test"
+import type { Game, ReferenceEntry, Rulebook } from "@workspace/game-kit"
 import { foldTerm, searchDocuments } from "@workspace/game-kit/search"
 import { parse } from "yaml"
 
@@ -36,6 +36,34 @@ function firstBlock(game: Game, entries: ReferenceEntry[]) {
       document.expansion === undefined &&
       document.variant === undefined
   )
+}
+
+/** Waits for the service worker to be active and to control the page. */
+async function waitForServiceWorker(page: Page) {
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready
+  })
+  // The very first load may stay uncontrolled until the worker claims it.
+  if (!(await page.evaluate(() => navigator.serviceWorker.controller)))
+    await page.reload()
+  await expect
+    .poll(() => page.evaluate(() => !!navigator.serviceWorker.controller))
+    .toBe(true)
+}
+
+/** The Rulebook shows its first page, painted opaque by pdf.js. */
+async function expectFirstPage(page: Page, rulebook: Rulebook) {
+  await expect(page.getByText(/^Page 1 \/ \d+$/)).toBeVisible()
+  const canvas = page.getByRole("img", { name: `${rulebook.name}, page 1` })
+  await expect
+    .poll(() =>
+      canvas.evaluate((canvas: HTMLCanvasElement) => {
+        const context = canvas.getContext("2d")
+        const { width, height } = canvas
+        return context?.getImageData(width / 2, height / 2, 1, 1).data[3]
+      })
+    )
+    .toBe(255)
 }
 
 // Generic over the registry: every Game added is covered without a new test.
@@ -352,6 +380,103 @@ for (const game of games) {
           await expect(dialog).toHaveCount(0)
           await expect(page.getByText(/^Page 1 \/ \d+$/)).toBeVisible()
         }
+      })
+    }
+
+    test("recharger hors-ligne affiche la Section et la recherche", async ({
+      page,
+      context,
+    }) => {
+      const entries = game.reference
+        .flatMap((category) => readEntries(game, category.id))
+        .filter((entry) => entry.expansion === undefined)
+      const block = firstBlock(game, entries)
+      expect(block?.kind).toBe("block")
+      if (block?.kind !== "block") return
+
+      await page.goto(rulesPath)
+      await waitForServiceWorker(page)
+      await context.setOffline(true)
+      await page.goto(`/${game.slug}/rules/${game.sections.at(-1)?.id}`)
+      await expect(
+        page.getByRole("heading", { level: 1, name: game.name })
+      ).toBeVisible()
+      await expect(page.locator("main section[id]").first()).toBeVisible()
+
+      await page.getByRole("button", { name: "Rechercher" }).click()
+      const dialog = page.getByRole("dialog", { name: "Rechercher" })
+      await dialog
+        .getByRole("searchbox", { name: "Rechercher dans les règles" })
+        .fill(foldTerm(block.title))
+      await expect(
+        dialog.locator(
+          `a[href="/${game.slug}/rules/${block.sectionId}#${block.blockId}"]`
+        )
+      ).toBeVisible()
+    })
+
+    if (game.rulebooks.length > 0) {
+      // An Expansion's Rulebook proves the button downloads them all.
+      const rulebook =
+        game.rulebooks.find(({ expansion }) => expansion) ?? game.rulebooks[0]
+      const rulebookPath = `/${game.slug}/rulebooks/${rulebook?.id}?page=1`
+
+      test("le bouton hors-ligne rend un Livret lisible sans réseau", async ({
+        page,
+        context,
+      }) => {
+        await page.goto(rulesPath)
+        await waitForServiceWorker(page)
+        await page.getByRole("button", { name: "Partie" }).click()
+        const dialog = page.getByRole("dialog", { name: "Partie" })
+        const section = dialog.getByRole("region", { name: "Hors-ligne" })
+        await section
+          .getByRole("button", { name: "Rendre ce jeu disponible hors-ligne" })
+          .click()
+        await expect(
+          section.getByText("Disponible hors-ligne", { exact: true })
+        ).toBeVisible({ timeout: 30_000 })
+        const cached = await page.evaluate(async () => {
+          const cache = await caches.open("game-media")
+          const keys = await cache.keys()
+          return keys.filter(({ url }) => url.endsWith(".pdf")).length
+        })
+        expect(cached).toBe(game.rulebooks.length)
+
+        await page.keyboard.press("Escape")
+        await expect(dialog).toBeHidden()
+        await page.getByRole("button", { name: "Partie" }).click()
+        await expect(
+          section.getByText("Disponible hors-ligne", { exact: true })
+        ).toBeVisible()
+
+        await context.setOffline(true)
+        await page.goto(rulebookPath)
+        if (rulebook) await expectFirstPage(page, rulebook)
+      })
+
+      test("un Livret ouvert reste lisible hors-ligne", async ({
+        page,
+        context,
+      }) => {
+        await page.goto(rulesPath)
+        await waitForServiceWorker(page)
+        await page.goto(rulebookPath)
+        if (rulebook) await expectFirstPage(page, rulebook)
+        // The service worker stores the response just after serving it.
+        await expect
+          .poll(() =>
+            page.evaluate(async () => {
+              const cache = await caches.open("game-media")
+              const keys = await cache.keys()
+              return keys.some(({ url }) => url.endsWith(".pdf"))
+            })
+          )
+          .toBe(true)
+
+        await context.setOffline(true)
+        await page.reload()
+        if (rulebook) await expectFirstPage(page, rulebook)
       })
     }
 
