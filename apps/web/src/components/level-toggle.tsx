@@ -3,7 +3,7 @@ import { useSearch } from "@tanstack/react-router"
 import { CurrentLink } from "@/components/current-link"
 
 const option =
-  "flex-1 rounded-full px-3 py-1.5 text-center text-sm font-semibold text-muted-foreground aria-[current=true]:bg-card aria-[current=true]:text-accent-foreground aria-[current=true]:shadow-raised"
+  "flex-1 rounded-full px-3 py-1.5 text-center text-sm font-semibold text-muted-foreground aria-[current=true]:bg-card aria-[current=true]:text-accent-foreground aria-[current=true]:shadow-raised dark:aria-[current=true]:bg-accent"
 
 /** Segmented control between Synthèse and Règles complètes, kept in the URL. */
 export function LevelToggle() {

@@ -1,6 +1,9 @@
+import { useRouteContext } from "@tanstack/react-router"
+import { isBlockShown, useSession } from "@workspace/game-kit"
 import type { BlockProps, Level } from "@workspace/game-kit"
 import { MDXProvider } from "@mdx-js/react"
 import type { MDXComponents } from "mdx/types"
+import { ExpansionBadge, VariantBadge } from "@/components/session-badge"
 import {
   Children,
   createContext,
@@ -16,13 +19,23 @@ export function Summary({ children }: { children?: ReactNode }) {
   return <>{children}</>
 }
 
-/** A rule unit: shows its Synthèse or its Règles complètes, per the level. */
+/**
+ * A rule unit: shows its Synthèse or its Règles complètes, per the level.
+ * An Expansion or Variant Block shows only while it is active in the Session.
+ */
 export function Block({
   id,
   title,
+  expansion,
+  variant,
   children,
 }: BlockProps & { children?: ReactNode }) {
+  const { game } = useRouteContext({ from: "/$gameSlug" })
+  const session = useSession()
   const level = use(LevelContext)
+  if (!isBlockShown({ expansion, variant }, session)) return null
+  const blockExpansion = game.expansions.find(({ id }) => id === expansion)
+  const blockVariant = game.variants.find(({ id }) => id === variant)
   const isSummary = (child: ReactNode) =>
     isValidElement(child) && child.type === Summary
   const parts = Children.toArray(children).filter((child) =>
@@ -38,6 +51,12 @@ export function Block({
       <h2 id={`${id}-title`} className="mb-2 text-lg font-extrabold">
         {title}
       </h2>
+      {(blockExpansion || blockVariant) && (
+        <div className="mb-2 flex flex-wrap gap-1.5">
+          {blockExpansion && <ExpansionBadge expansion={blockExpansion} />}
+          {blockVariant && <VariantBadge variant={blockVariant} />}
+        </div>
+      )}
       <div className="flex flex-col gap-3">{parts}</div>
     </section>
   )

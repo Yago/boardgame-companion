@@ -7,6 +7,7 @@ import { readFile } from "node:fs/promises"
 import { join, relative, resolve } from "node:path"
 import { Glob } from "bun"
 
+import type { Game } from "./index.ts"
 import { checkSection, formatIssue, type Issue } from "./check/index.ts"
 
 const [command, dir = "."] = process.argv.slice(2)
@@ -16,13 +17,18 @@ if (command !== "check") {
 }
 
 const root = resolve(dir)
+const { game } = (await import(join(root, "game.ts"))) as { game: Game }
+const declared = {
+  expansions: game.expansions.map((expansion) => expansion.id),
+  variants: game.variants.map((variant) => variant.id),
+}
 const issues: Issue[] = []
 let files = 0
 for await (const path of new Glob("rules/**/*.mdx").scan(root)) {
   files++
   const source = await readFile(join(root, path), "utf8")
   issues.push(
-    ...checkSection(source, relative(process.cwd(), join(root, path)))
+    ...checkSection(source, relative(process.cwd(), join(root, path)), declared)
   )
 }
 

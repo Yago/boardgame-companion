@@ -562,7 +562,17 @@ describe("merge", () => {
         `${join(s.repo, "factory/bin/gate")} 001-some-feature --merge`
       )
     ).toHaveLength(1)
-    expect(s.fake.called("gh pr merge 42 --squash")).toHaveLength(1)
+    expect(
+      s.fake.called("gh pr merge 42 --squash --match-head-commit")
+    ).toHaveLength(1)
+    // The gate checks the synced commit, which is pushed, then merged as is.
+    const order = [
+      "factory/bin/gate",
+      "git push origin factory/",
+      "gh pr merge",
+    ].map((p) => s.fake.calls.findIndex((c) => c.includes(p)))
+    expect(order.every((i) => i >= 0)).toBe(true)
+    expect([...order].sort((a, b) => a - b)).toEqual(order)
     expect(s.factory.load(job.id).stage).toBe("merged")
     expect(s.out).toEqual(["001-some-feature: merged PR #42"])
   })
@@ -659,5 +669,212 @@ describe("cost", () => {
     )
     // opus: 1M input × $4 + 0.1M output × $20 = $6 per message, two distinct messages
     expect(s.factory.costUsd(job)).toBe(12)
+  })
+})
+
+describe("robustness", () => {
+  test("a dead owner's lock is reclaimed, and the new lock names its owner", () => {
+    s = setup()
+    const job = makeJob(s)
+    const lock = join(s.factory.jobDir(job.id), ".lock")
+    writeFileSync(lock, "999999999") // no such process
+    s.factory.load(job.id)
+    expect(readFileSync(lock, "utf8")).toMatch(
+      new RegExp(`^${process.pid} [0-9a-f-]{36}$`)
+    )
+    s.factory.releaseLocks()
+    expect(existsSync(lock)).toBe(false)
+  })
+
+  test("a late reclaimer never removes the lock its rival took over", () => {
+    s = setup()
+    const job = makeJob(s)
+    const lock = join(s.factory.jobDir(job.id), ".lock")
+    const stale = "999999999 dead-token"
+    writeFileSync(lock, stale)
+    // B reads the stale lock, then A reclaims it and locks the job.
+    s.factory.load(job.id)
+    const taken = readFileSync(lock, "utf8")
+    const b = setup().factory
+    const reclaim = (seen: string) => b["reclaimStaleLock"](lock, seen)
+    // A's marker for that token is held by a live process: B waits.
+    expect(reclaim(stale)).toBe(false)
+    expect(readFileSync(lock, "utf8")).toBe(taken)
+    // A's marker holder died: B takes the next level, sees a new token, leaves it.
+    writeFileSync(`${lock}.reclaim-dead-token-1`, "999999999")
+    expect(reclaim(stale)).toBe(true)
+    expect(readFileSync(lock, "utf8")).toBe(taken)
+  })
+
+  test("a job still in intake can be rejected, which frees its slot", () => {
+    s = setup()
+    const job = makeJob(s, { stage: "intake" })
+    s.factory.cmdReject(job, "Ticket fermé.")
+    expect(s.factory.load(job.id).stage).toBe("rejected")
+    expect(s.fake.called("gh issue edit 7 --remove-label factory")).toEqual([
+      "gh issue edit 7 --remove-label factory",
+    ])
+    expect(() => s.factory.cmdReject(s.factory.load(job.id), "Encore")).toThrow(
+      "already rejected"
+    )
+  })
+
+  test("summary reads jobs without locking them", () => {
+    s = setup()
+    const job = makeJob(s, { issue: 12 })
+    s.factory.cmdSummary(["12", job.id])
+    expect(existsSync(join(s.factory.jobDir(job.id), ".lock"))).toBe(false)
+    expect(s.out[1]).toContain("001-some-feature  #12")
+  })
+
+  test("a forked agent's transcript doesn't break the cost", () => {
+    s = setup()
+    const job = makeJob(s)
+    const dir = join(s.repo, "transcripts", "session-1", "subagents")
+    mkdirSync(dir, { recursive: true })
+    writeFileSync(
+      join(dir, "agent-fork.jsonl"),
+      [JSON.stringify({ type: "fork-context-ref" }), "{half a line"].join("\n")
+    )
+    expect(s.factory.costUsd(job)).toBe(0)
+  })
+
+  test("needs-info → intake can run again after GitHub failed", () => {
+    s = setup()
+    const job = makeJob(s, { stage: "needs-info" })
+    write(s, job, "intake.md", "DECISION: NEEDS-INFO\n\n## Summary\n- ?\n")
+    s.fake.on("gh issue view 7", { code: 1, stderr: "HTTP 502" })
+    expect(() => adv(job, "intake")).toThrow("HTTP 502")
+    expect(existsSync(join(s.factory.jobDir(job.id), "intake.md"))).toBe(true)
+    s.fake.json("gh issue view 7", issue(7))
+    expect(adv(job, "intake").stage).toBe("intake")
+    expect(existsSync(join(s.factory.jobDir(job.id), "intake-1.md"))).toBe(true)
+  })
+
+  test("feedback without a free slot is saved and resumed by the queue later", () => {
+    s = setup({ concurrency: 1 })
+    makeJob(s, { id: "001-busy", issue: 2, stage: "build", round: 1 })
+    const job = makeJob(s, {
+      id: "002-escalated",
+      issue: 3,
+      stage: "needs-human",
+      round: 3,
+      agents: reviewers,
+      pr: 42,
+    })
+    write(s, job, "decision.md", "ESCALATE\n\n## Why\nx\n")
+    const past = new Date("2020-01-01")
+    utimesSync(join(s.factory.jobDir(job.id), "decision.md"), past, past)
+    s.factory.cmdFeedback(job, "Use the existing Button.")
+    expect(s.out.at(-1)).toContain("feedback-1.md saved; waits for a free slot")
+    expect(s.factory.load(job.id).stage).toBe("needs-human")
+    expect(() => adv(s.factory.load(job.id), "build")).toThrow(
+      "concurrency 1 reached"
+    )
+
+    s.out.length = 0
+    s.factory.save({ ...s.factory.load("001-busy"), stage: "merged" })
+    s.fake
+      .json("gh pr view 42 --json state", { state: "OPEN" })
+      .json("gh issue list", [{ number: 3, title: "Escalated" }])
+    s.factory.cmdQueue()
+    expect(s.out).toEqual([
+      "resume\t3\t002-escalated\tneeds-human\tfeedback given",
+    ])
+    expect(adv(s.factory.load(job.id), "build").round).toBe(4)
+  })
+
+  test("a running job whose issue closed is dropped, and rejecting it frees the slot", () => {
+    s = setup({ concurrency: 1 })
+    const job = makeJob(s, {
+      id: "001-closed",
+      issue: 2,
+      stage: "build",
+      round: 1,
+      agents: reviewers,
+      pr: 42,
+    })
+    s.fake
+      .json("gh pr view 42 --json state", { state: "OPEN" })
+      .json("gh issue list", [{ number: 3, title: "Next" }])
+      .json("gh api repos/{owner}/{repo}/issues/3/", [[]])
+    s.factory.cmdQueue()
+    expect(s.out).toEqual([
+      "hold\t3\t-\t-\tconcurrency 1 reached",
+      "drop\t2\t001-closed\tbuild\tissue is closed or no longer labeled factory",
+    ])
+    s.factory.cmdReject(job, "Ticket fermé.")
+    expect(s.factory.load(job.id).stage).toBe("rejected")
+    expect(s.fake.called("gh issue edit 2 --remove-label factory")).toEqual([
+      "gh issue edit 2 --remove-label factory",
+    ])
+    expect(s.fake.called("gh pr close 42")).toHaveLength(1)
+    s.out.length = 0
+    s.factory.cmdQueue()
+    expect(s.out).toEqual(["new\t3\t-\t-\tNext"])
+  })
+
+  test("agents refuses a routing without reviewers and keeps the old one", () => {
+    s = setup()
+    const job = makeJob(s, {
+      intake: {
+        decision: "ACCEPT",
+        rescoped: false,
+        risk: "low",
+        surfaces: [],
+      },
+      agents: reviewers,
+    })
+    expect(() => s.factory.cmdAgents(job, "{}")).toThrow(
+      "at least one reviewer"
+    )
+    expect(() =>
+      s.factory.cmdAgents(job, '{"reviewers": {"code": 1}}')
+    ).toThrow("at least one reviewer")
+    expect(s.factory.load(job.id).agents).toEqual(reviewers)
+  })
+
+  test("blockers are read across every page of dependencies", () => {
+    s = setup()
+    s.fake
+      .json("gh issue view 8", issue(8))
+      .json("gh api repos/{owner}/{repo}/issues/8/", [
+        [{ number: 5, state: "closed" }],
+        [{ number: 6, state: "open" }],
+      ])
+    expect(() => s.factory.cmdCreate(8)).toThrow(
+      "issue #8 is blocked by open #6"
+    )
+    expect(s.fake.called("gh api")[0]).toContain("--paginate --slurp")
+  })
+
+  test("a marked comment from someone else is the author's, not the factory's", () => {
+    s = setup()
+    const job = makeJob(s, { stage: "needs-info" })
+    const ask = {
+      author: { login: "operator" },
+      body: `${MARKER}\n?`,
+      createdAt: "t1",
+    }
+    const answer = {
+      author: { login: "author" },
+      body: "Voilà",
+      createdAt: "t2",
+    }
+    const fake = {
+      author: { login: "author" },
+      body: `${MARKER}\nencore ?`,
+      createdAt: "t3",
+    }
+    expect(
+      s.factory.repliedSinceQuestion(
+        issue(7, { comments: [ask, answer, fake] })
+      )
+    ).toBe(true)
+    s.fake.json("gh issue view 7", issue(7, { comments: [ask, answer, fake] }))
+    s.factory.writeIssueMd(job)
+    const md = readFileSync(join(s.factory.jobDir(job.id), "issue.md"), "utf8")
+    expect(md).toContain("### factory, t1")
+    expect(md).toContain("### @author, t3")
   })
 })

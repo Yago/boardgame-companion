@@ -111,6 +111,33 @@ for (const game of games) {
       ).toBeVisible()
     })
 
+    const [expansion] = game.expansions
+    if (expansion) {
+      test("la Partie garde son Extension au rechargement et à « Nouvelle partie »", async ({
+        page,
+      }) => {
+        await page.goto(rulesPath)
+        const badges = page.getByRole("list", { name: "Extensions actives" })
+        await expect(badges).toHaveCount(0)
+
+        await page.getByRole("button", { name: "Partie" }).click()
+        const dialog = page.getByRole("dialog", { name: "Partie" })
+        const toggle = dialog.getByRole("switch", { name: expansion.name })
+        await expect(toggle).not.toBeChecked()
+        await toggle.click()
+        await expect(toggle).toBeChecked()
+        await expect(badges.getByText(expansion.name)).toBeVisible()
+
+        await page.reload()
+        await expect(badges.getByText(expansion.name)).toBeVisible()
+
+        await page.getByRole("button", { name: "Partie" }).click()
+        await dialog.getByRole("button", { name: "Nouvelle partie" }).click()
+        await expect(toggle).toBeChecked()
+        await expect(badges.getByText(expansion.name)).toBeVisible()
+      })
+    }
+
     for (const section of game.sections) {
       test(`la Section « ${section.name} » affiche ses Blocs dans les deux niveaux`, async ({
         page,

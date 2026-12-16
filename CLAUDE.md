@@ -14,8 +14,8 @@ Bun + Turborepo monorepo:
 
 - `apps/web/`: the Vite + React SPA.
 - `packages/ui/`: shared shadcn components (`src/components/`) and the Tailwind v4 theme (`src/styles/globals.css`).
-- `packages/game-kit/`: the contract between the app and the Games (types, content check and its `game-kit check` CLI).
-- `games/<slug>/`: one workspace package per Game (`game.ts`, `rules/*.mdx`, `rulebooks/`), registered in `apps/web/src/games.ts`. Besides its Sections, `game.ts` declares `accent`, `players`, `duration` and `age`.
+- `packages/game-kit/`: the contract between the app and the Games (types, content check and its `game-kit check` CLI, the Session store persisted in localStorage, and the `useSession` / `useSessionToolState` hooks under `SessionProvider` / `ToolProvider`).
+- `games/<slug>/`: one workspace package per Game (`game.ts`, `rules/*.mdx`, `rulebooks/`), registered in `apps/web/src/games.ts`. Besides its Sections, `game.ts` declares `accent`, `players`, `duration`, `age`, its `expansions` (with a badge `color`), `variants` and `tools`.
 - `factory/`: the software factory (see below). Not app code.
 
 ## Conventions
@@ -52,6 +52,6 @@ A package gets its tests into the gate by having a `test` script; never edit `fa
 
 `/factory run` builds every open GitHub issue labeled `factory` through intake → spec → build → gate → review → approve, one PR per issue. Issues with an open "blocked by" dependency wait until their blockers are closed. State is in `factory/jobs/` (gitignored); `factory/bin/job` is its only writer. Checks: `factory/checks.sh`. Dashboard: `factory/bin/dashboard`, then open http://localhost:8000/dashboard.html.
 
-The scripts in `factory/bin/` are Bun ports of the zazencodes reference (software-factory-claude-code-v2); their logic and tests are in `factory/src/` and `factory/test/`. `factory/`, `.claude/agents/` and `.claude/skills/factory/` are protected paths: no factory job may change them.
+The scripts in `factory/bin/` are Bun ports of the zazencodes reference (software-factory-claude-code-v2); their logic and tests are in `factory/src/` and `factory/test/`. `factory/`, `.claude/agents/` and `.claude/skills/factory/` are protected paths: no factory job may modify, delete, rename or add a file under them; the gate fails the branch if it does.
 
 Each job works in its own git worktree, a full checkout of the repo at `.worktrees/<job-id>` (gitignored). A tool run from the repo root that doesn't read `.gitignore` sees those copies too; exclude `.worktrees/` in its config.
