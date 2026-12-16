@@ -1,3 +1,13 @@
+import ageCard from "../assets/age-card.webp"
+import cardCost from "../assets/card-cost.webp"
+import coins from "../assets/coins.webp"
+import conflictPawn from "../assets/conflict-pawn.webp"
+import gameBoard from "../assets/game-board.webp"
+import haras from "../assets/haras.webp"
+import militaryTokens from "../assets/military-tokens.webp"
+import progressTokens from "../assets/progress-tokens.webp"
+import wonderCard from "../assets/wonder-card.webp"
+
 <Block id="introduction" title="Bienvenue" page={2}>
 <Summary>
 
@@ -76,6 +86,11 @@ Si personne n’a gagné à l’issue du troisième Âge, les joueurs comptent l
 
 Grande carte : nom, coût de construction, effet.
 
+<Figure
+  src={wonderCard}
+  alt="La carte Merveille Les Pyramides : le nom dans le bandeau du bas, le coût dans la colonne de gauche, l’effet dans la colonne de droite."
+/>
+
 </Summary>
 
 Chaque grande carte représente une Merveille du monde antique.
@@ -86,6 +101,11 @@ Une Merveille se compose :
 - d’un coût de construction ;
 - d’un effet.
 
+<Figure
+  src={wonderCard}
+  alt="La carte Merveille Les Pyramides : le nom dans le bandeau du bas, le coût dans la colonne de gauche, l’effet dans la colonne de droite."
+/>
+
 </Block>
 
 <Block id="military-tokens" title="Jetons Militaire" page={4}>
@@ -93,9 +113,19 @@ Une Merveille se compose :
 
 Les gains d’une cité qui prend l’ascendant militaire sur l’autre.
 
+<Figure
+  src={militaryTokens}
+  alt="Les deux jetons Militaire, de 2 et de 5 pièces."
+/>
+
 </Summary>
 
 Les jetons Militaire matérialisent les bénéfices d’une cité lorsqu’elle parvient à prendre l’ascendant militaire sur son adversaire.
+
+<Figure
+  src={militaryTokens}
+  alt="Les deux jetons Militaire, de 2 et de 5 pièces."
+/>
 
 </Block>
 
@@ -104,9 +134,19 @@ Les jetons Militaire matérialisent les bénéfices d’une cité lorsqu’elle 
 
 Les effets gagnés avec une paire de symboles scientifiques identiques.
 
+<Figure
+  src={progressTokens}
+  alt="Le dos d’un jeton Progrès, puis les jetons Philosophie, Économie, Architecture et Maçonnerie."
+/>
+
 </Summary>
 
 Les jetons Progrès représentent les effets que les joueurs peuvent obtenir en collectant des paires de symboles scientifiques identiques.
+
+<Figure
+  src={progressTokens}
+  alt="Le dos d’un jeton Progrès, puis les jetons Philosophie, Économie, Architecture et Maçonnerie."
+/>
 
 </Block>
 
@@ -115,9 +155,13 @@ Les jetons Progrès représentent les effets que les joueurs peuvent obtenir en 
 
 Montre sur le plateau quelle cité a l’avantage militaire.
 
+<Figure src={conflictPawn} alt="Le pion Conflit rouge." />
+
 </Summary>
 
 Le pion Conflit indique sur le plateau l’avantage militaire d’une cité sur l’autre.
+
+<Figure src={conflictPawn} alt="Le pion Conflit rouge." />
 
 </Block>
 
@@ -125,6 +169,11 @@ Le pion Conflit indique sur le plateau l’avantage militaire d’une cité sur 
 <Summary>
 
 La piste militaire : 9 zones, 19 cases, une capitale à chaque bout. Il porte aussi les jetons Militaire et Progrès.
+
+<Figure
+  src={gameBoard}
+  alt="Le plateau : la piste militaire découpée en zones et en cases, les emplacements des jetons Militaire et des jetons Progrès, et la case de départ du pion Conflit au centre."
+/>
 
 </Summary>
 
@@ -135,12 +184,19 @@ Le plateau matérialise la rivalité militaire entre les deux cités.
 - Le pion Conflit part de la case centrale.
 - Il accueille aussi les jetons Militaire et les jetons Progrès disponibles pour la partie en cours.
 
+<Figure
+  src={gameBoard}
+  alt="Le plateau : la piste militaire découpée en zones et en cases, les emplacements des jetons Militaire et des jetons Progrès, et la case de départ du pion Conflit au centre."
+/>
+
 </Block>
 
 <Block id="coins" title="Pièces de monnaie" page={4}>
 <Summary>
 
 Pour construire et commercer ; le trésor rapporte des points de victoire en fin de partie.
+
+<Figure src={coins} alt="Des pièces de valeur 6, 3 et 1." />
 
 </Summary>
 
@@ -151,12 +207,19 @@ La monnaie sert à :
 
 Le trésor, c’est-à-dire les pièces accumulées, rapporte des points de victoire en fin de partie.
 
+<Figure src={coins} alt="Des pièces de valeur 6, 3 et 1." />
+
 </Block>
 
 <Block id="age-cards" title="Cartes Âge et Guilde" page={5}>
 <Summary>
 
 Toutes les cartes Âge et Guilde sont des Bâtiments, de 7 couleurs : marron et gris (ressources), bleu (points), vert (science), jaune (commerce), rouge (militaire), violet (Guildes). L’Âge III n’a ni marron ni gris, mais les Guildes.
+
+<Figure
+  src={ageCard}
+  alt="La carte Dépôt de Pierre : l’effet dans le bandeau du haut, le coût à gauche sous le bandeau, le nom dans le bandeau du bas."
+/>
 
 </Summary>
 
@@ -174,6 +237,11 @@ Il y a 7 types de Bâtiments, reconnaissables à la couleur de leur bord :
 
 _Note : le paquet d’Âge III ne contient aucune matière première (cartes marron) ni aucun produit manufacturé (cartes grises), mais il contient les cartes Guilde (cartes violettes)._
 
+<Figure
+  src={ageCard}
+  alt="La carte Dépôt de Pierre : l’effet dans le bandeau du haut, le coût à gauche sous le bandeau, le nom dans le bandeau du bas."
+/>
+
 </Block>
 
 <Block id="card-cost" title="Coût des cartes" page={5}>
@@ -181,14 +249,29 @@ _Note : le paquet d’Âge III ne contient aucune matière première (cartes mar
 
 Le coût est sous le bandeau de couleur ; zone vide, Bâtiment gratuit. Dès l’Âge II, un Bâtiment est gratuit si l’on possède déjà celui dont le symbole figure dans son coût.
 
+<Figure
+  src={cardCost}
+  alt="Les zones de coût du Chantier (vide), de la Mine (1 pièce), des Bains (1 Pierre) et de l’Arène (1 Argile, 1 Pierre, 1 Bois)."
+/>
+
 </Summary>
 
 Le coût de construction d’une carte Âge est indiqué dans la zone située sous son bandeau de couleur. Si cette zone est vide, le Bâtiment est gratuit : il ne demande aucune ressource.
 
 _Exemple : le Chantier est gratuit, la Mine coûte 1 pièce, les Bains demandent 1 Pierre et l’Arène demande 1 Argile, 1 Pierre et 1 Bois._
 
+<Figure
+  src={cardCost}
+  alt="Les zones de coût du Chantier (vide), de la Mine (1 pièce), des Bains (1 Pierre) et de l’Arène (1 Argile, 1 Pierre, 1 Bois)."
+/>
+
 À partir de l’Âge II, certains Bâtiments ont un coût **et** une condition de construction gratuite : si le joueur a déjà bâti le Bâtiment dont le symbole figure dans la zone de coût, la construction est gratuite.
 
 _Exemple : construire le Haras demande 1 Argile et 1 Bois **ou** la possession de l’Écurie._
+
+<Figure
+  src={haras}
+  alt="La carte Haras, zone de coût entourée : 1 Argile et 1 Bois et, en dessous, le symbole Fer à cheval de l’Écurie."
+/>
 
 </Block>
