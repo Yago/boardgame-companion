@@ -26,7 +26,7 @@ Bun + Turborepo monorepo:
 
 ## Setup
 
-A fresh checkout or worktree needs `bun install` (Bun 1.4+). There are no env files. The Playwright smoke in `apps/web` needs Chromium once per machine: `cd apps/web && bunx playwright install chromium`.
+A fresh checkout or worktree needs `bun install` (Bun 1.4+). There are no env files: the only variable, `APP_PASSWORD`, is set in Vercel and protects production (ADR 0015); local work doesn't need it, since `vite dev` and `vite preview` don't go through the middleware. The Playwright smoke in `apps/web` needs Chromium once per machine: `cd apps/web && bunx playwright install chromium`.
 
 ## Dev server
 
