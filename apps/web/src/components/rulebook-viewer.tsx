@@ -25,7 +25,8 @@ function usePdf(url: string): PDFDocumentProxy | null | undefined {
 
   useEffect(() => {
     let cancelled = false
-    const task = getDocument({ url })
+    // Whole, without Range requests: the service worker caches it at once.
+    const task = getDocument({ url, disableRange: true })
     task.promise.then(
       (pdf) => !cancelled && setLoaded({ url, pdf }),
       () => !cancelled && setLoaded({ url, pdf: null })
