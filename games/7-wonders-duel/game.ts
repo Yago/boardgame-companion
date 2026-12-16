@@ -24,6 +24,11 @@ export const game: Game = {
       name: "Tour de jeu",
       content: () => import("./rules/turn.mdx"),
     },
+    {
+      id: "end",
+      name: "Fin & décompte",
+      content: () => import("./rules/end.mdx"),
+    },
   ],
   reference: [
     {
