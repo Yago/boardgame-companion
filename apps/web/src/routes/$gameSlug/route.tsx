@@ -12,6 +12,7 @@ import type { CSSProperties } from "react"
 
 import { CurrentLink } from "@/components/current-link"
 import { ExpansionBadge } from "@/components/session-badge"
+import { SearchDialog } from "@/components/search-dialog"
 import { SessionDialog } from "@/components/session-dialog"
 import { findGame } from "@/games"
 import { formatAge, formatDuration, formatPlayers } from "@/lib/game-meta"
@@ -69,7 +70,10 @@ function GameHeader({ game }: { game: Game }) {
         >
           ←
         </Link>
-        <SessionDialog game={game} />
+        <div className="flex items-center">
+          <SearchDialog game={game} />
+          <SessionDialog game={game} />
+        </div>
       </div>
       <h1 className="text-[1.6rem] leading-tight">{game.name}</h1>
       <p className="rounded-xl bg-black/22 px-3 py-1.5 text-xs font-semibold">

@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { expect, test } from "@playwright/test"
 import type { Game, ReferenceEntry } from "@workspace/game-kit"
+import { foldTerm, searchDocuments } from "@workspace/game-kit/search"
 import { parse } from "yaml"
 
 import { games } from "../src/games"
@@ -16,6 +17,25 @@ function readEntries(game: Game, category: string): ReferenceEntry[] {
     `${category}.yaml`
   )
   return parse(readFileSync(file, "utf8")) as ReferenceEntry[]
+}
+
+/** The first base Block of the first Section, as the search index has it. */
+function firstBlock(game: Game, entries: ReferenceEntry[]) {
+  const sectionId = game.sections[0]?.id ?? ""
+  const file = join(
+    import.meta.dirname,
+    "../../../games",
+    game.slug,
+    "rules",
+    `${sectionId}.mdx`
+  )
+  const source = readFileSync(file, "utf8")
+  return searchDocuments([{ sectionId, source }], entries).find(
+    (document) =>
+      document.kind === "block" &&
+      document.expansion === undefined &&
+      document.variant === undefined
+  )
 }
 
 // Generic over the registry: every Game added is covered without a new test.
@@ -180,6 +200,52 @@ for (const game of games) {
       })
     }
 
+    test("chercher mène au Bloc et à la Fiche trouvés", async ({ page }) => {
+      const entries = game.reference
+        .flatMap((category) => readEntries(game, category.id))
+        .filter((entry) => entry.expansion === undefined)
+      const block = firstBlock(game, entries)
+      expect(block?.kind).toBe("block")
+      if (block?.kind !== "block") return
+
+      await page.goto(rulesPath)
+      const open = page.getByRole("button", { name: "Rechercher" })
+      const dialog = page.getByRole("dialog", { name: "Rechercher" })
+      const query = dialog.getByRole("searchbox", {
+        name: "Rechercher dans les règles",
+      })
+
+      await open.click()
+      await expect(query).toBeFocused()
+      await page.keyboard.press("Escape")
+      await expect(dialog).toBeHidden()
+
+      await open.click()
+      await query.fill("zzzz")
+      await expect(
+        dialog.getByText("Aucun résultat pour « zzzz ».")
+      ).toBeVisible()
+
+      const blockPath = `/${game.slug}/rules/${block.sectionId}#${block.blockId}`
+      await query.fill(foldTerm(block.title))
+      await dialog.locator(`a[href="${blockPath}"]`).click()
+      await expect(dialog).toBeHidden()
+      await expect(page).toHaveURL(new RegExp(`${blockPath}$`))
+      await expect(
+        page.locator(`section[id="${block.blockId}"]`)
+      ).toBeInViewport()
+
+      const [entry] = entries
+      if (!entry) return
+      const entryPath = `/${game.slug}/reference#${entry.id}`
+      await open.click()
+      await query.fill(foldTerm(entry.name))
+      await dialog.locator(`a[href="${entryPath}"]`).click()
+      await expect(dialog).toBeHidden()
+      await expect(page).toHaveURL(new RegExp(`${entryPath}$`))
+      await expect(page.locator(`article[id="${entry.id}"]`)).toBeInViewport()
+    })
+
     const [expansion] = game.expansions
     if (expansion) {
       test("la Partie garde son Extension au rechargement et à « Nouvelle partie »", async ({
@@ -204,6 +270,88 @@ for (const game of games) {
         await dialog.getByRole("button", { name: "Nouvelle partie" }).click()
         await expect(toggle).toBeChecked()
         await expect(badges.getByText(expansion.name)).toBeVisible()
+      })
+    }
+
+    if (game.rulebooks.length > 0) {
+      test("le lien « p. N » d'un Bloc ouvre son Livret à cette page", async ({
+        page,
+      }) => {
+        await page.goto(rulesPath)
+        const link = page
+          .getByRole("link", { name: /^Livret, page \d+$/ })
+          .first()
+        const href = (await link.getAttribute("href")) ?? ""
+        const [, rulebookId, number] =
+          /\/rulebooks\/([^?]+)\?page=(\d+)$/.exec(href) ?? []
+        const rulebook = game.rulebooks.find(({ id }) => id === rulebookId)
+        expect(rulebook).toBeDefined()
+        await expect(link).toHaveText(`p. ${number}`)
+
+        await link.click()
+        await expect(page).toHaveURL(
+          new RegExp(`/${game.slug}/rulebooks/${rulebookId}\\?page=${number}$`)
+        )
+        await expect(
+          page.getByText(new RegExp(`^Page ${number} / \\d+$`))
+        ).toBeVisible()
+        await expect(
+          page.getByRole("heading", { level: 2, name: rulebook?.name })
+        ).toBeVisible()
+        await expect(
+          page.getByRole("link", {
+            name: new URL(rulebook?.source ?? "").hostname,
+          })
+        ).toHaveAttribute("href", rulebook?.source ?? "")
+        await expect(
+          page.locator(`time[datetime="${rulebook?.retrieved}"]`)
+        ).toBeVisible()
+        await expect(page.locator("iframe, embed")).toHaveCount(0)
+        // pdf.js paints the page opaque, over the canvas' transparent pixels.
+        const canvas = page.getByRole("img", {
+          name: `${rulebook?.name}, page ${number}`,
+        })
+        await expect
+          .poll(() =>
+            canvas.evaluate((canvas: HTMLCanvasElement) => {
+              const context = canvas.getContext("2d")
+              const { width, height } = canvas
+              return context?.getImageData(width / 2, height / 2, 1, 1).data[3]
+            })
+          )
+          .toBe(255)
+        const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+          scrollWidth: document.documentElement.scrollWidth,
+          clientWidth: document.documentElement.clientWidth,
+        }))
+        expect(scrollWidth).toBe(clientWidth)
+      })
+
+      test("la fenêtre Partie liste les Livrets de la Partie", async ({
+        page,
+      }) => {
+        await page.goto(rulesPath)
+        await page.getByRole("button", { name: "Partie" }).click()
+        const dialog = page.getByRole("dialog", { name: "Partie" })
+        const list = dialog.getByRole("region", { name: "Livrets" })
+        for (const rulebook of game.rulebooks)
+          await expect(
+            list.getByRole("link", { name: rulebook.name })
+          ).toHaveCount(rulebook.expansion === undefined ? 1 : 0)
+
+        const covered = game.rulebooks.find(({ expansion }) => expansion)
+        const expansion = game.expansions.find(
+          ({ id }) => id === covered?.expansion
+        )
+        if (covered && expansion) {
+          await dialog.getByRole("switch", { name: expansion.name }).click()
+          await list.getByRole("link", { name: covered.name }).click()
+          await expect(page).toHaveURL(
+            new RegExp(`/${game.slug}/rulebooks/${covered.id}\\?page=1$`)
+          )
+          await expect(dialog).toHaveCount(0)
+          await expect(page.getByText(/^Page 1 \/ \d+$/)).toBeVisible()
+        }
       })
     }
 
