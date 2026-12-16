@@ -41,6 +41,26 @@ export interface Variant {
   name: string
 }
 
+/** A Rulebook of a Game: the PDF of one box, with its provenance. */
+export interface Rulebook {
+  /** URL segment, e.g. "base". */
+  id: string
+  /** French label of the box, e.g. "Jeu de base". */
+  name: string
+  /** File name in the Game's `rulebooks/`, e.g. "base.pdf". */
+  file: string
+  /** Loads the URL of `./rulebooks/<file>`. */
+  url: () => Promise<{ default: string }>
+  /** BCP 47 code of its language, e.g. "fr". */
+  language: string
+  /** URL it was downloaded from. */
+  source: string
+  /** Date it was downloaded, as YYYY-MM-DD. */
+  retrieved: string
+  /** Id of the Expansion it covers; none for the base box. */
+  expansion?: string
+}
+
 /** A per-game Tool of the Tools Tab. */
 export interface Tool {
   id: string
@@ -80,6 +100,8 @@ export interface Game {
   expansions: Expansion[]
   variants: Variant[]
   tools: Tool[]
+  /** Rulebooks, one per box: the base one first. */
+  rulebooks: Rulebook[]
 }
 
 /** The reading level of a Block: Synthèse or Règles complètes. */
@@ -116,6 +138,7 @@ export interface SymbolProps {
 
 export type { ReferenceEntry } from "./reference.ts"
 export type { Session, ToolState } from "./session/store.ts"
+export { rulebookFor } from "./rulebook.ts"
 export { isBlockShown } from "./session/filter.ts"
 export {
   SessionProvider,

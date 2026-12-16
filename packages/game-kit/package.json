@@ -16,6 +16,9 @@
     ".": "./src/index.ts",
     "./check": "./src/check/index.ts",
     "./reference": "./src/reference.ts",
+    "./pdf": {
+      "types": "./src/pdf.d.ts"
+    },
     "./yaml": {
       "types": "./src/yaml.d.ts"
     }
@@ -23,6 +26,7 @@
   "dependencies": {
     "@types/mdx": "^2.0.14",
     "mdast-util-to-string": "^4.0.0",
+    "pdfjs-dist": "^6.5.438",
     "remark-mdx": "^3.1.1",
     "remark-parse": "^11.0.0",
     "unified": "^11.0.5",
