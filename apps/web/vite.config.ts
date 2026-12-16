@@ -18,6 +18,8 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: "autoUpdate",
+      // Precache the Rulebook visuals too, so the Rules read offline.
+      workbox: { globPatterns: ["**/*.{js,css,html,webp}"] },
       includeAssets: ["favicon.ico", "apple-touch-icon-180x180.png"],
       manifest: {
         name: "Boardgame Companion",

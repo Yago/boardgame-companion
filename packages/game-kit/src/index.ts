@@ -86,6 +86,14 @@ export interface BlockProps {
   variant?: string
 }
 
+/** Props of `<Figure>` in a Section's MDX: a visual of the Rulebook. */
+export interface FigureProps {
+  /** URL of the image, imported from the Game's `assets/`. */
+  src: string
+  /** French description of what the visual shows. */
+  alt: string
+}
+
 export type { Session, ToolState } from "./session/store.ts"
 export { isBlockShown } from "./session/filter.ts"
 export {

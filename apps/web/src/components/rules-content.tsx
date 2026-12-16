@@ -1,6 +1,6 @@
 import { useRouteContext } from "@tanstack/react-router"
 import { isBlockShown, useSession } from "@workspace/game-kit"
-import type { BlockProps, Level } from "@workspace/game-kit"
+import type { BlockProps, FigureProps, Level } from "@workspace/game-kit"
 import { MDXProvider } from "@mdx-js/react"
 import type { MDXComponents } from "mdx/types"
 import { ExpansionBadge, VariantBadge } from "@/components/session-badge"
@@ -62,8 +62,24 @@ export function Block({
   )
 }
 
+/**
+ * A visual of the Rulebook, cropped into the Game's `assets/` from a 300 dpi
+ * render: `3x`, without a 1x `src`, shows it at about its printed size.
+ */
+export function Figure({ src, alt }: FigureProps) {
+  return (
+    <img
+      srcSet={`${src} 3x`}
+      alt={alt}
+      loading="lazy"
+      className="mx-auto h-auto max-h-80 w-auto max-w-full rounded-lg"
+    />
+  )
+}
+
 const components: MDXComponents = {
   Block,
+  Figure,
   Summary,
   ol: (props) => (
     <ol
