@@ -1,5 +1,5 @@
 import { Link, useParams, useRouteContext } from "@tanstack/react-router"
-import { isBlockShown, useSession } from "@workspace/game-kit"
+import { isBlockShown, rulebookFor, useSession } from "@workspace/game-kit"
 import type {
   BlockProps,
   FigureProps,
@@ -29,10 +29,12 @@ export function Summary({ children }: { children?: ReactNode }) {
 /**
  * A rule unit: shows its Synthèse or its Règles complètes, per the level.
  * An Expansion or Variant Block shows only while it is active in the Session.
+ * Its `page` links to that page of its Rulebook.
  */
 export function Block({
   id,
   title,
+  page,
   expansion,
   variant,
   children,
@@ -43,6 +45,8 @@ export function Block({
   if (!isBlockShown({ expansion, variant }, session)) return null
   const blockExpansion = game.expansions.find(({ id }) => id === expansion)
   const blockVariant = game.variants.find(({ id }) => id === variant)
+  const rulebook =
+    page === undefined ? undefined : rulebookFor(game.rulebooks, { expansion })
   const isSummary = (child: ReactNode) =>
     isValidElement(child) && child.type === Summary
   const parts = Children.toArray(children).filter((child) =>
@@ -55,9 +59,22 @@ export function Block({
       aria-labelledby={`${id}-title`}
       className="scroll-mt-4 rounded-xl bg-card p-4 shadow-card"
     >
-      <h2 id={`${id}-title`} className="mb-2 text-lg font-extrabold">
-        {title}
-      </h2>
+      <div className="mb-2 flex items-start justify-between gap-2">
+        <h2 id={`${id}-title`} className="text-lg font-extrabold">
+          {title}
+        </h2>
+        {rulebook && (
+          <Link
+            to="/$gameSlug/rulebooks/$rulebookId"
+            params={{ gameSlug: game.slug, rulebookId: rulebook.id }}
+            search={level === "full" ? { level, page } : { page }}
+            aria-label={`Livret, page ${page}`}
+            className="-my-2.5 -mr-2 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full px-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
+          >
+            {`p. ${page}`}
+          </Link>
+        )}
+      </div>
       {(blockExpansion || blockVariant) && (
         <div className="mb-2 flex flex-wrap gap-1.5">
           {blockExpansion && <ExpansionBadge expansion={blockExpansion} />}
