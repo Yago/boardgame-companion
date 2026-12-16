@@ -46,12 +46,15 @@ test("avec Pantheon, les visuels de base qu'il contredit sont masqués", async (
   page,
 }) => {
   await page.goto("/7-wonders-duel/rules/setup")
+  const ageDecks = page.locator("main section#age-decks img")
   const boardSetup = page.locator("main section#board img")
-  await expect(boardSetup).toHaveCount(1)
+  await expect(ageDecks).toHaveCount(1)
   await activate(page, "Pantheon")
-  await expect(boardSetup).toHaveCount(0)
-  await expect(page.locator("main section#board")).toBeVisible()
-  await expect(
-    page.locator("main section#pantheon-setup-age-1 img")
-  ).toHaveCount(1)
+  await expect(ageDecks).toHaveCount(0)
+  await expect(page.locator("main section#age-decks")).toBeVisible()
+  await expect(boardSetup).toHaveCount(1)
+
+  await page.goto(turnPath)
+  await expect(page.locator("main section#age-structure")).toBeVisible()
+  await expect(page.locator("main section#age-structure img")).toHaveCount(0)
 })
