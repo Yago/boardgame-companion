@@ -1,0 +1,86 @@
+import militaryScience from "../assets/military-science.webp"
+
+<Block id="game-end" title="Fin de partie" page={13}>
+<Summary>
+
+La partie s’arrête aussitôt sur une suprématie militaire ou scientifique (victoire immédiate). Sinon, elle se termine à la fin de l’Âge III et on compte les points.
+
+</Summary>
+
+Une partie se termine immédiatement en cas de suprématie militaire, de suprématie scientifique ou à l’issue de l’Âge III.
+
+</Block>
+
+<Block id="military-supremacy" title="Victoire par suprématie militaire" page={12}>
+<Summary>
+
+Pion Conflit sur la **case capitale adverse** : le joueur actif gagne aussitôt, la partie s’arrête.
+
+<Figure
+  src={militaryScience}
+  alt="Le plateau. À gauche, le Champs de Tir et ses 2 Boucliers entourés ; le pion Conflit avance de deux cases et entre dans la zone d’un jeton Militaire de 2 pièces, retiré du plateau ; une flèche montre la case capitale. À droite, deux cartes vertes forment une paire de symboles Pilon et mortier, reliée aux 5 jetons Progrès du plateau."
+/>
+
+</Summary>
+
+Si le pion Conflit atteint la case capitale de son adversaire, le joueur actif remporte immédiatement la partie.
+
+<Figure
+  src={militaryScience}
+  alt="Le plateau. À gauche, le Champs de Tir et ses 2 Boucliers entourés ; le pion Conflit avance de deux cases et entre dans la zone d’un jeton Militaire de 2 pièces, retiré du plateau ; une flèche montre la case capitale. À droite, deux cartes vertes forment une paire de symboles Pilon et mortier, reliée aux 5 jetons Progrès du plateau."
+/>
+
+</Block>
+
+<Block
+  id="scientific-supremacy"
+  title="Victoire par suprématie scientifique"
+  page={12}
+>
+<Summary>
+
+**6 symboles scientifiques différents** (sur les 7 du jeu) : victoire immédiate, la partie s’arrête.
+
+</Summary>
+
+Si un joueur réunit 6 symboles scientifiques différents, il remporte immédiatement la partie.
+
+</Block>
+
+<Block id="civilian-victory" title="Victoire civile et décompte" page={13}>
+<Summary>
+
+À la fin de l’Âge III sans suprématie, le plus de points gagne. On additionne, dans cet ordre :
+
+- militaire : 0, 2, 5 ou 10 selon le pion Conflit ;
+- Bâtiments : cartes bleues, vertes, jaunes, violettes ;
+- Merveilles ;
+- Progrès ;
+- trésor : 1 point par lot complet de 3 pièces.
+
+</Summary>
+
+Si aucun joueur n’a remporté la victoire par suprématie avant la fin de l’Âge III, le joueur qui totalise le plus de points de victoire remporte la partie.
+
+Pour déterminer le total d’un joueur, additionnez :
+
+- Les points de victoire militaires (0, 2, 5 ou 10 en fonction de la position du pion Conflit).
+- Les points de victoire des Bâtiments (cartes bleues, vertes, jaunes, violettes).
+- Les points de victoire des Merveilles.
+- Les points de victoire des Progrès.
+- Le trésor de la cité : chaque lot complet de 3 pièces rapporte 1 point.
+
+</Block>
+
+<Block id="tie-break" title="Égalité" page={13}>
+<Summary>
+
+Égalité de points : gagne celui qui a le plus de points sur ses **cartes bleues**. Nouvelle égalité : victoire partagée.
+
+</Summary>
+
+Dans le cas où les deux joueurs sont à égalité, le joueur qui totalise le plus de points de victoire sur ses Bâtiments civils (cartes bleues) remporte la partie. Une nouvelle égalité n’est pas départagée et les joueurs se partagent la victoire.
+
+_Note : Un carnet de scores est présent dans la boîte pour vous aider à compter les points ou conserver une trace de vos parties mémorables !_
+
+</Block>

@@ -23,6 +23,11 @@ export const game: Game = {
       name: "Tour de jeu",
       content: () => import("./rules/turn.mdx"),
     },
+    {
+      id: "end",
+      name: "Fin & décompte",
+      content: () => import("./rules/end.mdx"),
+    },
   ],
   expansions: [
     { id: "pantheon", name: "Pantheon", color: "#1d4ed8" },
