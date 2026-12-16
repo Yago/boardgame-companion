@@ -37,3 +37,9 @@ Décidé avec l'utilisateur le 2026-12-14. Règle transverse : **toute la nomenc
 - **Calculateur de coûts** : production de chaque joueur, ressources à prix fixe, ressources voulues, pièces.
 
 Corrections appliquées à [Modèle de contenu d'un Jeu](0007-modele-contenu.md) pour passer les noms en anglais.
+
+## Révision du 2026-12-15
+
+Précisions apportées en construisant la Partie (issue #9) :
+- La déclaration d'un Outil porte aussi `version` : `{ id, name, version, component, requires? }`. Un état stocké sous une autre version est remis à l'état initial de l'Outil, comme prévu par [Stratégie de tests](0013-strategie-tests.md).
+- Une Extension se déclare dans `game.ts` avec `{ id, name, color }` : `color` est le fond de son badge, dans l'en-tête du Jeu et sur ses Blocs.

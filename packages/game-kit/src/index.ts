@@ -1,4 +1,5 @@
 import type { MDXContent } from "mdx/types"
+import type { ComponentType } from "react"
 
 /** A Section of the Rules Tab: one MDX file of Blocks. */
 export interface Section {
@@ -8,6 +9,42 @@ export interface Section {
   name: string
   /** Loads the Section's compiled MDX. */
   content: () => Promise<{ default: MDXContent }>
+}
+
+/** An Extension of a Game, which the Session can turn on. */
+export interface Expansion {
+  /** Code name, e.g. "pantheon": what a Block's `expansion` cites. */
+  id: string
+  /** French label, e.g. "Pantheon". */
+  name: string
+  /** CSS hex color of its badges, readable under white text. */
+  color: string
+}
+
+/** A Variant of a Game's rules, which the Session can turn on. */
+export interface Variant {
+  /** Code name: what a Block's `variant` cites. */
+  id: string
+  /** French label. */
+  name: string
+}
+
+/** A per-game Tool of the Tools Tab. */
+export interface Tool {
+  id: string
+  /** French label. */
+  name: string
+  /** Version of its state: a stored state of another version is discarded. */
+  version: number
+  component: ComponentType
+  /** Ids of the Expansions it needs. */
+  requires?: string[]
+}
+
+/** A Player of the Session, named once and shared by every Tool. */
+export interface Player {
+  id: string
+  name: string
 }
 
 /** A Game's manifest (`games/<slug>/game.ts`). */
@@ -26,6 +63,9 @@ export interface Game {
   age: number
   /** Sections of the Rules Tab, in reading order. */
   sections: Section[]
+  expansions: Expansion[]
+  variants: Variant[]
+  tools: Tool[]
 }
 
 /** The reading level of a Block: Synthèse or Règles complètes. */
@@ -40,4 +80,17 @@ export interface BlockProps {
   title: string
   /** Page index in the Rulebook PDF (1 = first page of the file). */
   page?: number
+  /** Id of the Expansion it belongs to: shown only while it is active. */
+  expansion?: string
+  /** Id of the Variant it belongs to: shown only while it is active. */
+  variant?: string
 }
+
+export type { Session, ToolState } from "./session/store.ts"
+export { isBlockShown } from "./session/filter.ts"
+export {
+  SessionProvider,
+  ToolProvider,
+  useSession,
+  useSessionToolState,
+} from "./session/react.tsx"

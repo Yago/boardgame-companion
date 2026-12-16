@@ -14,4 +14,10 @@ export const game: Game = {
       content: () => import("./rules/setup.mdx"),
     },
   ],
+  expansions: [
+    { id: "pantheon", name: "Pantheon", color: "#1d4ed8" },
+    { id: "agora", name: "Agora", color: "#b91c1c" },
+  ],
+  variants: [],
+  tools: [],
 }

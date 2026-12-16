@@ -9,8 +9,14 @@ import { unified } from "unified"
 export interface Issue {
   file: string
   line: number
-  rule: "block-levels"
+  rule: "block-levels" | "unknown-expansion" | "unknown-variant"
   message: string
+}
+
+/** The Expansion and Variant ids a Game declares. */
+export interface Declared {
+  expansions: string[]
+  variants: string[]
 }
 
 const parser = unified().use(remarkParse).use(remarkMdx)
@@ -19,12 +25,16 @@ function isElement(node: RootContent, name: string): node is MdxJsxFlowElement {
   return node.type === "mdxJsxFlowElement" && node.name === name
 }
 
-function blockId(block: MdxJsxFlowElement): string {
-  const id = block.attributes.find(
+function attribute(block: MdxJsxFlowElement, name: string): string | undefined {
+  const found = block.attributes.find(
     (attribute) =>
-      attribute.type === "mdxJsxAttribute" && attribute.name === "id"
+      attribute.type === "mdxJsxAttribute" && attribute.name === name
   )
-  return typeof id?.value === "string" ? id.value : "?"
+  return typeof found?.value === "string" ? found.value : undefined
+}
+
+function blockId(block: MdxJsxFlowElement): string {
+  return attribute(block, "id") ?? "?"
 }
 
 function* blocks(nodes: RootContent[]): Generator<MdxJsxFlowElement> {
@@ -65,12 +75,51 @@ function checkBlockLevels(block: MdxJsxFlowElement, file: string): Issue[] {
   return issues
 }
 
-/** Checks one Section's MDX source. `file` only labels the issues. */
-export function checkSection(source: string, file: string): Issue[] {
+/**
+ * Rules "unknown-expansion" and "unknown-variant": a Block's `expansion` and
+ * `variant` cite ids the Game declares.
+ */
+function checkDeclared(
+  block: MdxJsxFlowElement,
+  file: string,
+  declared: Declared
+): Issue[] {
+  const line = block.position?.start.line ?? 0
+  const id = blockId(block)
+  const issues: Issue[] = []
+  const expansion = attribute(block, "expansion")
+  if (expansion !== undefined && !declared.expansions.includes(expansion))
+    issues.push({
+      file,
+      line,
+      rule: "unknown-expansion",
+      message: `Bloc « ${id} » : l'Extension « ${expansion} » n'est pas déclarée dans game.ts.`,
+    })
+  const variant = attribute(block, "variant")
+  if (variant !== undefined && !declared.variants.includes(variant))
+    issues.push({
+      file,
+      line,
+      rule: "unknown-variant",
+      message: `Bloc « ${id} » : la Variante « ${variant} » n'est pas déclarée dans game.ts.`,
+    })
+  return issues
+}
+
+/**
+ * Checks one Section's MDX source against the ids its Game declares.
+ * `file` only labels the issues.
+ */
+export function checkSection(
+  source: string,
+  file: string,
+  declared: Declared
+): Issue[] {
   const tree = parser.parse(source) as Root
-  return [...blocks(tree.children)].flatMap((block) =>
-    checkBlockLevels(block, file)
-  )
+  return [...blocks(tree.children)].flatMap((block) => [
+    ...checkBlockLevels(block, file),
+    ...checkDeclared(block, file, declared),
+  ])
 }
 
 export function formatIssue(issue: Issue): string {
