@@ -2,10 +2,20 @@ import ageCard from "../assets/age-card.webp"
 import cardCost from "../assets/card-cost.webp"
 import coins from "../assets/coins.webp"
 import conflictPawn from "../assets/conflict-pawn.webp"
+import divinityCards from "../assets/divinity-cards.webp"
 import gameBoard from "../assets/game-board.webp"
+import gateCard from "../assets/gate-card.webp"
+import grandTempleCards from "../assets/grand-temple-cards.webp"
 import haras from "../assets/haras.webp"
 import militaryTokens from "../assets/military-tokens.webp"
+import minervaExample from "../assets/minerva-example.webp"
+import minervaPawn from "../assets/minerva-pawn.webp"
+import mythologyTokens from "../assets/mythology-tokens.webp"
+import offeringTokens from "../assets/offering-tokens.webp"
+import pantheonBoard from "../assets/pantheon-board.webp"
+import pantheonWondersProgress from "../assets/pantheon-wonders-progress.webp"
 import progressTokens from "../assets/progress-tokens.webp"
+import snakeToken from "../assets/snake-token.webp"
 import wonderCard from "../assets/wonder-card.webp"
 
 <Block id="introduction" title="Bienvenue" page={2}>
@@ -190,6 +200,11 @@ Les jetons Progrès représentent les effets que les joueurs peuvent obtenir en 
 - **Poliorcétique** : l’adversaire perd 1 pièce par case avancée par le pion Conflit.
 - **Ingénierie** : toute carte à symbole de chaînage se construit pour 1 pièce.
 
+<Figure
+  src={pantheonWondersProgress}
+  alt="Les Merveilles Le Théâtre Divin et Le Sanctuaire, puis les jetons Progrès Poliorcétique, Mysticisme et Ingénierie."
+/>
+
 </Summary>
 
 Les 2 nouvelles cartes Merveille et les 3 jetons Progrès sont à ajouter à ceux déjà disponibles.
@@ -229,6 +244,11 @@ _Exemple : Élodie dispose du jeton Ingénierie et souhaite construire les Forti
 **Q : Si un joueur possède les jetons Progrès Ingénierie et Urbanisme, gagne-t-il 4 Pièces lorsqu’il construit un Bâtiment grâce à l’Ingénierie ?**
 
 R : Non, cette construction n’est pas considérée comme un chaînage.
+
+<Figure
+  src={pantheonWondersProgress}
+  alt="Les Merveilles Le Théâtre Divin et Le Sanctuaire, puis les jetons Progrès Poliorcétique, Mysticisme et Ingénierie."
+/>
 
 </Block>
 
@@ -278,11 +298,21 @@ Le plateau matérialise la rivalité militaire entre les deux cités.
 
 Le Panthéon où siègent les Divinités. Chaque emplacement porte 2 coûts d’activation : le vôtre, tourné vers vous, et celui de l’adversaire.
 
+<Figure
+  src={pantheonBoard}
+  alt="Une moitié du plateau Panthéon et ses emplacements de cartes Divinité : sur chacun, deux pièces, « Votre coût » tournée vers vous et « Coût de l’adversaire » tournée vers lui."
+/>
+
 </Summary>
 
 Le plateau matérialise le Panthéon où siègent les différentes Divinités. Sur chaque emplacement sont mentionnés 2 coûts d’activation, un pour chaque joueur.
 
 _Sur chaque emplacement, la pièce tournée vers vous indique votre coût ; celle tournée vers votre adversaire, le sien._
+
+<Figure
+  src={pantheonBoard}
+  alt="Une moitié du plateau Panthéon et ses emplacements de cartes Divinité : sur chacun, deux pièces, « Votre coût » tournée vers vous et « Coût de l’adversaire » tournée vers lui."
+/>
 
 </Block>
 
@@ -320,6 +350,11 @@ _Sur chaque emplacement, la pièce tournée vers vous indique votre coût ; cell
 - **Mars** : 2 Boucliers.
 - **Minerve** : le pion Minerve sur une case de la Piste Militaire ; le pion Conflit s’arrête avant d’y entrer, puis le pion Minerve est défaussé.
 - **Neptune** : défausser un jeton Militaire sans l’appliquer, puis appliquer un autre jeton Militaire, n’importe lequel.
+
+<Figure
+  src={divinityCards}
+  alt="Les dos des cartes Divinité des 5 Mythologies : bleu (Grecque), jaune (Phénicienne), vert (Mésopotamienne), gris (Égyptienne) et rouge (Romaine), chacun avec le symbole de sa Mythologie."
+/>
 
 </Summary>
 
@@ -389,6 +424,11 @@ R : Oui, le nombre de Merveilles construites par un joueur n’est pas limité �
 
 _Exemple : Élodie construit un Prétoire. Elle avance le pion Conflit de deux cases, puis le pion Minerve est défaussé (le dernier Bouclier octroyé par le Prétoire est perdu)._
 
+<Figure
+  src={minervaExample}
+  alt="Le Prétoire, ses 3 Boucliers entourés. Sur la Piste Militaire, le pion Conflit avance de 2 cases et le troisième pas, vers le pion Minerve, est barré ; en dessous, le pion Conflit arrêté juste avant cette case et le pion Minerve défaussé."
+/>
+
 **Neptune.** Le joueur choisit et défausse un jeton Militaire sans appliquer son effet. Ensuite, il choisit et applique le pouvoir d’un autre jeton Militaire (ce dernier est ensuite défaussé).
 
 _Exemple : Élodie active le pouvoir de Neptune, elle défausse le jeton Militaire qui pourrait lui faire perdre 5 Pièces. Ensuite, elle applique le jeton Militaire qui fait perdre 5 Pièces à Jacques. Le jeton est défaussé._
@@ -397,12 +437,22 @@ _Exemple : Élodie active le pouvoir de Neptune, elle défausse le jeton Militai
 
 R : Oui, Neptune permet de choisir n’importe quel jeton.
 
+<Figure
+  src={divinityCards}
+  alt="Les dos des cartes Divinité des 5 Mythologies : bleu (Grecque), jaune (Phénicienne), vert (Mésopotamienne), gris (Égyptienne) et rouge (Romaine), chacun avec le symbole de sa Mythologie."
+/>
+
 </Block>
 
 <Block id="gate-card" title="Carte Porte" page={3} expansion="pantheon">
 <Summary>
 
 Posée en dernier au Panthéon. Son activation coûte **le double** de son emplacement : on révèle la première Divinité de chaque paquet Mythologie, on en active une gratuitement et on replace les autres sur leurs paquets.
+
+<Figure
+  src={gateCard}
+  alt="La carte Porte : sous son nom, une pièce « x2 », les 5 paquets Mythologie et une carte Divinité."
+/>
 
 </Summary>
 
@@ -418,6 +468,11 @@ Le joueur révèle la première carte Divinité de chaque paquet Mythologie. Il 
 
 R : Les jetons Progrès révélés sont remis dans la boîte avec ceux écartés en début de partie.
 
+<Figure
+  src={gateCard}
+  alt="La carte Porte : sous son nom, une pièce « x2 », les 5 paquets Mythologie et une carte Divinité."
+/>
+
 </Block>
 
 <Block id="mythology-tokens" title="Jetons Mythologie" page={4} expansion="pantheon">
@@ -425,9 +480,19 @@ R : Les jetons Progrès révélés sont remis dans la boîte avec ceux écartés
 
 Posés sur des cartes face cachée de l’Âge I, ils décident des Divinités du Panthéon. Chacun appartient à une Mythologie.
 
+<Figure
+  src={mythologyTokens}
+  alt="Le verso commun des jetons Mythologie, puis leurs 5 faces : bateau (Phénicienne), flambeau (Grecque), taureau ailé (Mésopotamienne), ankh (Égyptienne) et aigle (Romaine)."
+/>
+
 </Summary>
 
 Ils représentent le lien terrestre avec les Divinités. Ils sont placés sur certaines cartes face cachée de l’Âge I et permettent de déterminer les Divinités présentes dans le Panthéon. Chaque jeton est associé à une Mythologie précise.
+
+<Figure
+  src={mythologyTokens}
+  alt="Le verso commun des jetons Mythologie, puis leurs 5 faces : bateau (Phénicienne), flambeau (Grecque), taureau ailé (Mésopotamienne), ankh (Égyptienne) et aigle (Romaine)."
+/>
 
 </Block>
 
@@ -436,11 +501,21 @@ Ils représentent le lien terrestre avec les Divinités. Ils sont placés sur ce
 
 Posés sur des cartes face cachée de l’Âge II, ils réduisent le coût d’activation du Panthéon.
 
+<Figure
+  src={offeringTokens}
+  alt="Le verso bleu des jetons Offrande, puis leurs 3 faces : −4, −3 et −2."
+/>
+
 </Summary>
 
 Les jetons Offrande servent à réduire le coût d’activation du Panthéon. Ils sont placés sur certaines cartes face cachée de l’Âge II.
 
 _Les 3 jetons Offrande valent −2, −3 et −4._
+
+<Figure
+  src={offeringTokens}
+  alt="Le verso bleu des jetons Offrande, puis leurs 3 faces : −4, −3 et −2."
+/>
 
 </Block>
 
@@ -449,9 +524,13 @@ _Les 3 jetons Offrande valent −2, −3 et −4._
 
 Le pouvoir de Nisaba : il se pose sur une carte verte adverse.
 
+<Figure src={snakeToken} alt="Le jeton Serpent, vert, orné d’un cobra." />
+
 </Summary>
 
 Le jeton matérialise le pouvoir de la Divinité Nisaba (voir « Cartes Divinité »).
+
+<Figure src={snakeToken} alt="Le jeton Serpent, vert, orné d’un cobra." />
 
 </Block>
 
@@ -460,6 +539,11 @@ Le jeton matérialise le pouvoir de la Divinité Nisaba (voir « Cartes Divinit�
 
 Le pouvoir de Minerve : posé sur la Piste Militaire, il arrête le pion Conflit.
 
+<Figure
+  src={minervaPawn}
+  alt="Le pion Minerve, rouge, en forme de fronton de temple."
+/>
+
 </Summary>
 
 Le pion matérialise le pouvoir de la Divinité Minerve (voir « Cartes Divinité »).
@@ -467,6 +551,11 @@ Le pion matérialise le pouvoir de la Divinité Minerve (voir « Cartes Divinit�
 **Q : Est-ce qu’un joueur peut placer le jeton Minerve sur sa case Capitale ?**
 
 R : Oui, c’est une case de la Piste Militaire.
+
+<Figure
+  src={minervaPawn}
+  alt="Le pion Minerve, rouge, en forme de fronton de temple."
+/>
 
 </Block>
 
@@ -528,11 +617,21 @@ _Note : le paquet d’Âge III ne contient aucune matière première (cartes mar
 
 5 Grands Temples, un par Mythologie : des Bâtiments qui rapportent des points de victoire. Ils prennent la place des Guildes à l’Âge III.
 
+<Figure
+  src={grandTempleCards}
+  alt="Le dos bleu foncé d’une carte Grand Temple, puis les 5 Grands Temples, chacun avec son coût, le symbole de sa Mythologie et les cases de score 5 / 12 / 21."
+/>
+
 </Summary>
 
 Les Grands Temples représentent des Bâtiments rapportant des points de victoire. Ils prennent la place des Guildes lors de l’Âge III.
 
 _Chacune des 5 cartes Grand Temple porte son coût en ressources, le symbole de sa Mythologie et les cases de score 5 / 12 / 21 points de victoire (voir « Grand Temple » dans la Section « Tour de jeu »)._
+
+<Figure
+  src={grandTempleCards}
+  alt="Le dos bleu foncé d’une carte Grand Temple, puis les 5 Grands Temples, chacun avec son coût, le symbole de sa Mythologie et les cases de score 5 / 12 / 21."
+/>
 
 </Block>
 
