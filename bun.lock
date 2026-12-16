@@ -44,6 +44,7 @@
         "typescript-eslint": "^8",
         "vite": "^8",
         "vite-plugin-pwa": "^2.0.0",
+        "vitest": "^5.1.2",
       },
     },
     "factory": {
@@ -99,6 +100,9 @@
         "typescript": "~6.0.2",
         "typescript-eslint": "^8",
         "vitest": "^5.1.2",
+      },
+      "peerDependencies": {
+        "react": "^19.3.1",
       },
     },
     "packages/ui": {
