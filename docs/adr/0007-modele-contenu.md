@@ -50,3 +50,5 @@ games/<slug>/
 Pas d'ADR : ces choix restent réversibles tant qu'il n'y a que deux jeux.
 
 > Noms passés en anglais le 2026-12-14 (règle « code en anglais » issue de [Contrat d'un Outil et de la Partie](0008-contrat-outil-partie.md)).
+
+> Précisé le 2026-12-16 (issue #7) : l'`image` d'une Fiche est le nom d'un fichier de `assets/` du Jeu (ex. `clay.webp`). Les catégories de Fiches sont déclarées dans `game.ts` (`reference: [{ id, name, entries }]`, `id` = nom du fichier `reference/<id>.yaml`, chargé à la demande). L'ancre d'une Fiche est `/<slug>/reference#<id>`, et c'est là que mène un tap sur un Symbole. Règles du contrôle (`game-kit check`) : `block-levels`, `unknown-expansion`, `unknown-variant`, `unknown-symbol`, `missing-image`, `duplicate-id`, `invalid-entry`.
