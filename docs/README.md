@@ -51,6 +51,8 @@ Une spec prête à implémenter (architecture, modèle de contenu, squelette d'o
 
 - [Plan d'implémentation du pilote](adr/0014-plan-implementation.md) : tranche verticale puis règles d'abord, Outils, hors-ligne, bilan 7WD, skills, Gwent ; 18 tickets d'exécution en [issues GitHub](https://github.com/Yago/boardgame-companion/issues).
 
+- [App privée derrière un mot de passe partagé](adr/0015-app-privee-mot-de-passe.md) : Routing Middleware Vercel sur toutes les URL, page de login autonome et cookie `bgc_access` signé (HMAC dérivé de `APP_PASSWORD`, un an) ; fermé par défaut ; `useCredentials` pour le hors-ligne ; dev et preview non protégés.
+
 ## Not yet specified
 
 Rien : tout est décidé. L'exécution est suivie dans les [issues GitHub](https://github.com/Yago/boardgame-companion/issues) ; la software factory (`/factory run`) prend les issues `factory` dont les bloqueurs sont fermés.
