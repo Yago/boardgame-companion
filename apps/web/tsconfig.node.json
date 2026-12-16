@@ -4,7 +4,9 @@
     "target": "es2023",
     "lib": ["ES2023"],
     "module": "nodenext",
-    "types": ["node"],
+    // The registry, which vite.config.ts reads, imports the Games' MDX.
+    "types": ["node", "mdx"],
+    "jsx": "react-jsx",
     "skipLibCheck": true,
 
     /* Bundler mode */
