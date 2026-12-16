@@ -1,15 +1,25 @@
 import type { Root, RootContent } from "mdast"
-import type { MdxJsxFlowElement } from "mdast-util-mdx-jsx"
+import type { MdxJsxFlowElement, MdxJsxTextElement } from "mdast-util-mdx-jsx"
 import { toString } from "mdast-util-to-string"
 import remarkMdx from "remark-mdx"
 import remarkParse from "remark-parse"
 import { unified } from "unified"
+import { isMap, isSeq, LineCounter, parseDocument } from "yaml"
+
+import { referenceEntrySchema } from "../reference.ts"
 
 /** A content error found by the consistency check. */
 export interface Issue {
   file: string
   line: number
-  rule: "block-levels" | "unknown-expansion" | "unknown-variant"
+  rule:
+    | "block-levels"
+    | "unknown-expansion"
+    | "unknown-variant"
+    | "unknown-symbol"
+    | "missing-image"
+    | "duplicate-id"
+    | "invalid-entry"
   message: string
 }
 
@@ -25,7 +35,10 @@ function isElement(node: RootContent, name: string): node is MdxJsxFlowElement {
   return node.type === "mdxJsxFlowElement" && node.name === name
 }
 
-function attribute(block: MdxJsxFlowElement, name: string): string | undefined {
+function attribute(
+  block: MdxJsxFlowElement | MdxJsxTextElement,
+  name: string
+): string | undefined {
   const found = block.attributes.find(
     (attribute) =>
       attribute.type === "mdxJsxAttribute" && attribute.name === name
@@ -106,20 +119,187 @@ function checkDeclared(
   return issues
 }
 
+function* symbols(
+  nodes: RootContent[]
+): Generator<MdxJsxFlowElement | MdxJsxTextElement> {
+  for (const node of nodes) {
+    if (
+      (node.type === "mdxJsxFlowElement" ||
+        node.type === "mdxJsxTextElement") &&
+      node.name === "Symbol"
+    )
+      yield node
+    if ("children" in node) yield* symbols(node.children as RootContent[])
+  }
+}
+
+/** Rule "unknown-symbol": every `<Symbol>` cites the id of a Fiche. */
+function checkSymbol(
+  symbol: MdxJsxFlowElement | MdxJsxTextElement,
+  file: string,
+  entryIds: string[]
+): Issue[] {
+  const id = attribute(symbol, "id")
+  if (id !== undefined && entryIds.includes(id)) return []
+  return [
+    {
+      file,
+      line: symbol.position?.start.line ?? 0,
+      rule: "unknown-symbol",
+      message:
+        id === undefined
+          ? "<Symbol> sans id."
+          : `<Symbol> « ${id} » : aucune Fiche ne porte cet id.`,
+    },
+  ]
+}
+
 /**
- * Checks one Section's MDX source against the ids its Game declares.
- * `file` only labels the issues.
+ * Checks one Section's MDX source against the ids its Game declares and the
+ * ids of its Fiches. `file` only labels the issues.
  */
 export function checkSection(
   source: string,
   file: string,
-  declared: Declared
+  declared: Declared,
+  entryIds: string[]
 ): Issue[] {
   const tree = parser.parse(source) as Root
-  return [...blocks(tree.children)].flatMap((block) => [
-    ...checkBlockLevels(block, file),
-    ...checkDeclared(block, file, declared),
-  ])
+  return [
+    ...[...blocks(tree.children)].flatMap((block) => [
+      ...checkBlockLevels(block, file),
+      ...checkDeclared(block, file, declared),
+    ]),
+    ...[...symbols(tree.children)].flatMap((symbol) =>
+      checkSymbol(symbol, file, entryIds)
+    ),
+  ].sort((a, b) => a.line - b.line)
+}
+
+/** A Fiche's id and where it is, for the rule "duplicate-id". */
+export interface EntryId {
+  id: string
+  file: string
+  line: number
+}
+
+const entryFieldsSchema = referenceEntrySchema.omit({ image: true })
+
+/**
+ * Checks one `reference/<category>.yaml` source: rules "invalid-entry",
+ * "missing-image" and "unknown-expansion". `assets` lists the file names in
+ * the Game's `assets/`; `file` only labels the issues. Returns the ids of its
+ * Fiches too, for `checkDuplicateIds` over the whole Game.
+ */
+export function checkReference(
+  source: string,
+  file: string,
+  declared: Pick<Declared, "expansions">,
+  assets: string[]
+): { issues: Issue[]; ids: EntryId[] } {
+  const lineCounter = new LineCounter()
+  const document = parseDocument(source, { lineCounter })
+  const lineAt = (offset: number) => lineCounter.linePos(offset).line
+  const [error] = document.errors
+  if (error)
+    return {
+      issues: [
+        {
+          file,
+          line: lineAt(error.pos[0]),
+          rule: "invalid-entry",
+          message: `YAML illisible : ${error.message.split("\n")[0]}`,
+        },
+      ],
+      ids: [],
+    }
+  if (!isSeq(document.contents))
+    return {
+      issues: [
+        {
+          file,
+          line: 1,
+          rule: "invalid-entry",
+          message: "le fichier doit être une liste de Fiches.",
+        },
+      ],
+      ids: [],
+    }
+
+  const issues: Issue[] = []
+  const ids: EntryId[] = []
+  for (const node of document.contents.items) {
+    const line = lineAt(isMap(node) ? (node.range?.[0] ?? 0) : 0)
+    const entry: unknown = isMap(node) ? node.toJSON() : undefined
+    if (typeof entry !== "object" || entry === null) {
+      issues.push({
+        file,
+        line,
+        rule: "invalid-entry",
+        message: "une Fiche doit être un objet (id, image, name…).",
+      })
+      continue
+    }
+    const fields = entry as Record<string, unknown>
+    const id = typeof fields.id === "string" && fields.id ? fields.id : "?"
+    const issue = (rule: Issue["rule"], message: string): Issue => ({
+      file,
+      line,
+      rule,
+      message: `Fiche « ${id} » : ${message}`,
+    })
+    if (id !== "?") ids.push({ id, file, line })
+
+    const parsed = entryFieldsSchema.safeParse(entry)
+    if (!parsed.success) {
+      const paths = parsed.error.issues.map((issue) => issue.path.join("."))
+      issues.push(
+        issue(
+          "invalid-entry",
+          `champ(s) manquant(s), vide(s) ou invalide(s) : ${[...new Set(paths)].join(", ")}.`
+        )
+      )
+    }
+    const { image, expansion } = fields
+    if (typeof image !== "string" || image === "")
+      issues.push(issue("missing-image", "il manque `image`."))
+    else if (!assets.includes(image))
+      issues.push(
+        issue(
+          "missing-image",
+          `l'image « ${image} » n'existe pas dans assets/.`
+        )
+      )
+    if (
+      typeof expansion === "string" &&
+      !declared.expansions.includes(expansion)
+    )
+      issues.push(
+        issue(
+          "unknown-expansion",
+          `l'Extension « ${expansion} » n'est pas déclarée dans game.ts.`
+        )
+      )
+  }
+  return { issues, ids }
+}
+
+/** Rule "duplicate-id": no two Fiches of a Game share an id. */
+export function checkDuplicateIds(ids: EntryId[]): Issue[] {
+  const seen = new Map<string, EntryId>()
+  const issues: Issue[] = []
+  for (const entry of ids) {
+    const first = seen.get(entry.id)
+    if (first)
+      issues.push({
+        file: entry.file,
+        line: entry.line,
+        rule: "duplicate-id",
+        message: `Fiche « ${entry.id} » : id déjà porté par une Fiche de ${first.file}:${first.line}.`,
+      })
+    else seen.set(entry.id, entry)
+  }
+  return issues
 }
 
 export function formatIssue(issue: Issue): string {

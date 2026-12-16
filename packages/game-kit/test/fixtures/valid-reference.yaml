@@ -1,0 +1,14 @@
+- id: clay
+  image: clay.webp
+  name: Argile
+  summary: Une ressource brute.
+  details: |-
+    Produite par les cartes marron.
+
+    Elle n'est pas dépensée.
+- id: idol
+  image: idol.webp
+  name: Idole
+  summary: Une Fiche d'Extension.
+  details: Elle ne s'affiche qu'avec Pantheon.
+  expansion: pantheon
