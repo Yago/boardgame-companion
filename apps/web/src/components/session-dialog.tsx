@@ -12,6 +12,8 @@ import {
 import { Switch } from "@workspace/ui/components/switch"
 import { useState } from "react"
 
+import { OfflineButton } from "@/components/offline-button"
+
 function SwitchList({
   title,
   items,
@@ -45,7 +47,8 @@ function SwitchList({
 
 /**
  * The Partie window: the Session's Expansions, Variants and Rulebooks (the
- * base ones and those of its active Expansions) and « Nouvelle partie ».
+ * base ones and those of its active Expansions), the offline button and
+ * « Nouvelle partie ».
  */
 export function SessionDialog({ game }: { game: Game }) {
   const session = useSession()
@@ -102,6 +105,7 @@ export function SessionDialog({ game }: { game: Game }) {
             </ul>
           </section>
         )}
+        <OfflineButton game={game} />
         <Button variant="outline" size="lg" onClick={session.newSession}>
           Nouvelle partie
         </Button>
