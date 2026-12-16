@@ -273,6 +273,88 @@ for (const game of games) {
       })
     }
 
+    if (game.rulebooks.length > 0) {
+      test("le lien « p. N » d'un Bloc ouvre son Livret à cette page", async ({
+        page,
+      }) => {
+        await page.goto(rulesPath)
+        const link = page
+          .getByRole("link", { name: /^Livret, page \d+$/ })
+          .first()
+        const href = (await link.getAttribute("href")) ?? ""
+        const [, rulebookId, number] =
+          /\/rulebooks\/([^?]+)\?page=(\d+)$/.exec(href) ?? []
+        const rulebook = game.rulebooks.find(({ id }) => id === rulebookId)
+        expect(rulebook).toBeDefined()
+        await expect(link).toHaveText(`p. ${number}`)
+
+        await link.click()
+        await expect(page).toHaveURL(
+          new RegExp(`/${game.slug}/rulebooks/${rulebookId}\\?page=${number}$`)
+        )
+        await expect(
+          page.getByText(new RegExp(`^Page ${number} / \\d+$`))
+        ).toBeVisible()
+        await expect(
+          page.getByRole("heading", { level: 2, name: rulebook?.name })
+        ).toBeVisible()
+        await expect(
+          page.getByRole("link", {
+            name: new URL(rulebook?.source ?? "").hostname,
+          })
+        ).toHaveAttribute("href", rulebook?.source ?? "")
+        await expect(
+          page.locator(`time[datetime="${rulebook?.retrieved}"]`)
+        ).toBeVisible()
+        await expect(page.locator("iframe, embed")).toHaveCount(0)
+        // pdf.js paints the page opaque, over the canvas' transparent pixels.
+        const canvas = page.getByRole("img", {
+          name: `${rulebook?.name}, page ${number}`,
+        })
+        await expect
+          .poll(() =>
+            canvas.evaluate((canvas: HTMLCanvasElement) => {
+              const context = canvas.getContext("2d")
+              const { width, height } = canvas
+              return context?.getImageData(width / 2, height / 2, 1, 1).data[3]
+            })
+          )
+          .toBe(255)
+        const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+          scrollWidth: document.documentElement.scrollWidth,
+          clientWidth: document.documentElement.clientWidth,
+        }))
+        expect(scrollWidth).toBe(clientWidth)
+      })
+
+      test("la fenêtre Partie liste les Livrets de la Partie", async ({
+        page,
+      }) => {
+        await page.goto(rulesPath)
+        await page.getByRole("button", { name: "Partie" }).click()
+        const dialog = page.getByRole("dialog", { name: "Partie" })
+        const list = dialog.getByRole("region", { name: "Livrets" })
+        for (const rulebook of game.rulebooks)
+          await expect(
+            list.getByRole("link", { name: rulebook.name })
+          ).toHaveCount(rulebook.expansion === undefined ? 1 : 0)
+
+        const covered = game.rulebooks.find(({ expansion }) => expansion)
+        const expansion = game.expansions.find(
+          ({ id }) => id === covered?.expansion
+        )
+        if (covered && expansion) {
+          await dialog.getByRole("switch", { name: expansion.name }).click()
+          await list.getByRole("link", { name: covered.name }).click()
+          await expect(page).toHaveURL(
+            new RegExp(`/${game.slug}/rulebooks/${covered.id}\\?page=1$`)
+          )
+          await expect(dialog).toHaveCount(0)
+          await expect(page.getByText(/^Page 1 \/ \d+$/)).toBeVisible()
+        }
+      })
+    }
+
     for (const section of game.sections) {
       test(`la Section « ${section.name} » affiche ses Blocs dans les deux niveaux`, async ({
         page,

@@ -5,19 +5,31 @@ import { describe, expect, it } from "vitest"
 import {
   checkDuplicateIds,
   checkReference,
+  checkRulebooks,
   checkSection,
 } from "../src/check/index.ts"
 
 const declared = { expansions: ["pantheon"], variants: ["duo"] }
 const entryIds = ["clay"]
 const assets = ["clay.webp", "idol.webp"]
+// No Rulebook for Pantheon: its Blocks' pages point nowhere.
+const rulebooks = [
+  { id: "base", pages: 4 },
+  { id: "helpsheet", pages: 2 },
+]
 
 function read(file: string) {
   return readFileSync(join(import.meta.dirname, "fixtures", file), "utf8")
 }
 
 function check(fixture: string) {
-  return checkSection(read(`${fixture}.mdx`), fixture, declared, entryIds)
+  return checkSection(
+    read(`${fixture}.mdx`),
+    fixture,
+    declared,
+    entryIds,
+    rulebooks
+  )
 }
 
 /** Checks a Fiches fixture as the CLI does: the file, then duplicate ids. */
@@ -77,6 +89,64 @@ describe("unknown-symbol", () => {
     expect(issues).toHaveLength(1)
     expect(issues[0]).toMatchObject({ rule: "unknown-symbol", line: 4 })
     expect(issues[0]?.message).toContain("« inconnu »")
+  })
+})
+
+describe("invalid-page", () => {
+  it.each([
+    ["invalid-page", "la page 99 dépasse les 4 pages du Livret « base »"],
+    ["page-not-integer", "la page « 1.5 » n'est pas un entier"],
+    [
+      "page-without-rulebook",
+      "aucun Livret de l'Extension « pantheon » n'est déclaré",
+    ],
+  ])("rejects %s", (fixture, message) => {
+    const issues = check(fixture)
+    expect(issues).toHaveLength(1)
+    expect(issues[0]).toMatchObject({ rule: "invalid-page", line: 1 })
+    expect(issues[0]?.message).toContain(`Bloc « ${fixture} »`)
+    expect(issues[0]?.message).toContain(message)
+  })
+})
+
+describe("missing-rulebook", () => {
+  const source = [
+    "export const game = {",
+    '  rulebooks: [{ id: "base", file: "base.pdf" }],',
+    '  rulebooks: [{ id: "agora", file: "agora.pdf" }],',
+    "}",
+  ].join("\n")
+
+  it("accepts Rulebooks whose file exists", () => {
+    expect(
+      checkRulebooks(
+        [{ id: "base", file: "base.pdf" }],
+        ["base.pdf", "base.md"],
+        source,
+        "game.ts"
+      )
+    ).toEqual([])
+  })
+
+  it("rejects a Rulebook whose file is missing", () => {
+    const issues = checkRulebooks(
+      [
+        { id: "base", file: "base.pdf" },
+        { id: "agora", file: "agora.pdf" },
+      ],
+      ["base.pdf"],
+      source,
+      "game.ts"
+    )
+    expect(issues).toEqual([
+      {
+        file: "game.ts",
+        line: 3,
+        rule: "missing-rulebook",
+        message:
+          "Livret « agora » : le fichier « agora.pdf » n'existe pas dans rulebooks/.",
+      },
+    ])
   })
 })
 
