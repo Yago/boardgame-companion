@@ -6,6 +6,7 @@ import coinsAndResources from "../assets/coins-and-resources.webp"
 import discard from "../assets/discard.webp"
 import freeConstruction from "../assets/free-construction.webp"
 import militaryScience from "../assets/military-science.webp"
+import pantheonActivation from "../assets/pantheon-activation.webp"
 import production from "../assets/production.webp"
 import resourceCost from "../assets/resource-cost.webp"
 import sevenWonders from "../assets/seven-wonders.webp"
@@ -178,6 +179,23 @@ _Bruno a construit la Palissade. Lors de l’Âge III, il pourra construire grat
 
 </Block>
 
+<Block id="grand-temple" title="Grand Temple" page={8} expansion="pantheon">
+<Summary>
+
+Gratuit si sa cité a le jeton Mythologie au symbole du Grand Temple (le jeton reste) ; sinon, payer son coût. En fin de partie : 5, 12 ou 21 points pour 1, 2 ou 3 Grands Temples.
+
+</Summary>
+
+Si le joueur a, dans sa Cité, un jeton Mythologie qui comporte le symbole d’un Grand Temple, il peut construire gratuitement cette carte. Le jeton n’est pas défaussé.
+
+Un joueur peut également construire un Grand Temple en s’acquittant de son coût.
+
+À la fin de la partie, le joueur marque 5, 12 ou 21 points de victoire s’il a construit 1, 2 ou 3 Grands Temples (voir « Pantheon : décompte » dans la Section « Fin & décompte »).
+
+_Exemple : À la fin de la partie, Élodie a construit 2 Grands Temples et Jacques en a construit 1. Élodie marque 12 points de victoire et Jacques 5._
+
+</Block>
+
 <Block id="game-flow" title="Déroulement d’une partie" page={10}>
 <Summary>
 
@@ -196,6 +214,7 @@ Au début de chaque Âge, mélanger le paquet et poser les 20 cartes selon la st
 
 <Figure
   src={ageStructures}
+  hiddenWith="pantheon"
   alt="Les structures des trois Âges, cartes blanches visibles et cartes colorées cachées : Âge I en pyramide (2 cartes en haut, 6 en bas), Âge II en pyramide inversée (6 en haut, 2 en bas), Âge III en 7 rangées de 2, 3, 4, 2, 4, 3 et 2 cartes. Une flèche montre la première carte à poser, en haut à gauche."
 />
 
@@ -239,6 +258,7 @@ Chaque rangée chevauche à moitié la précédente. Rangées de haut en bas :
 
 <Figure
   src={ageStructures}
+  hiddenWith="pantheon"
   alt="Les structures des trois Âges, cartes blanches visibles et cartes colorées cachées : Âge I en pyramide (2 cartes en haut, 6 en bas), Âge II en pyramide inversée (6 en haut, 2 en bas), Âge III en 7 rangées de 2, 3, 4, 2, 4, 3 et 2 cartes. Une flèche montre la première carte à poser, en haut à gauche."
 />
 
@@ -281,6 +301,34 @@ _Notes :_
 
 - _Certaines Merveilles permettent au joueur actif de rejouer. Il commence son nouveau tour après avoir révélé les cartes devenues accessibles._
 - _Si un joueur bénéficie d’un effet rejouer à la fin d’un Âge (lorsque la structure est vide), cet effet est perdu._
+
+</Block>
+
+<Block id="pantheon-hidden-cards" title="Pantheon : retournement des cartes cachées" page={8} expansion="pantheon">
+<Summary>
+
+Avant de retourner une carte cachée qui porte un jeton, le prendre :
+
+- **Mythologie** : piocher les 2 premières Divinités de son paquet, en poser une face cachée sur un emplacement vide du Panthéon, reposer l’autre sur le paquet.
+- **Offrande** : réduction à usage unique pour activer une carte du Panthéon, défaussée après usage.
+
+</Summary>
+
+Le jeu se déroule de la même façon que le jeu de base. Ces règles ne présentent que les éléments spécifiques à l’extension.
+
+Si le joueur actif doit, à la fin de son tour, retourner une ou plusieurs cartes cachées de la structure qui accueillent un jeton Mythologie ou Offrande, il doit d’abord placer ce jeton devant lui.
+
+### Effet des jetons Mythologie
+
+Lorsque le joueur place un jeton Mythologie devant lui :
+
+- Il pioche immédiatement les deux premières cartes Divinité du paquet Mythologie correspondant.
+- Il choisit une des deux Divinités et la place **face cachée** sur un emplacement vide de son choix du Panthéon.
+- Il replace la Divinité restante face cachée sur le paquet Mythologie correspondant.
+
+### Effet des jetons Offrande
+
+Le jeton Offrande est une réduction à **usage unique** lors de l’activation d’une carte du Panthéon. Sa valeur est définie par le nombre inscrit dessus. Le jeton est défaussé après utilisation.
 
 </Block>
 
@@ -350,6 +398,48 @@ _Exemple : Antoine prend une carte accessible au choix pour construire le Coloss
   src={sevenWonders}
   alt="Bruno a construit ses 4 Merveilles, Antoine 3, chacune avec une carte Âge glissée dessous ; une flèche retire de la partie les Pyramides, la Merveille d’Antoine restée non construite."
 />
+
+</Block>
+
+<Block id="pantheon-activation" title="4. Activer une carte du Panthéon" page={9} expansion="pantheon">
+<Summary>
+
+Dès l’Âge II, 4e action, **sans carte de la structure** : payer **son** coût, inscrit à l’emplacement, en pièces et/ou en jetons Offrande (la Porte coûte le double), puis prendre la carte et appliquer aussitôt son effet.
+
+</Summary>
+
+À partir de l’Âge II, le joueur actif dispose désormais d’une nouvelle action possible.
+
+Il peut :
+
+- Construire un Bâtiment.
+- Défausser pour obtenir des Pièces.
+- Construire une Merveille.
+- **Activer une carte du Panthéon.**
+
+**Cette nouvelle action n’utilise pas de carte de la structure !**
+
+Lorsqu’un joueur souhaite activer une carte du Panthéon :
+
+- Il paye le coût indiqué par l’emplacement de la Divinité ou de la Porte en Pièces et/ou en jetons Offrande.
+  **Attention, chaque emplacement présente deux coûts. Un pour vous et un pour votre adversaire. Vous devez toujours payer votre coût, les emplacements les plus éloignés de vous coûtent plus cher.**
+  **Attention, le coût de la Porte est égal au double de son emplacement.**
+- Il prend la carte Divinité ou la carte Porte devant lui et applique **immédiatement** son effet.
+
+_Exemple : Élodie active Mars. Elle paye 5 Pièces (3 grâce à son jeton Offrande et 2 avec le Trésor de sa Cité). Elle place la carte de Mars devant elle et avance le pion Conflit de 2 cases._
+
+<Figure
+  src={pantheonActivation}
+  alt="Le Panthéon : Mars est entourée en rouge, son emplacement coûte 5 à Élodie. Elle paie avec un jeton Offrande −3 et 2 pièces ; Mars est posée devant elle et le pion Conflit avance."
+/>
+
+**Q : Est-ce qu’un joueur peut activer une Divinité alors que la résolution de son pouvoir est impossible ?**
+
+R : Oui, le joueur peut activer une Divinité alors que la résolution de son pouvoir est impossible.
+
+**Q : Est-ce que les joueurs récupèrent la monnaie lors de l’utilisation d’un jeton Offrande ?**
+
+R : Non, les jetons Offrande sont uniquement des réductions de coût.
 
 </Block>
 
