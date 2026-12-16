@@ -29,6 +29,7 @@ Décidé avec l'utilisateur le 2026-12-14. ADR : [0001 — SPA Vite et un packag
 - **Hors-ligne** :
   - Precache : app, texte de toutes les règles, index de recherche.
   - Livrets et grosses images : runtime cache au premier accès, plus un bouton « Rendre ce jeu disponible hors-ligne » par jeu.
+  - Révisé le 2026-12-16 (issue #13) : le bouton « Rendre ce jeu disponible hors-ligne » est dans la fenêtre Partie, faute de page d'accueil propre au Jeu. Il télécharge tous les Livrets du Jeu, Extensions comprises, dans le cache `game-media`. PDF.js charge le Livret d'un seul tenant, sans requêtes `Range`, pour que ce cache le garde dès la première ouverture. Le precache comprend aussi le worker PDF.js et les polices.
 - **Recherche** : MiniSearch.
   - Index JSON construit au build depuis les Blocs.
   - Accents retirés, recherche par préfixe et approximative.

@@ -11,6 +11,7 @@ import { VitePWA } from "vite-plugin-pwa"
 import { parse } from "yaml"
 
 import { games } from "./src/games.ts"
+import { MEDIA_CACHE } from "./src/lib/offline.ts"
 
 /**
  * Loads a Game's `reference/<category>.yaml`: validates its Fiches with the
@@ -108,8 +109,27 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       useCredentials: true,
-      // Precache the Rulebook visuals too, so the Rules read offline.
-      workbox: { globPatterns: ["**/*.{js,css,html,webp}"] },
+      workbox: {
+        // Precache the Rulebook visuals, the PDF.js worker and the fonts too,
+        // so the Rules read offline.
+        globPatterns: ["**/*.{js,css,html,webp,mjs,woff2}"],
+        // The Rulebooks and the images left out of the precache: kept on
+        // first access, or by « Rendre ce jeu disponible hors-ligne ».
+        runtimeCaching: [
+          {
+            urlPattern: ({ request, url, sameOrigin }) =>
+              sameOrigin &&
+              request.method === "GET" &&
+              (url.pathname.endsWith(".pdf") ||
+                /^\/assets\/.+\.(webp|png|jpe?g|avif)$/.test(url.pathname)),
+            handler: "CacheFirst",
+            options: {
+              cacheName: MEDIA_CACHE,
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+        ],
+      },
       includeAssets: ["favicon.ico", "apple-touch-icon-180x180.png"],
       manifest: {
         name: "Boardgame Companion",
