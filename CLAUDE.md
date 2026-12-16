@@ -18,6 +18,8 @@ Bun + Turborepo monorepo:
 - `games/<slug>/`: one workspace package per Game (`game.ts`, `rules/*.mdx`, `reference/*.yaml`, `assets/`, `rulebooks/`), registered in `apps/web/src/games.ts`. Besides its Sections, `game.ts` declares `accent`, `players`, `duration`, `age`, its `reference` categories (one `reference/<id>.yaml` of Fiches each, whose `image` is a file of `assets/`), its `expansions` (with a badge `color`), `variants`, `tools` and `rulebooks` (one PDF of `rulebooks/` per box, with its provenance).
 - `factory/`: the software factory (see below). Not app code.
 
+Offline: the service worker precaches the app (JS with the Sections and search index, CSS, HTML, `.webp`, the PDF.js worker `.mjs`, the `.woff2` fonts); the Rulebook PDFs go to the `game-media` runtime cache on first open, or all at once with the « Rendre ce jeu disponible hors-ligne » button of the Partie window (`src/lib/offline.ts`). The service worker only exists in the production build (`vite preview`), not in `vite dev`.
+
 ## Conventions
 
 - Code in English: identifiers, components, folders, URLs. UI text and content in French.
