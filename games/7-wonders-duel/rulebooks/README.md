@@ -1,6 +1,6 @@
 # Livrets — 7 Wonders Duel
 
-Livrets FR officiels de Repos Production, en PDF texte, récupérés le 2026-12-14 sur le CDN Asmodee (voir [Sources officielles des 5 jeux](../../../docs/adr/0002-sources-officielles.md)). Chaque PDF a sa retranscription `.md` du même nom : c'est la référence de la lens `reviewer-content` de la software factory.
+Livrets FR officiels de Repos Production, en PDF texte, récupérés le 2026-12-14 sur le CDN Asmodee (voir [Sources officielles des 5 jeux](../../../docs/adr/0002-sources-officielles.md)). Chaque PDF a sa retranscription `.md` du même nom : c'est la référence de la lens `reviewer-content` de la software factory. Les Livrets sont déclarés dans [`game.ts`](../game.ts) (`rulebooks`), avec cette provenance : l'app les ouvre dans sa visionneuse, et `game-kit check` vérifie leurs fichiers et les `page` des Blocs.
 
 | Fichier | Boîte | Pages | Source |
 | --- | --- | --- | --- |
