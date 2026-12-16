@@ -185,7 +185,9 @@ export function SearchDialog({ game }: { game: Game }) {
       </DialogTrigger>
       <DialogContent
         initialFocus="#search-query"
-        className="inset-0 top-0 left-0 flex h-dvh max-w-none translate-x-0 translate-y-0 flex-col gap-3 overflow-y-auto rounded-none bg-background p-4 ring-0 sm:max-w-none data-open:zoom-in-100 data-closed:zoom-out-100"
+        // Full screen, its content in the app's `max-w-xl` column, the
+        // « Fermer » button (its last child) at the column's right edge.
+        className="inset-0 top-0 left-0 flex h-dvh max-w-none translate-x-0 translate-y-0 flex-col gap-3 overflow-y-auto rounded-none bg-background px-[max(1rem,calc((100vw-36rem)/2+1rem))] py-4 ring-0 sm:max-w-none data-open:zoom-in-100 data-closed:zoom-out-100 [&>button:last-child]:right-[max(0.5rem,calc((100vw-36rem)/2+0.5rem))]"
       >
         <DialogTitle className="pr-10 text-lg font-extrabold">
           Rechercher
@@ -197,7 +199,7 @@ export function SearchDialog({ game }: { game: Game }) {
           placeholder="Rechercher dans les règles"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          className="h-11 w-full shrink-0 rounded-full border-0 bg-card px-5 text-base shadow-field outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="h-11 w-full shrink-0 rounded-full border-0 bg-card px-5 text-base shadow-field outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-search-cancel-button]:appearance-none"
         />
         {index && trimmed && hits.length === 0 && (
           <p className="rounded-xl bg-card p-4 text-muted-foreground shadow-card">
