@@ -1,7 +1,15 @@
+import ageDecks from "../assets/age-decks.webp"
+import boardSetup from "../assets/board-setup.webp"
+
 <Block id="board" title="Préparation du plateau" page={6}>
 <Summary>
 
 Plateau entre les joueurs, pion Conflit sur la case neutre du milieu, les 4 jetons Militaire face visible, 5 jetons Progrès tirés au hasard face visible (les autres retournent dans la boîte). Chaque joueur prend 7 pièces.
+
+<Figure
+  src={boardSetup}
+  alt="La mise en place numérotée : 1. le plateau ; 2. le pion Conflit sur la case centrale ; 3. les 4 jetons Militaire, deux de chaque côté ; 4. cinq jetons Progrès ; 5. les 7 pièces de chaque joueur. En bas, les 4 Merveilles de chaque joueur."
+/>
 
 </Summary>
 
@@ -10,5 +18,68 @@ Plateau entre les joueurs, pion Conflit sur la case neutre du milieu, les 4 jeto
 3. Placez les 4 jetons Militaire sur leurs emplacements, face visible.
 4. Mélangez les jetons Progrès et placez-en 5 au hasard, face visible, sur le plateau. Remettez les autres dans la boîte.
 5. Chaque joueur prend 7 pièces à la banque.
+
+<Figure
+  src={boardSetup}
+  alt="La mise en place numérotée : 1. le plateau ; 2. le pion Conflit sur la case centrale ; 3. les 4 jetons Militaire, deux de chaque côté ; 4. cinq jetons Progrès ; 5. les 7 pièces de chaque joueur. En bas, les 4 Merveilles de chaque joueur."
+/>
+
+</Block>
+
+<Block id="wonder-selection" title="Sélection des Merveilles" page={7}>
+<Summary>
+
+Deux tours de 4 Merveilles face visible : 1, 2, 1 (le premier joueur commence le premier tour, le deuxième joueur le second). Chacun finit avec 4 Merveilles en colonne. Première partie : distribution fixe, sans sélection.
+
+</Summary>
+
+1. Désignez un premier joueur.
+2. Mélangez les 12 cartes Merveille.
+3. Disposez 4 Merveilles au hasard, face visible, entre les deux joueurs.
+4. Le premier joueur choisit 1 Merveille.
+5. Le deuxième joueur choisit 2 Merveilles.
+6. Le premier joueur prend la Merveille restante.
+7. Disposez 4 autres Merveilles et répétez la sélection, en commençant cette fois par le deuxième joueur.
+
+Chaque joueur dispose alors de 4 Merveilles pour la partie. Il les place en colonne dans son espace de jeu.
+
+**Lors de votre première partie, ignorez la phase de sélection des Merveilles et prenez les cartes Merveille suivantes.**
+
+Joueur 1 :
+
+- Les Pyramides
+- Le Grand Phare
+- Le Temple d’Artémis
+- La Statue de Zeus
+
+Joueur 2 :
+
+- Le Circus Maximus
+- Le Pirée
+- La Via Appia
+- Le Colosse
+
+</Block>
+
+<Block id="age-decks" title="Un paquet par Âge" page={7}>
+<Summary>
+
+3 cartes de chaque paquet d’Âge retournent dans la boîte sans être vues. 3 Guildes au hasard rejoignent le paquet d’Âge III ; les autres retournent dans la boîte.
+
+<Figure
+  src={ageDecks}
+  alt="Pour chaque paquet d’Âge, une flèche retire 3 cartes face cachée ; pour l’Âge III, une autre flèche ajoute 3 cartes Guilde au paquet."
+/>
+
+</Summary>
+
+1. Remettez dans la boîte, sans les regarder, 3 cartes de chaque paquet d’Âge.
+2. Piochez au hasard, sans les regarder, 3 cartes Guilde et ajoutez-les au paquet d’Âge III.
+3. Remettez les Guildes restantes dans la boîte.
+
+<Figure
+  src={ageDecks}
+  alt="Pour chaque paquet d’Âge, une flèche retire 3 cartes face cachée ; pour l’Âge III, une autre flèche ajoute 3 cartes Guilde au paquet."
+/>
 
 </Block>

@@ -1,0 +1,277 @@
+import ageCard from "../assets/age-card.webp"
+import cardCost from "../assets/card-cost.webp"
+import coins from "../assets/coins.webp"
+import conflictPawn from "../assets/conflict-pawn.webp"
+import gameBoard from "../assets/game-board.webp"
+import haras from "../assets/haras.webp"
+import militaryTokens from "../assets/military-tokens.webp"
+import progressTokens from "../assets/progress-tokens.webp"
+import wonderCard from "../assets/wonder-card.webp"
+
+<Block id="introduction" title="Bienvenue" page={2}>
+<Summary>
+
+Un duel à 2 joueurs, tiré de 7 Wonders et pensé pour le face-à-face.
+
+</Summary>
+
+_« Le début ne laisse pas présager la fin. »_ — Hérodote
+
+**Bienvenue dans 7 Wonders Duel !**
+
+7 Wonders Duel est un jeu pour 2 joueurs dans l’univers du best-seller 7 Wonders.
+
+Il reprend les principaux mécanismes de son grand frère, mais propose un nouveau challenge adapté spécialement pour les face-à-face.
+
+</Block>
+
+<Block id="components" title="Matériel" page={3}>
+<Summary>
+
+Un plateau, 3 paquets d’Âge, 7 Guildes, 12 Merveilles, 4 jetons Militaire, 10 jetons Progrès, le pion Conflit et 31 pièces.
+
+</Summary>
+
+- 1 plateau de jeu
+- 23 cartes Âge I
+- 23 cartes Âge II
+- 20 cartes Âge III
+- 7 cartes Guilde
+- 12 cartes Merveille
+- 4 jetons Militaire
+- 10 jetons Progrès
+- 1 pion Conflit
+- 31 pièces de monnaie :
+  - 14 de valeur 1
+  - 10 de valeur 3
+  - 7 de valeur 6
+- 1 carnet de scores
+- 1 règle de jeu
+- 1 aide de jeu
+
+</Block>
+
+<Block id="goal" title="Aperçu et but du jeu" page={3}>
+<Summary>
+
+3 Âges, environ 10 cartes par joueur et par Âge. Une suprématie militaire ou scientifique termine la partie aussitôt ; sinon, après l’Âge III, le plus de points de victoire l’emporte (victoire civile).
+
+</Summary>
+
+Chaque joueur est à la tête d’une civilisation et construit des Bâtiments et des Merveilles. L’ensemble des Bâtiments construits par un joueur et de ses Merveilles forme sa **cité**.
+
+Une partie se déroule en 3 Âges. Chaque Âge utilise l’un des trois paquets de cartes : d’abord les cartes Âge I, puis Âge II, enfin Âge III. Chaque carte Âge représente un Bâtiment.
+
+Les Âges se jouent de la même manière. Chaque joueur joue environ 10 cartes par Âge pour :
+
+- gagner de l’argent ;
+- renforcer son armée ;
+- faire des découvertes scientifiques ;
+- développer sa cité.
+
+Il y a trois manières de remporter la victoire :
+
+- la suprématie militaire ;
+- la suprématie scientifique ;
+- la victoire civile.
+
+Les victoires militaire et scientifique peuvent arriver à tout moment et mettent fin à la partie.
+
+Si personne n’a gagné à l’issue du troisième Âge, les joueurs comptent leurs points de victoire. Le joueur au score le plus élevé l’emporte.
+
+</Block>
+
+<Block id="wonder-card" title="Carte Merveille" page={4}>
+<Summary>
+
+Grande carte : nom, coût de construction, effet.
+
+<Figure
+  src={wonderCard}
+  alt="La carte Merveille Les Pyramides : le nom dans le bandeau du bas, le coût dans la colonne de gauche, l’effet dans la colonne de droite."
+/>
+
+</Summary>
+
+Chaque grande carte représente une Merveille du monde antique.
+
+Une Merveille se compose :
+
+- d’un nom ;
+- d’un coût de construction ;
+- d’un effet.
+
+<Figure
+  src={wonderCard}
+  alt="La carte Merveille Les Pyramides : le nom dans le bandeau du bas, le coût dans la colonne de gauche, l’effet dans la colonne de droite."
+/>
+
+</Block>
+
+<Block id="military-tokens" title="Jetons Militaire" page={4}>
+<Summary>
+
+Les gains d’une cité qui prend l’ascendant militaire sur l’autre.
+
+<Figure
+  src={militaryTokens}
+  alt="Les deux jetons Militaire, de 2 et de 5 pièces."
+/>
+
+</Summary>
+
+Les jetons Militaire matérialisent les bénéfices d’une cité lorsqu’elle parvient à prendre l’ascendant militaire sur son adversaire.
+
+<Figure
+  src={militaryTokens}
+  alt="Les deux jetons Militaire, de 2 et de 5 pièces."
+/>
+
+</Block>
+
+<Block id="progress-tokens" title="Jetons Progrès" page={4}>
+<Summary>
+
+Les effets gagnés avec une paire de symboles scientifiques identiques.
+
+<Figure
+  src={progressTokens}
+  alt="Le dos d’un jeton Progrès, puis les jetons Philosophie, Économie, Architecture et Maçonnerie."
+/>
+
+</Summary>
+
+Les jetons Progrès représentent les effets que les joueurs peuvent obtenir en collectant des paires de symboles scientifiques identiques.
+
+<Figure
+  src={progressTokens}
+  alt="Le dos d’un jeton Progrès, puis les jetons Philosophie, Économie, Architecture et Maçonnerie."
+/>
+
+</Block>
+
+<Block id="conflict-pawn" title="Pion Conflit" page={4}>
+<Summary>
+
+Montre sur le plateau quelle cité a l’avantage militaire.
+
+<Figure src={conflictPawn} alt="Le pion Conflit rouge." />
+
+</Summary>
+
+Le pion Conflit indique sur le plateau l’avantage militaire d’une cité sur l’autre.
+
+<Figure src={conflictPawn} alt="Le pion Conflit rouge." />
+
+</Block>
+
+<Block id="game-board" title="Plateau" page={4}>
+<Summary>
+
+La piste militaire : 9 zones, 19 cases, une capitale à chaque bout. Il porte aussi les jetons Militaire et Progrès.
+
+<Figure
+  src={gameBoard}
+  alt="Le plateau : la piste militaire découpée en zones et en cases, les emplacements des jetons Militaire et des jetons Progrès, et la case de départ du pion Conflit au centre."
+/>
+
+</Summary>
+
+Le plateau matérialise la rivalité militaire entre les deux cités.
+
+- Il est divisé en 9 zones et en 19 cases.
+- La dernière case à chaque extrémité représente la capitale d’un joueur.
+- Le pion Conflit part de la case centrale.
+- Il accueille aussi les jetons Militaire et les jetons Progrès disponibles pour la partie en cours.
+
+<Figure
+  src={gameBoard}
+  alt="Le plateau : la piste militaire découpée en zones et en cases, les emplacements des jetons Militaire et des jetons Progrès, et la case de départ du pion Conflit au centre."
+/>
+
+</Block>
+
+<Block id="coins" title="Pièces de monnaie" page={4}>
+<Summary>
+
+Pour construire et commercer ; le trésor rapporte des points de victoire en fin de partie.
+
+<Figure src={coins} alt="Des pièces de valeur 6, 3 et 1." />
+
+</Summary>
+
+La monnaie sert à :
+
+- construire certains Bâtiments ;
+- acheter des ressources grâce au commerce.
+
+Le trésor, c’est-à-dire les pièces accumulées, rapporte des points de victoire en fin de partie.
+
+<Figure src={coins} alt="Des pièces de valeur 6, 3 et 1." />
+
+</Block>
+
+<Block id="age-cards" title="Cartes Âge et Guilde" page={5}>
+<Summary>
+
+Toutes les cartes Âge et Guilde sont des Bâtiments, de 7 couleurs : marron et gris (ressources), bleu (points), vert (science), jaune (commerce), rouge (militaire), violet (Guildes). L’Âge III n’a ni marron ni gris, mais les Guildes.
+
+<Figure
+  src={ageCard}
+  alt="La carte Dépôt de Pierre : l’effet dans le bandeau du haut, le coût à gauche sous le bandeau, le nom dans le bandeau du bas."
+/>
+
+</Summary>
+
+Toutes les cartes Âge et Guilde représentent des Bâtiments. Une carte Bâtiment se compose d’un nom, d’un effet et d’un coût de construction.
+
+Il y a 7 types de Bâtiments, reconnaissables à la couleur de leur bord :
+
+- **Matières premières (cartes marron)** : elles produisent des ressources (Bois, Pierre, Argile).
+- **Produits manufacturés (cartes grises)** : elles produisent des ressources (Papyrus, Verre).
+- **Bâtiments civils (cartes bleues)** : ils rapportent des points de victoire.
+- **Bâtiments scientifiques (cartes vertes)** : ils font marquer des points de victoire et octroient un symbole scientifique (Sphère armillaire, Roue, Cadran solaire, Pilon et mortier, Fil à plomb ou Plume).
+- **Bâtiments commerciaux (cartes jaunes)** : ils rapportent des pièces, produisent des ressources, modifient les règles de commerce et rapportent parfois des points de victoire.
+- **Bâtiments militaires (cartes rouges)** : ils augmentent votre puissance militaire (Boucliers).
+- **Guildes (cartes violettes)** : elles font marquer des points selon des critères particuliers.
+
+_Note : le paquet d’Âge III ne contient aucune matière première (cartes marron) ni aucun produit manufacturé (cartes grises), mais il contient les cartes Guilde (cartes violettes)._
+
+<Figure
+  src={ageCard}
+  alt="La carte Dépôt de Pierre : l’effet dans le bandeau du haut, le coût à gauche sous le bandeau, le nom dans le bandeau du bas."
+/>
+
+</Block>
+
+<Block id="card-cost" title="Coût des cartes" page={5}>
+<Summary>
+
+Le coût est sous le bandeau de couleur ; zone vide, Bâtiment gratuit. Dès l’Âge II, un Bâtiment est gratuit si l’on possède déjà celui dont le symbole figure dans son coût.
+
+<Figure
+  src={cardCost}
+  alt="Les zones de coût du Chantier (vide), de la Mine (1 pièce), des Bains (1 Pierre) et de l’Arène (1 Argile, 1 Pierre, 1 Bois)."
+/>
+
+</Summary>
+
+Le coût de construction d’une carte Âge est indiqué dans la zone située sous son bandeau de couleur. Si cette zone est vide, le Bâtiment est gratuit : il ne demande aucune ressource.
+
+_Exemple : le Chantier est gratuit, la Mine coûte 1 pièce, les Bains demandent 1 Pierre et l’Arène demande 1 Argile, 1 Pierre et 1 Bois._
+
+<Figure
+  src={cardCost}
+  alt="Les zones de coût du Chantier (vide), de la Mine (1 pièce), des Bains (1 Pierre) et de l’Arène (1 Argile, 1 Pierre, 1 Bois)."
+/>
+
+À partir de l’Âge II, certains Bâtiments ont un coût **et** une condition de construction gratuite : si le joueur a déjà bâti le Bâtiment dont le symbole figure dans la zone de coût, la construction est gratuite.
+
+_Exemple : construire le Haras demande 1 Argile et 1 Bois **ou** la possession de l’Écurie._
+
+<Figure
+  src={haras}
+  alt="La carte Haras, zone de coût entourée : 1 Argile et 1 Bois et, en dessous, le symbole Fer à cheval de l’Écurie."
+/>
+
+</Block>
