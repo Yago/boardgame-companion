@@ -80,7 +80,7 @@
     transition: background .15s, border-color .15s, transform .15s;
   }
   .card:hover { background: var(--card-hover); transform: translateY(-1px); }
-  .card:focus-visible { outline: 2px solid var(--active); outline-offset: 2px; }
+  .card:has(.open-job:focus-visible) { outline: 2px solid var(--active); outline-offset: 2px; }
   .card.live { border-color: color-mix(in srgb, var(--active) 35%, var(--line)); }
   .card.human {
     border-color: var(--human);
@@ -101,7 +101,12 @@
     margin-left: auto; font-size: 10px; font-weight: 600; letter-spacing: .06em;
     text-transform: uppercase; color: var(--human); white-space: nowrap;
   }
-  .feature { font-size: 13px; line-height: 1.4; margin: 0 0 6px; }
+  .feature { font-size: 13px; font-weight: inherit; line-height: 1.4; margin: 0 0 6px; }
+  /* The card's keyboard target: the title, as a real button. */
+  .open-job {
+    all: unset; cursor: pointer; display: block; width: 100%;
+    font: inherit; color: inherit; text-decoration: inherit;
+  }
   .links { display: flex; gap: 10px; font-family: var(--mono); font-size: 11px; }
   .links a { color: var(--active); text-decoration: none; }
   .links a:hover { text-decoration: underline; }
@@ -143,6 +148,7 @@
   /* Drawer */
   .scrim {
     position: fixed; inset: 0; background: rgba(5, 6, 10, .55);
+    border: 0; padding: 0; margin: 0; cursor: default;
     opacity: 0; pointer-events: none; transition: opacity .2s;
   }
   .drawer {
@@ -266,7 +272,7 @@
 </footer>
 
 <div id="overlay">
-  <div class="scrim" data-close></div>
+  <button type="button" class="scrim" data-close tabindex="-1" aria-label="Close"></button>
   <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title">
     <div class="d-head">
       <div class="num" id="d-num"></div>
@@ -356,7 +362,7 @@ function elapsed(job) {
 
 // The example jobs keep their issue and PR numbers but have no URLs.
 const link = (url, text) =>
-  url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>` : `<span>${text}</span>`
+  url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text}</a>` : `<span>${text}</span>`
 
 function links(job) {
   const out = [link(job.issue_url, `issue #${job.issue}`)]
@@ -380,13 +386,13 @@ function card(job, rounds) {
   ].join('')
   return `
     <article class="card ${live ? 'live' : ''} ${human ? 'human' : ''} ${done ? 'done' : ''} ${job.stage}"
-             data-job="${esc(job.id)}" tabindex="0">
+             data-job="${esc(job.id)}">
       <div class="card-top">
         ${live ? '<span class="pulse" aria-label="running"></span>' : ''}
         <span class="num">${esc(num)} · ${esc(slug.join('-'))}</span>
         ${flag}
       </div>
-      <p class="feature">${esc(job.title)}</p>
+      <h3 class="feature"><button type="button" class="open-job">${esc(job.title)}</button></h3>
       <div class="links">${links(job)}</div>
       ${rounds.length ? `<div class="rounds">${rounds.join('')}</div>` : ''}
       <div class="meta">${meta}</div>
@@ -464,7 +470,11 @@ function tone(first) {
   return null
 }
 
+// Each refresh gets a ticket; a slower, older one must not paint over a newer one.
+let drawerTicket = 0
+
 async function refreshDrawer() {
+  const ticket = ++drawerTicket
   const job = jobs.find((j) => j.id === openJobId)
   if (!job) return
   $('d-num').textContent = `${job.id} · ${job.stage}${job.round ? ` · round ${job.round}` : ''} · $${Number(job.cost_usd).toFixed(2)} · ${elapsed(job)}`
@@ -473,7 +483,9 @@ async function refreshDrawer() {
 
   const files = sortFiles(Object.keys(job.files))
   if (!openPath || !files.includes(openPath)) openPath = files[0] || null
-  const text = openPath ? await fetchText(`jobs/${job.id}/${openPath}`) : null
+  const path = openPath
+  const text = path ? await fetchText(`jobs/${job.id}/${path}`) : null
+  if (ticket !== drawerTicket || openJobId !== job.id || openPath !== path) return
 
   let group = null
   $('d-files').innerHTML = files.map((f) => {
@@ -526,9 +538,7 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-close]')) closeDrawer()
 })
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') return closeDrawer()
-  const cardEl = e.target.closest?.('[data-job]')
-  if (cardEl && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openDrawer(cardEl.dataset.job) }
+  if (e.key === 'Escape') closeDrawer()
 })
 
 // ---- Markdown ------------------------------------------------------------
@@ -542,7 +552,7 @@ const md = new Marked({
     link({ href, tokens }) {
       const label = this.parser.parseInline(tokens)
       return /^(https?:\/\/|\.{0,2}\/|#)/.test(href)
-        ? `<a href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`
+        ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`
         : label
     },
   },

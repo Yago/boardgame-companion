@@ -23,15 +23,16 @@ Usage:
 
 The gate runs the main checkout's factory/checks.sh inside the job's worktree,
 so a branch can't change the checks it is judged by. It also fails when the
-branch modifies or deletes a file matching config.json \`protected_paths\`
-(fnmatch patterns, where \`*\` also matches \`/\`). Adding new files is fine.`
+branch adds, modifies, deletes, renames or copies a file matching
+config.json \`protected_paths\` (fnmatch patterns, where \`*\` also matches \`/\`),
+on either side of a rename or copy.`
 
 const TAIL = 80
 
 /** A refusal of the gate itself (bad usage, git failing); exits 2 like the reference's die(). */
 export class GateError extends Error {}
 
-/** Existing files under protected_paths that a `git diff --name-status` modified or deleted. */
+/** Every path under protected_paths that a `git diff --name-status` touches, source or destination. */
 export function protectedChanges(
   nameStatus: string,
   patterns: string[]
@@ -40,9 +41,10 @@ export function protectedChanges(
   for (const line of nameStatus.split("\n")) {
     if (!line.trim()) continue
     const [status, ...paths] = line.split("\t")
-    if (status!.startsWith("A")) continue
-    const old = paths[0]! // for renames and copies, the original path
-    if (patterns.some((p) => fnmatch(old, p))) hits.push(`${status![0]} ${old}`)
+    // Renames and copies list the source, then the destination: both count.
+    for (const path of paths)
+      if (patterns.some((p) => fnmatch(path, p)))
+        hits.push(`${status![0]} ${path}`)
   }
   return hits
 }
@@ -110,7 +112,9 @@ export class Gate {
       `checks.sh ${code === 0 ? "passed" : `failed with exit ${code}`} in ${seconds}s`,
       `Protected paths: ${prot.length ? "changed: " + prot.join(", ") : "none changed"}`,
       `Commit ${commit.slice(0, 7)}` +
-        (merge ? ", synced with the latest main before merging" : ""),
+        (merge
+          ? `, synced with the latest ${this.config.base_branch} before merging`
+          : ""),
     ]
     writeFileSync(
       join(roundDir, `${name}.md`),

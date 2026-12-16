@@ -27,7 +27,10 @@ export function routeReviewers(
   intake: Pick<Intake, "risk" | "surfaces">,
   config: Pick<Config, "routing" | "surface_reviewers">
 ): Reviewers {
-  const risk = intake.risk === null ? undefined : config.routing[intake.risk]
+  const risk =
+    intake.risk !== null && Object.hasOwn(config.routing, intake.risk)
+      ? config.routing[intake.risk]
+      : undefined
   if (!risk) {
     throw new Refused(
       `risk ${quoteOrNone(intake.risk)} isn't in config.json routing (${Object.keys(config.routing).join(", ")})`
@@ -35,7 +38,9 @@ export function routeReviewers(
   }
   const reviewers = { ...risk }
   for (const surface of intake.surfaces) {
-    const extra = config.surface_reviewers[surface]
+    const extra = Object.hasOwn(config.surface_reviewers, surface)
+      ? config.surface_reviewers[surface]
+      : undefined
     if (!extra) {
       throw new Refused(
         `surface '${surface}' isn't in config.json surface_reviewers (${Object.keys(config.surface_reviewers).join(", ")})`

@@ -85,6 +85,8 @@ Non-blocking observations. Optional.
 - Use CHANGES for any rule that differs from the Livret, any omission in
   Règles complètes, or missing provenance. Wording you'd merely prefer goes
   under Notes.
+- A regression the branch introduces counts as in scope even when the spec
+  doesn't mention the broken behaviour: ask for CHANGES.
 - Under Findings, write "None." when there are none.
 
 When you're done, reply with one line: the first line of review-content.md.

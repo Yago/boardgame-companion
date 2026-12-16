@@ -83,6 +83,8 @@ Non-blocking observations. Optional.
 - Use CHANGES only for bugs, spec gaps, weakened tests or clear convention
   breaks in the code. Put style preferences, process nitpicks and anything
   that doesn't change how the code behaves or reads under Notes.
+- A regression the branch introduces counts as in scope even when the spec
+  doesn't mention the broken behaviour: ask for CHANGES.
 - `## Summary` comes right after the header: 3 to 5 short bullets a human can
   skim on the dashboard. The detail goes in the sections below it.
 - Under Findings, write "None." when there are none.

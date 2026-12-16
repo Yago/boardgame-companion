@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test"
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { fnmatch } from "../src/common.ts"
+import { Refused, fnmatch } from "../src/common.ts"
 import { Gate, GateError, protectedChanges } from "../src/gate.ts"
 import { routeReviewers } from "../src/route.ts"
 import { CONFIG, FakeRunner } from "./helpers.ts"
@@ -21,18 +21,23 @@ describe("fnmatch", () => {
 })
 
 describe("protectedChanges", () => {
-  test("flags modified, deleted and renamed protected files, never added ones", () => {
+  test("flags every protected path a branch touches, on both sides of a rename", () => {
     const diff = [
       "M\tfactory/checks.sh",
       "A\tfactory/new-file.ts",
       "D\t.claude/agents/approver.md",
       "R087\tfactory/bin/job\tfactory/bin/job2",
-      "M\tapps/web/src/App.tsx",
+      "R100\tapp/web/src/agent.md\t.claude/agents/agent.md",
+      "C090\tapp/web/a.ts\tapp/web/b.ts",
+      "M\tapp/web/src/App.tsx",
     ].join("\n")
     expect(protectedChanges(diff, CONFIG.protected_paths)).toEqual([
       "M factory/checks.sh",
+      "A factory/new-file.ts",
       "D .claude/agents/approver.md",
       "R factory/bin/job",
+      "R factory/bin/job2",
+      "R .claude/agents/agent.md",
     ])
   })
 })
@@ -154,6 +159,15 @@ describe("gate", () => {
 })
 
 describe("route", () => {
+  test("refuses a risk or surface that only exists on Object.prototype", () => {
+    expect(() =>
+      routeReviewers({ risk: "toString", surfaces: [] }, CONFIG)
+    ).toThrow(Refused)
+    expect(() =>
+      routeReviewers({ risk: "low", surfaces: ["toString"] }, CONFIG)
+    ).toThrow(Refused)
+  })
+
   test("adds surface reviewers to the risk's reviewers", () => {
     expect(routeReviewers({ risk: "low", surfaces: [] }, CONFIG)).toEqual({
       code: "sonnet",
