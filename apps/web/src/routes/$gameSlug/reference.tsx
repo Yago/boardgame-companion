@@ -43,7 +43,7 @@ function ReferencePage() {
           aria-labelledby={`${category.id}-title`}
           className="flex flex-col gap-3"
         >
-          <h2 id={`${category.id}-title`} className="text-lg">
+          <h2 id={`${category.id}-title`} className="text-lg font-extrabold">
             {category.name}
           </h2>
           {entries.map((entry) => (
