@@ -161,6 +161,7 @@ describe("form submission", () => {
     "/login",
     "/login?next=%2F",
     "/games\nSet-Cookie: x",
+    "/é",
   ])("sends next=%j back to /", async (next) => {
     vi.stubEnv("APP_PASSWORD", "secret")
     const response = await middleware(

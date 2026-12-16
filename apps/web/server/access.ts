@@ -79,8 +79,8 @@ function readCookie(request: Request, name: string): string | undefined {
 export function sanitizeNext(next: string | null | undefined): string {
   if (!next || !next.startsWith("/")) return "/"
   if (next.startsWith("//") || next.startsWith("/\\")) return "/"
-  // eslint-disable-next-line no-control-regex
-  if (/[\u0000-\u001f\u007f]/.test(next)) return "/"
+  // Control characters, and anything a Location header can't carry raw.
+  if (/[^\u0020-\u007e]/.test(next)) return "/"
   const base = "https://app.invalid"
   const url = new URL(next, base)
   if (url.origin !== base) return "/"
@@ -108,6 +108,7 @@ export function renderLoginPage(next: string, error?: string): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
 <title>Boardgame Companion</title>
 <style>
 *{box-sizing:border-box}
@@ -120,6 +121,13 @@ input[type=password]{width:100%;font-size:1rem;padding:.75rem 1rem;border:2px so
 input[type=password]:focus{outline:none;border-color:#f2650f}
 button{margin-top:1rem;width:100%;font-size:1rem;font-weight:700;padding:.8rem 1rem;border:0;border-radius:999px;background:#f2650f;color:#fff;cursor:pointer}
 .error{color:#b3261e;font-weight:600;margin:0 0 1rem}
+@media (prefers-color-scheme:dark){
+body{background:#1a110b;color:#f8ecdc}
+main{background:#2a1c13;box-shadow:0 4px 16px rgb(0 0 0/.3)}
+p{color:#c4a68f}
+input[type=password]{background:#1a110b;border-color:#3b2a1e}
+.error{color:#ff6467}
+}
 </style>
 </head>
 <body>
