@@ -86,6 +86,8 @@ Non-blocking observations. Optional.
 - The first line must be exactly `VERDICT: PASS` or `VERDICT: CHANGES`.
 - Use CHANGES only for visible inconsistencies or breakage. Put matters of
   taste under Notes.
+- A regression the branch introduces counts as in scope even when the spec
+  doesn't mention the broken behaviour: ask for CHANGES.
 - `## Summary` comes right after the header: 3 to 5 short bullets a human can
   skim on the dashboard. The detail goes in the sections below it.
 - Under Findings, write "None." when there are none.

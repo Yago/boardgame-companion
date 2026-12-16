@@ -40,7 +40,8 @@ build → gate → review pass. `factory/bin/job advance` sends the job to
 
 `<repo>` is the main checkout (`git rev-parse --show-toplevel` from your
 session). It stays the user's: you and the agents never change it except
-through the scripts. `factory/jobs/` is gitignored runtime state.
+through the scripts, with one exception: the pull after a merge (see
+**Advancing a job**). `factory/jobs/` is gitignored runtime state.
 
 ```
 <repo>/factory/config.json                     concurrency, rounds, labels, routing, prices
@@ -152,6 +153,11 @@ finished:
 - `ESCALATE`: `factory/bin/job advance <id> needs-human`. It marks the PR ready,
   posts the decision on it and labels the issue `factory:needs-human`.
 
+Each time a job reaches `merged`, whether through `job merge` or by hand, run
+`git -C <repo> pull --ff-only` so agents that read the main checkout see the
+new base. Only when `<repo>` is on `<base>` with a clean tree; if it isn't, or
+the pull refuses, don't force it: tell the user.
+
 A job is finished for this run when it reaches `merged`, `rejected`,
 `needs-info` or `needs-human`.
 
@@ -163,12 +169,16 @@ then moves the job to `merged`; stop any agents still running for it.
 1. Run `factory/bin/job queue`. Each line is `action  issue  job  stage  note`:
    `resume` (pick it up from its stage), `new` (no job yet), `hold` (no free
    slot), `wait` (needs the author or you, or a new issue `blocked by` an open
-   issue; it starts once its blockers are closed) or `skip`. The script enforces
-   `concurrency`: every job in a running stage holds a slot, and only as many
-   `new` and replied `needs-info` lines as there are free slots come out as
-   `new` or `resume`; the rest are `hold`. `job create` and the
-   `needs-info → intake` move refuse when no slot is free.
-2. Start every `resume` and `new` line, nothing else. Don't judge issues
+   issue; it starts once its blockers are closed), `drop` (a running job whose
+   issue was closed or unlabeled: it still holds a slot) or `skip`. The script
+   enforces `concurrency`: every job in a running stage holds a slot, and only
+   as many `new`, replied `needs-info` and `needs-human` with pending feedback
+   lines as there are free slots come out as `new` or `resume`; the rest are
+   `hold`. `job create`, the `needs-info → intake` move and the
+   `needs-human → build` move refuse when no slot is free.
+2. For each `drop` line, stop the job's agents if you run them, then
+   `factory/bin/job reject <id>` with `The issue was closed or lost the factory label.`
+   as its reason (see **Rejecting** below), which frees its slot. Start every `resume` and `new` line, nothing else. Don't judge issues
    yourself: every new issue goes to intake, which decides whether it gets
    built. For a new issue, `factory/bin/job create <n>` prints the job id;
    start it at **intake**.
@@ -178,9 +188,10 @@ then moves the job to `merged`; stop any agents still running for it.
    for the jobs this run touched, then list what waits on a human: PRs to
    review (merge one to approve it, or give feedback with `/factory`) and
    questions waiting on authors.
-5. **Lessons.** Read the first lines of every `decision.md`, `feedback-*.md`,
-   `rejection.md` and `build.md` with `STATUS: BLOCKED` from jobs touched since
-   the last lessons report. When a cause comes back in two jobs or more (the
+5. **Lessons.** Read the `## Summary` of every `decision.md` with
+   `ESCALATE`, of every `build.md` with `STATUS: BLOCKED`, and the first lines
+   of every `feedback-*.md` and `rejection.md`, from jobs touched since the last
+   lessons report. When a cause comes back in two jobs or more (the
    same review finding, the same escalation reason, the same feedback), list it
    with the jobs it hit and a concrete edit to `CLAUDE.md`, `CONTEXT.md`, an ADR
    or an agent that would prevent it. Only propose: the user applies them, and
@@ -195,6 +206,9 @@ gate; `review` spawns only the reviewers whose `review-<r>.md` is missing in
 the current round; `approve` respawns the approver; `merging` runs
 `factory/bin/job merge <id>`. A `needs-info` job the author has answered shows
 as `resume`: run `factory/bin/job advance <id> intake` and go to **intake**.
+A `needs-human` job with feedback saved while no slot was free shows as
+`resume` with `feedback given`: run `factory/bin/job advance <id> build` and go
+to **build** with the feedback message below.
 
 ## /factory run <n>
 
@@ -215,40 +229,48 @@ new feature, ask.
 - **What needs them**: run `factory/bin/job queue`. For each `wait` line, say
   what the job is waiting for: the question in `decision.md` for `needs-human`,
   the question in `intake.md` for `needs-info`.
-- **Feedback on a `needs-human` job**: pass their words verbatim on stdin:
+- **Passing their words.** The user's text never goes through the shell, not
+  even in a heredoc: write it verbatim with the Write tool to
+  `factory/jobs/.inbox/<kind>-<n>.md` (gitignored), then hand that path to the
+  command below. Delete the file once the command succeeded.
+- **Feedback on a `needs-human` job**:
 
   ```bash
-  factory/bin/job feedback <n> <<'EOF'
-  <their feedback>
-  EOF
+  factory/bin/job feedback <n> < factory/jobs/.inbox/feedback-<n>.md
   ```
 
   It saves `feedback-<k>.md` and starts the next round with a fresh round
-  budget. Go to **build** with
+  budget. When no slot is free it only saves the file and says so: the job
+  comes back as `resume` in `job queue` once a slot frees. Otherwise go to **build** with
   `The user gave feedback: read feedback-<k>.md and address it, push, and update build.md for round <N>.`
   and continue like any job.
-- **Rejecting or benching a `needs-info` or `needs-human` job**: pass their
-  reason verbatim on stdin:
+- **Rejecting or benching a job** that isn't finished, at any stage: stop its
+  agents first if it is running, then:
 
   ```bash
-  factory/bin/job reject <n> <<'EOF'
-  <their reason>
-  EOF
+  factory/bin/job reject <n> < factory/jobs/.inbox/reject-<n>.md
   ```
 
   It saves `rejection.md`, posts the reason on the issue, removes the factory
   labels, closes the job's PR if it has one, and moves the job to Done. The
   issue stays open; to bring it back, delete `factory/jobs/<id>` and add the
   `factory` label again.
-- **An answer to a `needs-info` question**: post their words on the issue with
-  `gh issue comment <n> --body "<their answer>"`, then
+- **An answer to a `needs-info` question**: post their words on the issue:
+
+  ```bash
+  gh issue comment <n> --body-file factory/jobs/.inbox/answer-<n>.md
+  ```
+
+  Then run
   `factory/bin/job advance <id> intake` and go to **intake**.
 - **A new feature**: create the issue, then do **/factory run <n>** with the
   new number:
 
   ```bash
-  gh issue create --label factory --title "<short imperative title, in French>" --body "<the feature, verbatim>"
+  gh issue create --label factory --title '<short imperative title, in French>' --body-file factory/jobs/.inbox/feature.md
   ```
+
+  You write the title yourself: keep it free of single quotes.
 
 ## Guardrails
 
