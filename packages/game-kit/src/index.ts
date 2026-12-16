@@ -1,6 +1,8 @@
 import type { MDXContent } from "mdx/types"
 import type { ComponentType } from "react"
 
+import type { ReferenceEntry } from "./reference.ts"
+
 /** A Section of the Rules Tab: one MDX file of Blocks. */
 export interface Section {
   /** URL segment, e.g. "setup". */
@@ -9,6 +11,16 @@ export interface Section {
   name: string
   /** Loads the Section's compiled MDX. */
   content: () => Promise<{ default: MDXContent }>
+}
+
+/** A category of the Reference Tab: one `reference/<id>.yaml` file of Fiches. */
+export interface ReferenceCategory {
+  /** File name without extension, e.g. "resources". */
+  id: string
+  /** French label, e.g. "Ressources". */
+  name: string
+  /** Loads the category's Fiches, each `image` turned into its URL. */
+  entries: () => Promise<{ default: ReferenceEntry[] }>
 }
 
 /** An Extension of a Game, which the Session can turn on. */
@@ -63,6 +75,8 @@ export interface Game {
   age: number
   /** Sections of the Rules Tab, in reading order. */
   sections: Section[]
+  /** Categories of the Reference Tab, in reading order. */
+  reference: ReferenceCategory[]
   expansions: Expansion[]
   variants: Variant[]
   tools: Tool[]
@@ -94,6 +108,13 @@ export interface FigureProps {
   alt: string
 }
 
+/** Props of `<Symbol>` in a Section's MDX: the pictogram of a Fiche. */
+export interface SymbolProps {
+  /** Id of the Fiche. */
+  id: string
+}
+
+export type { ReferenceEntry } from "./reference.ts"
 export type { Session, ToolState } from "./session/store.ts"
 export { isBlockShown } from "./session/filter.ts"
 export {

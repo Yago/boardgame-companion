@@ -1,8 +1,10 @@
-import { createFileRoute, notFound } from "@tanstack/react-router"
+import { createFileRoute, getRouteApi, notFound } from "@tanstack/react-router"
 
 import { CurrentLink } from "@/components/current-link"
 import { LevelToggle } from "@/components/level-toggle"
 import { RulesContent } from "@/components/rules-content"
+
+const gameRoute = getRouteApi("/$gameSlug")
 
 export const Route = createFileRoute("/$gameSlug/rules/$sectionId")({
   loader: async ({ context, params }) => {
@@ -21,6 +23,7 @@ function SectionPage() {
   const { Content } = Route.useLoaderData()
   const { sectionId } = Route.useParams()
   const { level } = Route.useSearch()
+  const { reference } = gameRoute.useLoaderData()
 
   return (
     <>
@@ -42,7 +45,10 @@ function SectionPage() {
           </CurrentLink>
         ))}
       </nav>
-      <RulesContent level={level ?? "summary"}>
+      <RulesContent
+        level={level ?? "summary"}
+        entries={reference.flatMap(({ entries }) => entries)}
+      >
         <Content />
       </RulesContent>
     </>

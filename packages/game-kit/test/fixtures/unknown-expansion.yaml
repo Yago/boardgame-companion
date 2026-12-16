@@ -1,0 +1,6 @@
+- id: unknown-expansion
+  image: clay.webp
+  name: Argile
+  summary: Une ressource brute.
+  details: Produite par les cartes marron.
+  expansion: cites
