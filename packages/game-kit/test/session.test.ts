@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import type { StateStorage } from "zustand/middleware"
 
-import { isBlockShown } from "../src/session/filter.ts"
+import { isBlockShown, isFigureShown } from "../src/session/filter.ts"
 import { createSessionStore, EMPTY_SESSION } from "../src/session/store.ts"
 
 function memoryStorage(): StateStorage {
@@ -140,5 +140,23 @@ describe("isBlockShown", () => {
   it("shows a Variant Block only while it is active", () => {
     expect(isBlockShown({ variant: "duo" }, session)).toBe(true)
     expect(isBlockShown({ variant: "solo" }, session)).toBe(false)
+  })
+})
+
+describe("isFigureShown", () => {
+  const session = { expansions: ["pantheon"] }
+
+  it("shows a Figure without hiddenWith", () => {
+    expect(isFigureShown({}, session)).toBe(true)
+  })
+
+  it("hides a Figure while an Expansion of its hiddenWith is active", () => {
+    expect(isFigureShown({ hiddenWith: "pantheon" }, session)).toBe(false)
+    expect(isFigureShown({ hiddenWith: "agora pantheon" }, session)).toBe(false)
+  })
+
+  it("shows it while none of them is active", () => {
+    expect(isFigureShown({ hiddenWith: "agora" }, session)).toBe(true)
+    expect(isFigureShown({ hiddenWith: "pantheon" }, EMPTY_SESSION)).toBe(true)
   })
 })

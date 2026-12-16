@@ -34,17 +34,26 @@ export function* blocks(nodes: RootContent[]): Generator<MdxJsxFlowElement> {
   }
 }
 
-/** Every `<Symbol>` of a tree, in source order. */
-export function* symbols(
-  nodes: RootContent[]
+/** Every JSX element of a tree with this name, inline or flow, in source order. */
+export function* elements(
+  nodes: RootContent[],
+  name: string
 ): Generator<MdxJsxFlowElement | MdxJsxTextElement> {
   for (const node of nodes) {
     if (
       (node.type === "mdxJsxFlowElement" ||
         node.type === "mdxJsxTextElement") &&
-      node.name === "Symbol"
+      node.name === name
     )
       yield node
-    if ("children" in node) yield* symbols(node.children as RootContent[])
+    if ("children" in node)
+      yield* elements(node.children as RootContent[], name)
   }
+}
+
+/** Every `<Symbol>` of a tree, in source order. */
+export function symbols(
+  nodes: RootContent[]
+): Generator<MdxJsxFlowElement | MdxJsxTextElement> {
+  return elements(nodes, "Symbol")
 }
