@@ -1,7 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
 
-import middleware from "../middleware.ts"
-import { ACCESS_MAX_AGE, createAccessToken, safeEqual } from "./access.ts"
+import middleware, {
+  ACCESS_MAX_AGE,
+  createAccessToken,
+  safeEqual,
+} from "../middleware.ts"
 
 const ORIGIN = "https://companion.example"
 

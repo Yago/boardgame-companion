@@ -20,7 +20,7 @@ L'app embarque les visuels et les textes des Livrets. Comment empêcher qu'un in
 
 **Comment**
 
-- Un **Routing Middleware Vercel** (`apps/web/middleware.ts`, logique dans `apps/web/server/access.ts`) contrôle chaque requête, sans `matcher` : pages, `/assets/*`, images, `manifest.webmanifest` et `sw.js`. Il s'exécute avant le système de fichiers et la réécriture vers `index.html`, donc aucun fichier n'est servi sans accès. Un écran de login dans l'app React est écarté : le bundle et les visuels resteraient téléchargeables.
+- Un **Routing Middleware Vercel** (`apps/web/middleware.ts`, en un seul fichier : Vercel ne livre pas les fichiers qu'il importe) contrôle chaque requête, sans `matcher` : pages, `/assets/*`, images, `manifest.webmanifest` et `sw.js`. Il s'exécute avant le système de fichiers et la réécriture vers `index.html`, donc aucun fichier n'est servi sans accès. Un écran de login dans l'app React est écarté : le bundle et les visuels resteraient téléchargeables.
 - **Page de login HTML autonome + cookie** plutôt que l'authentification Basic : la PWA installée sur iOS gère mal les invites Basic. La page (`/login`) n'a ni script ni fichier de `dist/`.
 - **Un seul mot de passe partagé**, la variable d'environnement Vercel `APP_PASSWORD`. Pas de stockage : le cookie `bgc_access` (`HttpOnly; Secure; SameSite=Lax`, un an) porte sa date d'expiration signée en HMAC-SHA-256 avec une clé dérivée de `APP_PASSWORD`. Changer le mot de passe invalide tous les cookies.
 - Comparaison du mot de passe en temps constant (condensats SHA-256 puis OU exclusif cumulé), API Web seulement (runtime Edge, pas de `node:crypto`).
