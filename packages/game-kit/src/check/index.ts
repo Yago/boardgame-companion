@@ -1,11 +1,9 @@
-import type { Root, RootContent } from "mdast"
+import type { Root } from "mdast"
 import type { MdxJsxFlowElement, MdxJsxTextElement } from "mdast-util-mdx-jsx"
 import { toString } from "mdast-util-to-string"
-import remarkMdx from "remark-mdx"
-import remarkParse from "remark-parse"
-import { unified } from "unified"
 import { isMap, isSeq, LineCounter, parseDocument } from "yaml"
 
+import { attribute, blocks, isElement, parser, symbols } from "../mdx.ts"
 import type { Rulebook } from "../index.ts"
 import { referenceEntrySchema } from "../reference.ts"
 import { rulebookFor } from "../rulebook.ts"
@@ -41,23 +39,6 @@ export type RulebookPages = Pick<Rulebook, "id" | "expansion"> & {
   pages?: number
 }
 
-const parser = unified().use(remarkParse).use(remarkMdx)
-
-function isElement(node: RootContent, name: string): node is MdxJsxFlowElement {
-  return node.type === "mdxJsxFlowElement" && node.name === name
-}
-
-function attribute(
-  block: MdxJsxFlowElement | MdxJsxTextElement,
-  name: string
-): string | undefined {
-  const found = block.attributes.find(
-    (attribute) =>
-      attribute.type === "mdxJsxAttribute" && attribute.name === name
-  )
-  return typeof found?.value === "string" ? found.value : undefined
-}
-
 /** The source of an attribute, string or expression: `page={4}` gives "4". */
 function attributeSource(
   block: MdxJsxFlowElement,
@@ -75,13 +56,6 @@ function attributeSource(
 
 function blockId(block: MdxJsxFlowElement): string {
   return attribute(block, "id") ?? "?"
-}
-
-function* blocks(nodes: RootContent[]): Generator<MdxJsxFlowElement> {
-  for (const node of nodes) {
-    if (isElement(node, "Block")) yield node
-    else if ("children" in node) yield* blocks(node.children as RootContent[])
-  }
 }
 
 /**
@@ -183,20 +157,6 @@ function checkPage(
       `la page ${page} dépasse les ${rulebook.pages} pages du Livret « ${rulebook.id} ».`
     )
   return []
-}
-
-function* symbols(
-  nodes: RootContent[]
-): Generator<MdxJsxFlowElement | MdxJsxTextElement> {
-  for (const node of nodes) {
-    if (
-      (node.type === "mdxJsxFlowElement" ||
-        node.type === "mdxJsxTextElement") &&
-      node.name === "Symbol"
-    )
-      yield node
-    if ("children" in node) yield* symbols(node.children as RootContent[])
-  }
 }
 
 /** Rule "unknown-symbol": every `<Symbol>` cites the id of a Fiche. */

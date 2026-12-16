@@ -16,6 +16,7 @@ Comment est stocké et structuré le contenu d'un Jeu : format source, lien entr
 Décidé avec l'utilisateur le 2026-12-14. Nouveaux termes dans CONTEXT.md : **Fiche**, **Symbole**. La Section **Aperçu** est ajoutée.
 
 **Structure d'un package de jeu**
+
 ```
 games/<slug>/
   game.ts                 manifeste typé par game-kit
@@ -27,20 +28,24 @@ games/<slug>/
 ```
 
 **Règles**
+
 - **Sections communes**, dans cet ordre : `overview` (Aperçu : but du jeu, matériel, vue d'ensemble), `setup`, `turn`, `end`. Les Sections propres à un jeu sont déclarées dans `game.ts`.
 - **Bloc** : `<Block id="…" title="…" page={N} expansion="…" | variant="…" rulebook="…">` contient `<Summary>…</Summary>` puis le texte des Règles complètes. Les deux niveaux sont obligatoires. `title` est le nom français du Bloc (ex. « Chaînage »), affiché dans les deux niveaux et repris par la recherche (ajouté par l'issue #2). `page` est l'index de page du fichier PDF (1 = première page), pas le numéro imprimé : c'est la page que vise le saut de PDF.js.
 - **Extensions et Variantes** : elles n'ajoutent que des Blocs, jamais de remplacement. Une modification d'une règle de base devient un Bloc marqué, placé juste après le Bloc de base concerné.
 
 **Référence et Symboles**
+
 - **Fiche** (YAML) : `id`, `image`, `name`, `summary` (Synthèse), `details` (Règles complètes), `expansion` facultative.
 - `<Symbol id="…" />` affiche l'icône de la Fiche au fil du texte. Un tap ouvre la Fiche dans l'onglet Référence.
 
 **Manifeste `game.ts`**
+
 - Méta, Sections, Extensions, Variantes, Outils.
 - **Livrets** : un par boîte, avec fichier, langue et provenance. `page` vise par défaut le Livret de l'Extension du Bloc, sinon le Livret de base. `rulebook` force un autre Livret.
 - **Vidéos** : chapitres par vidéo (horodatage, libellé, Bloc lié facultatif). Le lien ▶ d'un Bloc en est dérivé.
 
 **Build**
+
 - **Contrôle de cohérence strict** : le build échoue si un id est en double, si un Symbole, une Extension ou une Variante cité n'existe pas, si un chapitre vise un Bloc inexistant, ou si un Bloc n'a pas ses deux niveaux.
 - **Index MiniSearch extrait au build** :
   - une entrée par Bloc et par niveau, plus une par Fiche ;
@@ -53,4 +58,5 @@ Pas d'ADR : ces choix restent réversibles tant qu'il n'y a que deux jeux.
 
 > Précisé le 2026-12-16 (issue #7) : l'`image` d'une Fiche est le nom d'un fichier de `assets/` du Jeu (ex. `clay.webp`). Les catégories de Fiches sont déclarées dans `game.ts` (`reference: [{ id, name, entries }]`, `id` = nom du fichier `reference/<id>.yaml`, chargé à la demande). L'ancre d'une Fiche est `/<slug>/reference#<id>`, et c'est là que mène un tap sur un Symbole. Règles du contrôle (`game-kit check`) : `block-levels`, `unknown-expansion`, `unknown-variant`, `unknown-symbol`, `missing-image`, `duplicate-id`, `invalid-entry`.
 
+> Précisé le 2026-12-16 (issue #8) : l'index de recherche est extrait par `@workspace/game-kit/search` (`searchDocuments`, `buildSearchIndex` et les options MiniSearch partagées, qui servent aussi à le recharger dans l'app). Le plugin Vite `searchIndex()` de `apps/web/vite.config.ts` le construit au build pour chaque Jeu du registre, depuis `rules/*.mdx` et `reference/*.yaml`, en un fichier `search-index` par Jeu, chargé à la demande et précaché. Les `<Figure>` (même leur `alt`) et les `import` ne sont pas indexés. Une Fiche est une seule entrée : un résultat de Fiche mène aux Règles complètes si les termes trouvés ne figurent que dans `details`, sinon à la Synthèse.
 > Précisé le 2026-12-16 (issue #12) : les Livrets sont déclarés dans `game.ts` (`rulebooks: [{ id, name, file, url, language, source, retrieved, expansion? }]`) : `file` est le nom du PDF dans `rulebooks/`, `url` le charge à la demande (`() => import("./rulebooks/<file>?url")`), `language` un code BCP 47, `source` et `retrieved` (`AAAA-MM-JJ`) sa provenance, `expansion` l'Extension qu'il couvre. Le `page` d'un Bloc vise le Livret dont l'`expansion` est celle du Bloc ; un Bloc sans Extension vise le premier Livret sans `expansion` (le Livret de base, déclaré en premier, avant l'aide de jeu). Il n'y a pas de repli : un Bloc d'Extension sans Livret pour son Extension est une erreur. Le renvoi « p. N » mène à la visionneuse PDF.js `/<slug>/rulebooks/<id>?page=N`. Règles du contrôle ajoutées : `missing-rulebook` (le `file` d'un Livret n'existe pas dans `rulebooks/`) et `invalid-page` (`page` qui n'est pas un entier ≥ 1, qui ne vise aucun Livret ou qui dépasse son nombre de pages, lu dans le PDF).

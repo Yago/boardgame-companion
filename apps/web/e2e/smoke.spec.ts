@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { expect, test } from "@playwright/test"
 import type { Game, ReferenceEntry } from "@workspace/game-kit"
+import { foldTerm, searchDocuments } from "@workspace/game-kit/search"
 import { parse } from "yaml"
 
 import { games } from "../src/games"
@@ -16,6 +17,25 @@ function readEntries(game: Game, category: string): ReferenceEntry[] {
     `${category}.yaml`
   )
   return parse(readFileSync(file, "utf8")) as ReferenceEntry[]
+}
+
+/** The first base Block of the first Section, as the search index has it. */
+function firstBlock(game: Game, entries: ReferenceEntry[]) {
+  const sectionId = game.sections[0]?.id ?? ""
+  const file = join(
+    import.meta.dirname,
+    "../../../games",
+    game.slug,
+    "rules",
+    `${sectionId}.mdx`
+  )
+  const source = readFileSync(file, "utf8")
+  return searchDocuments([{ sectionId, source }], entries).find(
+    (document) =>
+      document.kind === "block" &&
+      document.expansion === undefined &&
+      document.variant === undefined
+  )
 }
 
 // Generic over the registry: every Game added is covered without a new test.
@@ -179,6 +199,52 @@ for (const game of games) {
         })
       })
     }
+
+    test("chercher mène au Bloc et à la Fiche trouvés", async ({ page }) => {
+      const entries = game.reference
+        .flatMap((category) => readEntries(game, category.id))
+        .filter((entry) => entry.expansion === undefined)
+      const block = firstBlock(game, entries)
+      expect(block?.kind).toBe("block")
+      if (block?.kind !== "block") return
+
+      await page.goto(rulesPath)
+      const open = page.getByRole("button", { name: "Rechercher" })
+      const dialog = page.getByRole("dialog", { name: "Rechercher" })
+      const query = dialog.getByRole("searchbox", {
+        name: "Rechercher dans les règles",
+      })
+
+      await open.click()
+      await expect(query).toBeFocused()
+      await page.keyboard.press("Escape")
+      await expect(dialog).toBeHidden()
+
+      await open.click()
+      await query.fill("zzzz")
+      await expect(
+        dialog.getByText("Aucun résultat pour « zzzz ».")
+      ).toBeVisible()
+
+      const blockPath = `/${game.slug}/rules/${block.sectionId}#${block.blockId}`
+      await query.fill(foldTerm(block.title))
+      await dialog.locator(`a[href="${blockPath}"]`).click()
+      await expect(dialog).toBeHidden()
+      await expect(page).toHaveURL(new RegExp(`${blockPath}$`))
+      await expect(
+        page.locator(`section[id="${block.blockId}"]`)
+      ).toBeInViewport()
+
+      const [entry] = entries
+      if (!entry) return
+      const entryPath = `/${game.slug}/reference#${entry.id}`
+      await open.click()
+      await query.fill(foldTerm(entry.name))
+      await dialog.locator(`a[href="${entryPath}"]`).click()
+      await expect(dialog).toBeHidden()
+      await expect(page).toHaveURL(new RegExp(`${entryPath}$`))
+      await expect(page.locator(`article[id="${entry.id}"]`)).toBeInViewport()
+    })
 
     const [expansion] = game.expansions
     if (expansion) {

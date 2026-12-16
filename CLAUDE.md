@@ -14,7 +14,7 @@ Bun + Turborepo monorepo:
 
 - `apps/web/`: the Vite + React SPA.
 - `packages/ui/`: shared shadcn components (`src/components/`) and the Tailwind v4 theme (`src/styles/globals.css`).
-- `packages/game-kit/`: the contract between the app and the Games (types, content check and its `game-kit check` CLI, the Session store persisted in localStorage, and the `useSession` / `useSessionToolState` hooks under `SessionProvider` / `ToolProvider`).
+- `packages/game-kit/`: the contract between the app and the Games (types, content check and its `game-kit check` CLI, the extraction of each Game's search index (`@workspace/game-kit/search`, built by the `searchIndex()` Vite plugin), the Session store persisted in localStorage, and the `useSession` / `useSessionToolState` hooks under `SessionProvider` / `ToolProvider`).
 - `games/<slug>/`: one workspace package per Game (`game.ts`, `rules/*.mdx`, `reference/*.yaml`, `assets/`, `rulebooks/`), registered in `apps/web/src/games.ts`. Besides its Sections, `game.ts` declares `accent`, `players`, `duration`, `age`, its `reference` categories (one `reference/<id>.yaml` of Fiches each, whose `image` is a file of `assets/`), its `expansions` (with a badge `color`), `variants`, `tools` and `rulebooks` (one PDF of `rulebooks/` per box, with its provenance).
 - `factory/`: the software factory (see below). Not app code.
 
