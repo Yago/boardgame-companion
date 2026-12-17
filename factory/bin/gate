@@ -1,3 +1,0 @@
-#!/usr/bin/env bun
-import { cli } from "../src/gate.ts"
-cli(process.argv.slice(2))

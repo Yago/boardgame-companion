@@ -23,7 +23,6 @@
   "workspaces": [
     "apps/*",
     "packages/*",
-    "games/*",
-    "factory"
+    "games/*"
   ]
 }

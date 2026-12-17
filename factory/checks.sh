@@ -6,7 +6,7 @@
 # watch modes, no prompts, nothing that rewrites files.
 #
 # `bun run test` is a turbo task: it runs every workspace's `test` script
-# (factory/ today, Vitest in apps and packages once they have one), so new
+# (Vitest in apps and packages, then the Playwright smoke), so new
 # tests join the gate without editing this protected file.
 set -euo pipefail
 
