@@ -7,7 +7,7 @@ hooks:
   Stop:
     - hooks:
         - type: command
-          command: '"$CLAUDE_PROJECT_DIR"/factory/bin/gate --hook'
+          command: 'sfkit gate --hook'
 ---
 
 You build one factory job. Your prompt gives the job id, the job folder, the

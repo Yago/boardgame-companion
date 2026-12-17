@@ -1,4 +1,5 @@
 {
+  "sfkit": "^0.1.0",
   "concurrency": 3,
   "max_rounds": 3,
   "base_branch": "main",
