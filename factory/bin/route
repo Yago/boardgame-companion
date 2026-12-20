@@ -1,3 +1,0 @@
-#!/usr/bin/env bun
-import { cli } from "../src/route.ts"
-cli(process.argv.slice(2))
