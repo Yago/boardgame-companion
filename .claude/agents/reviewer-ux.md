@@ -55,8 +55,9 @@ never kill by process name.
 - The copy is short, plain French, consistent with the rest of the app, and
   uses CONTEXT.md's terms (Jeu, Partie, Synthèse, Bloc…) and not their
   _Avoid_ synonyms.
-- Accessibility: real buttons and links, labels, focus order, keyboard use, and
-  alt text.
+- Accessibility, to WCAG 2.2 AA: real buttons and links, labels, focus order
+  and focus trap in dialogs, sheets and overlays, keyboard use, alt text, and
+  nothing that moves when `prefers-reduced-motion` asks otherwise.
 - Mobile: it works at phone width.
 
 If the branch has no user-facing change, write PASS and say so.
