@@ -156,10 +156,12 @@ for (const game of games) {
     test("les onglets sans contenu affichent leur état vide", async ({
       page,
     }) => {
-      await page.goto(`/${game.slug}/tools`)
-      await expect(
-        page.getByText("Les Outils de ce jeu arrivent bientôt.")
-      ).toBeVisible()
+      if (game.tools.length === 0) {
+        await page.goto(`/${game.slug}/tools`)
+        await expect(
+          page.getByText("Les Outils de ce jeu arrivent bientôt.")
+        ).toBeVisible()
+      }
 
       await page.goto(`/${game.slug}/video`)
       await expect(
@@ -273,6 +275,34 @@ for (const game of games) {
       await expect(page).toHaveURL(new RegExp(`${entryPath}$`))
       await expect(page.locator(`article[id="${entry.id}"]`)).toBeInViewport()
     })
+
+    const tool = game.tools.find(({ requires }) => !requires?.length)
+    if (tool) {
+      test("utiliser un Outil, recharger, état conservé", async ({ page }) => {
+        await page.goto(rulesPath)
+        await page
+          .getByRole("navigation", { name: "Onglets" })
+          .getByRole("link", { name: "Outils" })
+          .click()
+        const field = page
+          .getByRole("region", { name: tool.name, exact: true })
+          .getByRole("spinbutton")
+          .first()
+        await field.fill("7")
+        await expect(field).toHaveValue("7")
+
+        await page.reload()
+        await expect(field).toHaveValue("7")
+
+        await page.getByRole("button", { name: "Partie" }).click()
+        const dialog = page.getByRole("dialog", { name: "Partie" })
+        await dialog.getByRole("button", { name: "Nouvelle partie" }).click()
+        await page.keyboard.press("Escape")
+        await expect(dialog).toHaveCount(0)
+        // An empty field counts as 0.
+        await expect(field).toHaveValue(/^0?$/)
+      })
+    }
 
     const [expansion] = game.expansions
     if (expansion) {
