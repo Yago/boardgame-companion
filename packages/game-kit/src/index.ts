@@ -128,6 +128,11 @@ export interface FigureProps {
   src: string
   /** French description of what the visual shows. */
   alt: string
+  /**
+   * Space-separated ids of the Expansions that hide it: a base visual that
+   * an active Expansion contradicts, e.g. "pantheon".
+   */
+  hiddenWith?: string
 }
 
 /** Props of `<Symbol>` in a Section's MDX: the pictogram of a Fiche. */
@@ -139,7 +144,7 @@ export interface SymbolProps {
 export type { ReferenceEntry } from "./reference.ts"
 export type { Session, ToolState } from "./session/store.ts"
 export { rulebookFor } from "./rulebook.ts"
-export { isBlockShown } from "./session/filter.ts"
+export { isBlockShown, isFigureShown } from "./session/filter.ts"
 export {
   SessionProvider,
   ToolProvider,

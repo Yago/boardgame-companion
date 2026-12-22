@@ -79,6 +79,15 @@ describe("declared ids", () => {
   })
 })
 
+describe("hiddenWith", () => {
+  it("rejects a Figure hidden with an undeclared Expansion", () => {
+    const issues = check("hidden-with")
+    expect(issues).toHaveLength(1)
+    expect(issues[0]).toMatchObject({ rule: "unknown-expansion", line: 12 })
+    expect(issues[0]?.message).toContain("l'Extension « cites »")
+  })
+})
+
 describe("unknown-symbol", () => {
   it("accepts known Symbols, inline and as flow, inside and outside Blocks", () => {
     expect(check("known-symbols")).toEqual([])

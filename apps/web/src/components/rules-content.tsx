@@ -1,5 +1,10 @@
 import { Link, useParams, useRouteContext } from "@tanstack/react-router"
-import { isBlockShown, rulebookFor, useSession } from "@workspace/game-kit"
+import {
+  isBlockShown,
+  isFigureShown,
+  rulebookFor,
+  useSession,
+} from "@workspace/game-kit"
 import type {
   BlockProps,
   FigureProps,
@@ -89,8 +94,11 @@ export function Block({
 /**
  * A visual of the Rulebook, cropped into the Game's `assets/` from a 300 dpi
  * render: `3x`, without a 1x `src`, shows it at about its printed size.
+ * A base visual is hidden while an Expansion of its `hiddenWith` is active.
  */
-export function Figure({ src, alt }: FigureProps) {
+export function Figure({ src, alt, hiddenWith }: FigureProps) {
+  const session = useSession()
+  if (!isFigureShown({ hiddenWith }, session)) return null
   return (
     <img
       srcSet={`${src} 3x`}

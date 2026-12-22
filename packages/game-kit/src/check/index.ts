@@ -3,10 +3,18 @@ import type { MdxJsxFlowElement, MdxJsxTextElement } from "mdast-util-mdx-jsx"
 import { toString } from "mdast-util-to-string"
 import { isMap, isSeq, LineCounter, parseDocument } from "yaml"
 
-import { attribute, blocks, isElement, parser, symbols } from "../mdx.ts"
+import {
+  attribute,
+  blocks,
+  elements,
+  isElement,
+  parser,
+  symbols,
+} from "../mdx.ts"
 import type { Rulebook } from "../index.ts"
 import { referenceEntrySchema } from "../reference.ts"
 import { rulebookFor } from "../rulebook.ts"
+import { hiddenWithIds } from "../session/filter.ts"
 
 /** A content error found by the consistency check. */
 export interface Issue {
@@ -159,6 +167,25 @@ function checkPage(
   return []
 }
 
+/**
+ * Rule "unknown-expansion", for a `<Figure>`: every id of its `hiddenWith`
+ * is an Expansion the Game declares.
+ */
+function checkFigure(
+  figure: MdxJsxFlowElement | MdxJsxTextElement,
+  file: string,
+  declared: Declared
+): Issue[] {
+  return hiddenWithIds(attribute(figure, "hiddenWith"))
+    .filter((id) => !declared.expansions.includes(id))
+    .map((id) => ({
+      file,
+      line: figure.position?.start.line ?? 0,
+      rule: "unknown-expansion",
+      message: `<Figure> : l'Extension « ${id} » de hiddenWith n'est pas déclarée dans game.ts.`,
+    }))
+}
+
 /** Rule "unknown-symbol": every `<Symbol>` cites the id of a Fiche. */
 function checkSymbol(
   symbol: MdxJsxFlowElement | MdxJsxTextElement,
@@ -200,6 +227,9 @@ export function checkSection(
     ]),
     ...[...symbols(tree.children)].flatMap((symbol) =>
       checkSymbol(symbol, file, entryIds)
+    ),
+    ...[...elements(tree.children, "Figure")].flatMap((figure) =>
+      checkFigure(figure, file, declared)
     ),
   ].sort((a, b) => a.line - b.line)
 }
