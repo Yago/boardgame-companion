@@ -25,9 +25,17 @@ export function Card({
   )
 }
 
+/** A text field, styled as the home page's filter: set it on the page background. */
 export function TextField({ className, ...props }: ComponentProps<"input">) {
   return (
-    <input type="text" className={cn(field, "px-3", className)} {...props} />
+    <input
+      type="text"
+      className={cn(
+        "h-11 w-full min-w-0 rounded-full border-0 bg-card px-5 text-base shadow-field outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+        className
+      )}
+      {...props}
+    />
   )
 }
 

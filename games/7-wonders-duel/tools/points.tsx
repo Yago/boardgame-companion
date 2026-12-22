@@ -49,7 +49,7 @@ export default function PointsTool() {
             <span
               key={side}
               title={names[side]}
-              className="truncate text-center text-sm font-bold"
+              className="line-clamp-2 text-center text-sm font-bold wrap-anywhere"
             >
               {names[side]}
             </span>
@@ -141,31 +141,29 @@ function PlayerNames() {
   const players = sessionPlayers(session.players)
 
   return (
-    <Card title="Joueurs">
-      <div className="grid grid-cols-2 gap-2">
-        {SIDES.map((side) => (
-          <label
-            key={side}
-            className="flex min-w-0 flex-col gap-1 text-sm font-semibold"
-          >
-            Nom du Joueur {side + 1}
-            <TextField
-              autoComplete="off"
-              placeholder={`Joueur ${side + 1}`}
-              value={players[side].name}
-              onChange={({ target }) =>
-                session.setPlayers([
-                  ...updateSide(players, side, (player) => ({
-                    ...player,
-                    name: target.value,
-                  })),
-                ])
-              }
-            />
-          </label>
-        ))}
-      </div>
-    </Card>
+    <div className="grid grid-cols-2 gap-2">
+      {SIDES.map((side) => (
+        <label
+          key={side}
+          className="flex min-w-0 flex-col gap-1 text-sm font-semibold"
+        >
+          Nom du Joueur {side + 1}
+          <TextField
+            autoComplete="off"
+            placeholder={`Joueur ${side + 1}`}
+            value={players[side].name}
+            onChange={({ target }) =>
+              session.setPlayers([
+                ...updateSide(players, side, (player) => ({
+                  ...player,
+                  name: target.value,
+                })),
+              ])
+            }
+          />
+        </label>
+      ))}
+    </div>
   )
 }
 
