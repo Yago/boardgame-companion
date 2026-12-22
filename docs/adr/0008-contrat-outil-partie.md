@@ -43,3 +43,12 @@ Corrections appliquées à [Modèle de contenu d'un Jeu](0007-modele-contenu.md)
 Précisions apportées en construisant la Partie (issue #9) :
 - La déclaration d'un Outil porte aussi `version` : `{ id, name, version, component, requires? }`. Un état stocké sous une autre version est remis à l'état initial de l'Outil, comme prévu par [Stratégie de tests](0013-strategie-tests.md).
 - Une Extension se déclare dans `game.ts` avec `{ id, name, color }` : `color` est le fond de son badge, dans l'en-tête du Jeu et sur ses Blocs.
+
+## Révision du 2026-12-22
+
+Précisions apportées en construisant les deux Outils de 7 Wonders Duel (issue #11) :
+- Le `component` d'un Outil est chargé à la demande : `lazy(() => import("./tools/<id>.tsx"))`. Node exécute `game.ts` pour la configuration de Vite et ne sait pas charger un `.tsx`. L'onglet Outils fournit la frontière `Suspense`.
+- L'onglet affiche un Outil à la fois, choisi par des pastilles et gardé dans l'URL (`/<jeu>/tools?tool=<id>`). Sans `tool`, ou avec un id inconnu ou masqué, c'est le premier Outil.
+- Les noms des Joueurs se saisissent dans l'Outil Points et servent aussi dans Coûts.
+- **Points** : avec Pantheon, les Grands Temples (5, 12 ou 21 points) prennent la place des Guildes, en plus de la ligne Divinités. La ligne « Politiciens » s'appelle « Sénat », le terme du Livret d'Agora : ce sont les points des Chambres contrôlées. Une ligne masquée ne compte pas, mais garde sa saisie.
+- **Coûts** : l'Outil couvre le commerce, le prix fixe et les Décrets « −1 » d'Agora. Il ne couvre ni les productions au choix (cartes jaunes, Merveilles), ni les réductions de ressources (Architecture, Maçonnerie, autres Décrets) : on retire soi-même ces ressources de celles voulues, et l'Outil le rappelle.

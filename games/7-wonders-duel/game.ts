@@ -1,6 +1,7 @@
 /// <reference types="@workspace/game-kit/yaml" />
 /// <reference types="@workspace/game-kit/pdf" />
 import type { Game } from "@workspace/game-kit"
+import { lazy } from "react"
 
 export const game: Game = {
   slug: "7-wonders-duel",
@@ -43,7 +44,21 @@ export const game: Game = {
     { id: "agora", name: "Agora", color: "#b91c1c" },
   ],
   variants: [],
-  tools: [],
+  // Loaded on demand: Node reads this file for the Vite config, without `.tsx`.
+  tools: [
+    {
+      id: "points",
+      name: "Points",
+      version: 1,
+      component: lazy(() => import("./tools/points.tsx")),
+    },
+    {
+      id: "costs",
+      name: "Coûts",
+      version: 1,
+      component: lazy(() => import("./tools/costs.tsx")),
+    },
+  ],
   rulebooks: [
     {
       id: "base",
