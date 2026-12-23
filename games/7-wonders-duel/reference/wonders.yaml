@@ -159,3 +159,28 @@
     _«Vous avez accès à un bâtiment en avant-première mondiale.»_
 
     Cette Merveille rapporte 2 points de victoire.
+- id: sanctuary
+  image: sanctuary.webp
+  name: Le Sanctuaire
+  page: 14
+  expansion: pantheon
+  summary: >-
+    Activer une carte du Panthéon vous coûte 2 pièces de moins. Rejouez
+    immédiatement un tour.
+  details: |-
+    Les coûts d’activation du Panthéon sont réduits de 2 Pièces pour le joueur.
+
+    Le joueur rejoue immédiatement un tour.
+- id: divine-theater
+  image: divine-theater.webp
+  name: Le Théâtre Divin
+  page: 14
+  expansion: pantheon
+  summary: >-
+    Révélez tout un paquet Mythologie au choix et activez gratuitement une de
+    ses Divinités. Reformez ensuite le paquet avec les autres, dans l’ordre
+    voulu. Rapporte 2 points de victoire.
+  details: |-
+    Le joueur révèle l’ensemble des cartes d’un paquet Mythologie de son choix. Il choisit une des Divinités révélées de cette façon et l’active gratuitement. Il reconstitue ensuite un paquet, dans l’ordre de son choix, à l’aide des cartes non utilisées.
+
+    Cette Merveille rapporte 2 points de victoire.

@@ -31,26 +31,24 @@ Une ligne par page de Livret (index de page du PDF, comme `page={N}`) : les Bloc
 
 ## Extension Pantheon (`pantheon.pdf`)
 
-Les effets des p. 11 à 15 passent des Blocs aux Fiches avec #49.
-
-| Page | Contenu                                                   | Couverture                                                 |
-| ---- | --------------------------------------------------------- | ---------------------------------------------------------- |
-| 1    | Couverture                                                | Exclue : pas de règle                                      |
-| 2    | Matériel, aperçu                                          | `pantheon-components`                                      |
-| 3    | Cartes Divinité, Porte, Grand Temple                      | `divinity-cards`, `gate-card`, `grand-temple-cards`        |
-| 4    | Plateau Panthéon, jetons Mythologie et Offrande           | `pantheon-board`, `mythology-tokens`, `offering-tokens`    |
-| 5    | Jeton Serpent, pion Minerve, Merveilles et jetons Progrès | `snake-token`, `minerva-pawn`, `pantheon-wonders-progress` |
-| 6    | Préparation de l'Âge I                                    | `pantheon-setup-age-1`                                     |
-| 7    | Préparation des Âges II et III                            | `pantheon-setup-age-2`, `pantheon-setup-age-3`             |
-| 8    | Cartes cachées, Grand Temple                              | `pantheon-hidden-cards`, `grand-temple`                    |
-| 9    | Activer une carte du Panthéon                             | `pantheon-activation`                                      |
-| 10   | Fin de partie                                             | `pantheon-scoring` ; crédits exclus                        |
-| 11   | Divinités mésopotamiennes et phéniciennes                 | `divinity-cards`                                           |
-| 12   | Divinités grecques et égyptiennes                         | `divinity-cards`                                           |
-| 13   | Divinités romaines                                        | `divinity-cards`                                           |
-| 14   | Porte, Sanctuaire, Théâtre Divin                          | `gate-card`, `pantheon-wonders-progress`                   |
-| 15   | Mysticisme, Poliorcétique, Ingénierie                     | `pantheon-wonders-progress`                                |
-| 16   | FAQ                                                       | Réponses réparties dans les Blocs concernés                |
+| Page | Contenu                                                   | Couverture                                                                                                                             |
+| ---- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Couverture                                                | Exclue : pas de règle                                                                                                                  |
+| 2    | Matériel, aperçu                                          | `pantheon-components`                                                                                                                  |
+| 3    | Cartes Divinité, Porte, Grand Temple                      | `divinity-cards`, `gate-card`, `grand-temple-cards`                                                                                    |
+| 4    | Plateau Panthéon, jetons Mythologie et Offrande           | `pantheon-board`, `mythology-tokens`, `offering-tokens`                                                                                |
+| 5    | Jeton Serpent, pion Minerve, Merveilles et jetons Progrès | `snake-token`, `minerva-pawn`, `pantheon-wonders-progress`                                                                             |
+| 6    | Préparation de l'Âge I                                    | `pantheon-setup-age-1`                                                                                                                 |
+| 7    | Préparation des Âges II et III                            | `pantheon-setup-age-2`, `pantheon-setup-age-3`                                                                                         |
+| 8    | Cartes cachées, Grand Temple                              | `pantheon-hidden-cards`, `grand-temple`                                                                                                |
+| 9    | Activer une carte du Panthéon                             | `pantheon-activation`                                                                                                                  |
+| 10   | Fin de partie                                             | `pantheon-scoring` ; crédits exclus                                                                                                    |
+| 11   | Divinités mésopotamiennes et phéniciennes                 | Fiches `enki`, `ishtar`, `nisaba`, `astarte`, `baal`, `tanit`                                                                          |
+| 12   | Divinités grecques et égyptiennes                         | Fiches `aphrodite`, `hades`, `zeus`, `anubis`, `isis`, `ra`                                                                            |
+| 13   | Divinités romaines                                        | Fiches `mars`, `minerva`, `neptune` ; image de l'exemple de Minerve : `minerva-pawn`                                                   |
+| 14   | Porte, Sanctuaire, Théâtre Divin                          | Fiches `gate`, `sanctuary`, `divine-theater`                                                                                           |
+| 15   | Mysticisme, Poliorcétique, Ingénierie                     | Fiches `mysticism`, `poliorcetics`, `engineering`                                                                                      |
+| 16   | FAQ                                                       | Fiches `enki`, `ishtar`, `nisaba`, `anubis`, `ra`, `minerva`, `neptune`, `engineering` ; Blocs `divinity-cards`, `pantheon-activation` |
 
 ## Extension Agora (`agora.pdf`)
 

@@ -84,6 +84,11 @@ export const game: Game = {
       name: "Symboles de chaînage",
       entries: () => import("./reference/chaining.yaml"),
     },
+    {
+      id: "divinities",
+      name: "Divinités et Porte",
+      entries: () => import("./reference/divinities.yaml"),
+    },
   ],
   expansions: [
     { id: "pantheon", name: "Pantheon", color: "#1d4ed8" },
