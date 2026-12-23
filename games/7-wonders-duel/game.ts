@@ -45,6 +45,11 @@ export const game: Game = {
       entries: () => import("./reference/resources.yaml"),
     },
     {
+      id: "wonders",
+      name: "Merveilles",
+      entries: () => import("./reference/wonders.yaml"),
+    },
+    {
       id: "progress-tokens",
       name: "Jetons Progrès",
       entries: () => import("./reference/progress-tokens.yaml"),
@@ -55,9 +60,9 @@ export const game: Game = {
       entries: () => import("./reference/guilds.yaml"),
     },
     {
-      id: "wonders",
-      name: "Merveilles",
-      entries: () => import("./reference/wonders.yaml"),
+      id: "divinities",
+      name: "Divinités et Porte",
+      entries: () => import("./reference/divinities.yaml"),
     },
   ],
   expansions: [

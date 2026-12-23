@@ -302,13 +302,16 @@ for (const game of games) {
     })
 
     if (game.reference.length > 0) {
-      const categories = game.reference.map((category) => ({
-        category,
-        // Without an Expansion, only the base Fiches show.
-        entries: readEntries(game, category.id).filter(
-          (entry) => entry.expansion === undefined
-        ),
-      }))
+      const categories = game.reference
+        .map((category) => ({
+          category,
+          // Without an Expansion, only the base Fiches show.
+          entries: readEntries(game, category.id).filter(
+            (entry) => entry.expansion === undefined
+          ),
+        }))
+        // A category without any is hidden.
+        .filter(({ entries }) => entries.length > 0)
       const entries = categories.flatMap(({ entries }) => entries)
 
       test("la Référence affiche ses Fiches dans les deux niveaux", async ({

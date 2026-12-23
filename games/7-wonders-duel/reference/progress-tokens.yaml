@@ -103,3 +103,44 @@
     Le joueur prend immédiatement 6 pièces de la banque.
 
     Chaque fois que le joueur construit un Bâtiment gratuitement par chaînage (condition de construction gratuite), il reçoit 4 pièces.
+- id: mysticism
+  image: mysticism.webp
+  name: Mysticisme
+  page: 15
+  expansion: pantheon
+  summary: >-
+    En fin de partie, 2 points de victoire par jeton Mythologie et par jeton
+    Offrande encore en votre possession.
+  details: |-
+    À la fin de la partie, le joueur marque 2 points de victoire pour chaque jeton Mythologie et pour chaque jeton Offrande encore en sa possession.
+
+    _Exemple : À la fin de la partie, Élodie possède 2 jetons Mythologie et 1 jeton Offrande. Elle marque 6 points de victoire._
+- id: poliorcetics
+  image: poliorcetics.webp
+  name: Poliorcétique
+  page: 15
+  expansion: pantheon
+  summary: >-
+    Chaque fois que vous avancez le pion Conflit, votre adversaire perd 1 pièce
+    par case avancée.
+  details: |-
+    À chaque fois que le joueur avance le pion Conflit sur la Piste, son adversaire perd une Pièce par case avancée.
+
+    _Exemple : Élodie dispose du jeton Poliorcétique et construit un Prétoire (3 Boucliers). Elle déplace le pion Conflit de 3 cases vers la capitale adverse. Son adversaire perd 3 Pièces._
+- id: engineering
+  image: engineering.webp
+  name: Ingénierie
+  page: 15
+  expansion: pantheon
+  summary: >-
+    Construisez pour 1 pièce toute carte qui porte un symbole de chaînage
+    (symbole blanc) sous son coût, même si vous n’avez ni le Bâtiment ni le
+    jeton qui comporte ce symbole.
+  details: |-
+    Le joueur peut construire pour 1 Pièce toute carte disposant, en dessous de son coût, d’un symbole de chaînage (symbole blanc), même s’il n’a pas dans sa Cité le Bâtiment ou le jeton qui comporte ce symbole.
+
+    _Exemple : Élodie dispose du jeton Ingénierie et souhaite construire les Fortifications. Elle ne possède pas la Palissade et paye donc 1 Pièce à la Banque pour construire les Fortifications._
+
+    **Q : Si un joueur possède les jetons Progrès Ingénierie et Urbanisme, gagne-t-il 4 Pièces lorsqu’il construit un Bâtiment grâce à l’Ingénierie ?**
+
+    R : Non, cette construction n’est pas considérée comme un chaînage.
