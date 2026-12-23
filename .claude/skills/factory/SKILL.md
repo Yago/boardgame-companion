@@ -41,8 +41,9 @@ build → gate → review pass. `sfkit job advance` sends the job to
 
 `<repo>` is the main checkout (`git rev-parse --show-toplevel` from your
 session). It stays the user's: you and the agents never change it except
-through the scripts, with one exception: the pull after a merge (see
-**Advancing a job**). `factory/jobs/` is gitignored runtime state.
+through the scripts, with one exception: the pull after a merge, and the
+`bun install` it may need (see **Advancing a job**). `factory/jobs/` is
+gitignored runtime state.
 
 ```
 <repo>/factory/config.json                     concurrency, rounds, labels, routing
@@ -191,7 +192,10 @@ finished:
 Each time a job reaches `merged`, whether through `job merge` or by hand, run
 `git -C <repo> pull --ff-only` so agents that read the main checkout see the
 new base. Only when `<repo>` is on `<base>` with a clean tree; if it isn't, or
-the pull refuses, don't force it: tell the user.
+the pull refuses, don't force it: tell the user. When the pull changed
+`bun.lock`, run `bun install --frozen-lockfile` in `<repo>` and tell the user to
+restart their dev server: with a dependency missing, Vite keeps running the old
+config and the app breaks.
 
 A job is finished for this run when it reaches `merged`, `rejected`,
 `needs-info` or `needs-human`.

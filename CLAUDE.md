@@ -6,7 +6,7 @@ Read before working on an area:
 
 - `CONTEXT.md`: the domain glossary (Jeu, Partie, Synthèse, Bloc…) with each term's English code name. Use these terms, not their _Avoid_ synonyms.
 - `docs/README.md`, then the ADRs in `docs/adr/` that the area depends on. They are the decisions; don't contradict one without saying so.
-- Issues live on GitHub (labels `afk`/`hitl`, native "blocked by" dependencies). There is no local ticket list.
+- Issues live on GitHub (labels `afk`/`hitl`, native "blocked by" dependencies). There is no local ticket list. Chain the content issues of one Game with "blocked by": they all edit its `game.ts` and `COVERAGE.md`, so they conflict when they run in parallel.
 
 ## Layout
 
