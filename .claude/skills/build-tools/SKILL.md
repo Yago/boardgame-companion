@@ -73,12 +73,13 @@ of their constructed cases. After a correction, present again what changed.
 
 ```markdown
 - Outils choisis le AAAA-MM-JJ : <périmètre>, <Nom> (`<id>`), <Nom> (`<id>`, à modifier) ; cas construits validés.
+  - `<id>` : calcule <…> ; on saisit <…> ; ne couvre pas <…> ; exige <Extension ou rien>.
   - `<id>`, « Livret, p. N : <cas> » → <résultat attendu>.
   - `<id>`, « construit : <cas> » → <résultat attendu> ; règle : <règle>, p. N.
 ```
 
-One line per case of each Tool kept, as approved, with the name its test will
-have. Each Tool is then written in a fresh context, from these lines alone: a
+For each Tool kept, as approved: one line that describes it, then one per case,
+with the name its test will have. Each Tool is then written in a fresh context, from these lines alone: a
 case names everything players enter that changes its result. Without the
 proposal in hand, don't rebuild the cases from memory: go back to step 1.
 
@@ -92,8 +93,9 @@ With « aucun », run `bun run check` in `games/<slug>/`: the phase ends here.
 
 ### 3. Write the calculations and their tests
 
-Start from the cases recorded for the Tool in `COVERAGE.md`. Their expected
-results are settled: if one looks wrong, ask the user before changing it.
+Start from the description and the cases recorded for the Tool in
+`COVERAGE.md`. They are settled: if one looks wrong, ask the user before
+changing it.
 
 **First Tool of the Game**: add to its `package.json` what
 `.claude/skills/source-game/NEW-GAME.md` left out, as in the model: the scripts
