@@ -44,6 +44,16 @@ export const game: Game = {
       name: "Ressources",
       entries: () => import("./reference/resources.yaml"),
     },
+    {
+      id: "progress-tokens",
+      name: "Jetons Progrès",
+      entries: () => import("./reference/progress-tokens.yaml"),
+    },
+    {
+      id: "guilds",
+      name: "Guildes",
+      entries: () => import("./reference/guilds.yaml"),
+    },
   ],
   expansions: [
     { id: "pantheon", name: "Pantheon", color: "#1d4ed8" },
