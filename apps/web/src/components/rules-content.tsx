@@ -191,8 +191,9 @@ export function SymbolIcon({ id }: SymbolProps) {
 
 /**
  * A table wider than the Block scrolls in its own frame, also with the
- * keyboard, never the page: its cells only wrap past `max-w-40`. A shadow over
- * its right edge shows while columns remain on that side.
+ * keyboard, never the page: its cells only wrap past `max-w-32`, so that four
+ * columns fit in the Block on a desktop. A shadow over its right edge shows
+ * while columns remain on that side.
  */
 function Table(props: ComponentProps<"table">) {
   const frame = useRef<HTMLDivElement>(null)
@@ -256,9 +257,9 @@ const components: MDXComponents = {
     <tr className="border-b last:border-b-0 even:bg-muted/50" {...props} />
   ),
   th: (props) => (
-    <th scope="col" className="bg-muted px-2.5 py-2 font-bold" {...props} />
+    <th scope="col" className="bg-muted px-2 py-2 font-bold" {...props} />
   ),
-  td: (props) => <td className="max-w-40 px-2.5 py-2 align-top" {...props} />,
+  td: (props) => <td className="max-w-32 px-2 py-2 align-top" {...props} />,
 }
 
 /**
