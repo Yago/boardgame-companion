@@ -35,7 +35,9 @@ La Synthèse, la Référence et les chapitres sont validés par le contrôle str
 **Critère de réussite sur Gwent**
 - Gwent est ajouté uniquement via `add-game`, avec des interventions humaines limitées aux 3 points d'arrêt.
 - Le build passe avec le contrôle strict (typecheck, contrôle du contenu, tests unitaires des Outils).
-- La fumée e2e (`bun run e2e`) passe aussi pour Gwent. _Ajouté par [Stratégie de tests](0013-strategie-tests.md)._
+- La fumée e2e (dans `bun run test`) passe aussi pour Gwent. _Ajouté par [Stratégie de tests](0013-strategie-tests.md)._
 - Toute correction faite hors des skills entraîne une correction du skill concerné.
 
 **À régler par l'auteur de `chapter-video`** : comment récupérer la transcription YouTube (non vérifié). Secours : saisie manuelle.
+
+> Révisé le 2026-12-23 (issue #15) : avant Gwent, les skills ajoutent l'Extension Agora de 7 Wonders Duel (#52). C'est le seul essai du mode « ajouter une Extension », car Gwent n'a que des Variantes. Les skills tiennent `COVERAGE.md` à jour ([Modèle de contenu](0007-modele-contenu.md)) et partent du [bilan de 7WD](../research/bilan-7wd.md).
