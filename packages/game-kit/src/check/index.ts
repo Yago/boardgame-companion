@@ -11,7 +11,7 @@ import {
   parser,
   symbols,
 } from "../mdx.ts"
-import type { Cover, Rulebook, RulesVideo } from "../index.ts"
+import type { Cover, Rulebook, RulesVideo, Tool } from "../index.ts"
 import { referenceEntrySchema, type ReferenceEntry } from "../reference.ts"
 import { rulebookFor } from "../rulebook.ts"
 import { hiddenWithIds } from "../session/filter.ts"
@@ -34,6 +34,7 @@ export interface Issue {
     | "unknown-rulebook"
     | "unknown-block"
     | "invalid-chapter-time"
+    | "missing-tool-tests"
   message: string
 }
 
@@ -364,6 +365,72 @@ export function checkVideos(
       return issues
     })
   )
+}
+
+/** A source file of a Game: `file` only labels the issues it locates. */
+export interface SourceFile {
+  file: string
+  source: string
+}
+
+/**
+ * Rule "missing-tool-tests": a Game with Tools has a test file, among the
+ * `test/**\/*.test.ts` that `testFiles` lists, and the scripts `test` and
+ * `test:unit` that run them. Turbo skips a package without the script silently.
+ * `manifest` is the Game's `game.ts`, `packageJson` its `package.json`.
+ */
+export function checkToolTests(
+  tools: Pick<Tool, "id">[],
+  testFiles: string[],
+  manifest: SourceFile,
+  packageJson: SourceFile
+): Issue[] {
+  if (tools.length === 0) return []
+  const issue = (
+    { file, source }: SourceFile,
+    located: string,
+    message: string
+  ): Issue => ({
+    file,
+    line:
+      source.split("\n").findIndex((line) => line.trim().startsWith(located)) +
+      1,
+    rule: "missing-tool-tests",
+    message: `Outils : ${message}`,
+  })
+
+  const issues: Issue[] = []
+  if (testFiles.length === 0)
+    issues.push(
+      issue(
+        manifest,
+        "tools:",
+        "aucun fichier de test (test/**/*.test.ts) pour leurs calculs."
+      )
+    )
+  const { scripts = {} } = JSON.parse(packageJson.source) as {
+    scripts?: Record<string, string>
+  }
+  for (const name of ["test", "test:unit"]) {
+    const script = scripts[name]
+    if (script === undefined)
+      issues.push(
+        issue(
+          packageJson,
+          '"scripts":',
+          `il manque le script « ${name} » (vitest run) dans package.json.`
+        )
+      )
+    else if (!script.includes("vitest run"))
+      issues.push(
+        issue(
+          packageJson,
+          `${JSON.stringify(name)}:`,
+          `le script « ${name} » de package.json ne lance pas « vitest run ».`
+        )
+      )
+  }
+  return issues
 }
 
 /** A Fiche's id and where it is, for the rule "duplicate-id". */

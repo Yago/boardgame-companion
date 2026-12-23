@@ -41,4 +41,6 @@ Lanceur : **Vitest** (natif Vite) pour les tests unitaires, **Playwright** pour 
 - Tests des calculs obligatoires : absents ou rouges = build en échec.
 - Cas issus des exemples du Livret ; à défaut, cas construits à partir des règles, marqués « construits » et soumis au point d'arrêt de relecture humaine.
 
+> Précisé le 2026-12-23 (issue #17) : des tests rouges font échouer `test:unit`, mais Turbo ignore sans rien dire un package sans ce script. Le contrôle du contenu a donc la règle `missing-tool-tests` : un Jeu qui déclare un Outil doit avoir au moins un fichier `test/**/*.test.ts`, et des scripts `test` et `test:unit` qui lancent `vitest run`. Sa limite : elle voit la présence de tests, pas la couverture de chaque calcul, que `build-tools` exige. Les cas construits sont soumis au point d'arrêt du choix des Outils.
+
 **Critère de réussite de Gwent** : skills seuls + build vert + fumée e2e verte (mis à jour dans [Catalogue des skills « ajouter un jeu »](0009-catalogue-skills.md)).

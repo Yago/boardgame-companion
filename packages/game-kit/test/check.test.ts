@@ -9,6 +9,7 @@ import {
   checkReference,
   checkRulebooks,
   checkSection,
+  checkToolTests,
   checkVideos,
   referenceIds,
 } from "../src/check/index.ts"
@@ -277,6 +278,78 @@ describe("rules videos", () => {
     expect(issues[0]?.message).toContain(
       `Vidéo « Un », chapitre « Mise en place » : l'horodatage « ${time} »`
     )
+  })
+})
+
+describe("missing-tool-tests", () => {
+  const manifest = {
+    file: "game.ts",
+    source: ["{", "  tools: [", '    { id: "points" },', "  ],", "}"].join(
+      "\n"
+    ),
+  }
+  const vitest = { test: "vitest run", "test:unit": "vitest run" }
+
+  function checkTools(
+    scripts: Record<string, string> | undefined,
+    { tools = [{ id: "points" }], testFiles = ["test/score.test.ts"] } = {}
+  ) {
+    return checkToolTests(tools, testFiles, manifest, {
+      file: "package.json",
+      source: JSON.stringify({ name: "@games/jeu", scripts }, null, 2),
+    })
+  }
+
+  it("accepts Tools with a test file and both scripts", () => {
+    expect(checkTools(vitest)).toEqual([])
+  })
+
+  it("rejects Tools without a test file", () => {
+    expect(checkTools(vitest, { testFiles: [] })).toEqual([
+      {
+        file: "game.ts",
+        line: 2,
+        rule: "missing-tool-tests",
+        message:
+          "Outils : aucun fichier de test (test/**/*.test.ts) pour leurs calculs.",
+      },
+    ])
+  })
+
+  it.each([
+    ["test", { "test:unit": "vitest run" }],
+    ["test:unit", { test: "vitest run" }],
+  ])("rejects Tools without the script %s", (name, scripts) => {
+    expect(checkTools(scripts)).toEqual([
+      {
+        file: "package.json",
+        line: 3,
+        rule: "missing-tool-tests",
+        message: `Outils : il manque le script « ${name} » (vitest run) dans package.json.`,
+      },
+    ])
+  })
+
+  it.each([
+    ["test", 4],
+    ["test:unit", 5],
+  ])("rejects a script %s that doesn't run Vitest", (name, line) => {
+    expect(checkTools({ ...vitest, [name]: "echo ok" })).toEqual([
+      {
+        file: "package.json",
+        line,
+        rule: "missing-tool-tests",
+        message: `Outils : le script « ${name} » de package.json ne lance pas « vitest run ».`,
+      },
+    ])
+  })
+
+  it("reports each missing piece on its own", () => {
+    expect(checkTools(undefined, { testFiles: [] })).toHaveLength(3)
+  })
+
+  it("accepts a Game without Tools, whatever its files and scripts", () => {
+    expect(checkTools(undefined, { tools: [], testFiles: [] })).toEqual([])
   })
 })
 
