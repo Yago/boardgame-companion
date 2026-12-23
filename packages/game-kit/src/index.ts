@@ -1,7 +1,7 @@
 import type { MDXContent } from "mdx/types"
 import type { ComponentType } from "react"
 
-import type { ReferenceEntry } from "./reference.ts"
+import type { LoadedReferenceEntry } from "./reference.ts"
 
 /** A Section of the Rules Tab: one MDX file of Blocks. */
 export interface Section {
@@ -19,8 +19,8 @@ export interface ReferenceCategory {
   id: string
   /** French label, e.g. "Ressources". */
   name: string
-  /** Loads the category's Fiches, each `image` turned into its URL. */
-  entries: () => Promise<{ default: ReferenceEntry[] }>
+  /** Loads the category's Fiches, visuals resolved and texts compiled. */
+  entries: () => Promise<{ default: LoadedReferenceEntry[] }>
 }
 
 /** An Extension of a Game, which the Session can turn on. */
@@ -74,6 +74,30 @@ export interface Rulebook {
   expansion?: string
 }
 
+/** A chapter of a rules video. */
+export interface VideoChapter {
+  /** Start, in whole seconds from the start of the video. */
+  time: number
+  /** French label, e.g. "Mise en place". */
+  name: string
+  /** Id of the Block it explains, which links to it. */
+  block?: string
+}
+
+/** A rules video of a Game: an external YouTube video, split into chapters. */
+export interface RulesVideo {
+  /** YouTube id, e.g. "VjTToH-E8MQ". */
+  youtubeId: string
+  /** Its title on YouTube. */
+  name: string
+  /** YouTube channel that publishes it, e.g. "Repos Production". */
+  channel: string
+  /** Length, in seconds. */
+  duration: number
+  /** Chapters, in playing order. */
+  chapters: VideoChapter[]
+}
+
 /** A per-game Tool of the Tools Tab. */
 export interface Tool {
   id: string
@@ -117,6 +141,8 @@ export interface Game {
   tools: Tool[]
   /** Rulebooks, one per box: the base one first. */
   rulebooks: Rulebook[]
+  /** Rules videos of the Video Tab: the first one shows by default. */
+  videos: RulesVideo[]
 }
 
 /** The reading level of a Block: Synthèse or Règles complètes. */
@@ -150,15 +176,16 @@ export interface FigureProps {
   hiddenWith?: string
 }
 
-/** Props of `<Symbol>` in a Section's MDX: the pictogram of a Fiche. */
+/** Props of `<Symbol>` in a Section or a Fiche: the pictogram of a Fiche. */
 export interface SymbolProps {
   /** Id of the Fiche. */
   id: string
 }
 
-export type { ReferenceEntry } from "./reference.ts"
+export type { LoadedReferenceEntry, ReferenceEntry } from "./reference.ts"
 export type { Session, ToolState } from "./session/store.ts"
 export { rulebookFor } from "./rulebook.ts"
+export { chapterFor } from "./video.ts"
 export { isBlockShown, isFigureShown } from "./session/filter.ts"
 export {
   SessionProvider,

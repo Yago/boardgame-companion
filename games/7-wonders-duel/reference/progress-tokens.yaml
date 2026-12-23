@@ -1,0 +1,146 @@
+- id: agriculture
+  image: agriculture.webp
+  name: Agriculture
+  page: 14
+  summary: >-
+    Prenez tout de suite 6 pièces de la banque. Le jeton rapporte 4 points de
+    victoire en fin de partie.
+  details: |-
+    Le joueur prend immédiatement 6 pièces de la banque.
+
+    Le jeton rapporte 4 points de victoire.
+- id: architecture
+  image: architecture.webp
+  name: Architecture
+  page: 14
+  summary: >-
+    Vos prochaines Merveilles coûtent 2 ressources de moins, que vous
+    choisissez à chaque construction.
+  details: |-
+    Les prochaines Merveilles construites par le joueur lui coûteront 2 ressources de moins. À chaque construction, le joueur est libre de choisir sur quelles ressources porte la réduction.
+- id: economy
+  image: economy.webp
+  name: Économie
+  page: 14
+  summary: >-
+    Chaque fois que votre adversaire achète des ressources, vous récupérez
+    l’argent dépensé. Les pièces du coût des Bâtiments ne comptent pas.
+  details: |-
+    Le joueur récupère l’argent dépensé par son adversaire lorsqu’il achète des ressources.
+
+    **Attention, il s’agit uniquement de l’argent utilisé pour obtenir des ressources, pas des pièces figurant dans le coût des Bâtiments.**
+
+    _Précision : Les réductions commerciales de l’adversaire (cartes Dépôt de Pierre, Dépôt de Bois, Dépôt d’Argile et Douanes) changent le coût d’achat, mais le Progrès Économie permet à son propriétaire de récupérer les sommes dépensées._
+- id: law
+  image: law.webp
+  name: Loi
+  page: 14
+  summary: >-
+    Rapporte 1 symbole scientifique : la Balance.
+  details: |-
+    Ce jeton rapporte un symbole scientifique : la Balance.
+- id: masonry
+  image: masonry.webp
+  name: Maçonnerie
+  page: 14
+  summary: >-
+    Vos prochaines cartes bleues coûtent 2 ressources de moins, que vous
+    choisissez à chaque construction.
+  details: |-
+    Les prochaines cartes bleues construites par le joueur lui coûteront 2 ressources de moins. À chaque construction, le joueur est libre de choisir sur quelles ressources porte la réduction.
+- id: mathematics
+  image: mathematics.webp
+  name: Mathématiques
+  page: 14
+  summary: >-
+    En fin de partie, 3 points de victoire par jeton Progrès en votre
+    possession, celui-ci compris.
+  details: |-
+    À la fin de la partie, le joueur marque 3 points de victoire pour chaque jeton Progrès en sa possession. Ce Progrès rapporte lui-même 3 points de victoire.
+- id: philosophy
+  image: philosophy.webp
+  name: Philosophie
+  page: 14
+  summary: >-
+    Le jeton rapporte 7 points de victoire en fin de partie.
+  details: |-
+    Le jeton rapporte 7 points de victoire.
+- id: strategy
+  image: strategy.webp
+  name: Stratégie
+  page: 14
+  summary: >-
+    Vos prochaines cartes rouges ont 1 bouclier de plus. Sans effet sur les
+    Merveilles ni sur les cartes rouges déjà construites.
+  details: |-
+    À partir du moment où le joueur possède la Stratégie, les prochaines cartes rouges qu’il construit bénéficieront de 1 bouclier supplémentaire.
+
+    _Exemple : Un Bâtiment militaire avec 2 boucliers permettra donc au joueur d’avancer le pion Conflit de 3 cases en direction de la capitale adverse._
+
+    _Précisions :_
+
+    - _Ce Progrès ne s’applique pas aux Merveilles disposant d’un symbole bouclier._
+    - _Ce Progrès est sans effet sur les cartes militaires construites avant sa mise en jeu._
+- id: theology
+  image: theology.webp
+  name: Théologie
+  page: 14
+  summary: >-
+    Vos prochaines Merveilles ont toutes l’effet « Rejouer ». Celles qui l’ont
+    déjà ne rejouent pas deux fois.
+  details: |-
+    Les prochaines Merveilles construites par le joueur sont considérées comme ayant toutes l’effet « Rejouer ».
+
+    **Attention, les Merveilles qui disposent déjà de cet effet ne sont pas affectées (une même Merveille ne peut pas avoir deux fois l’effet « Rejouer »).**
+- id: urbanism
+  image: urbanism.webp
+  name: Urbanisme
+  page: 14
+  summary: >-
+    Prenez tout de suite 6 pièces de la banque. Ensuite, recevez 4 pièces
+    chaque fois que vous construisez un Bâtiment gratuitement par chaînage.
+  details: |-
+    Le joueur prend immédiatement 6 pièces de la banque.
+
+    Chaque fois que le joueur construit un Bâtiment gratuitement par chaînage (condition de construction gratuite), il reçoit 4 pièces.
+- id: mysticism
+  image: mysticism.webp
+  name: Mysticisme
+  page: 15
+  expansion: pantheon
+  summary: >-
+    En fin de partie, 2 points de victoire par jeton Mythologie et par jeton
+    Offrande encore en votre possession.
+  details: |-
+    À la fin de la partie, le joueur marque 2 points de victoire pour chaque jeton Mythologie et pour chaque jeton Offrande encore en sa possession.
+
+    _Exemple : À la fin de la partie, Élodie possède 2 jetons Mythologie et 1 jeton Offrande. Elle marque 6 points de victoire._
+- id: poliorcetics
+  image: poliorcetics.webp
+  name: Poliorcétique
+  page: 15
+  expansion: pantheon
+  summary: >-
+    Chaque fois que vous avancez le pion Conflit, votre adversaire perd 1 pièce
+    par case avancée.
+  details: |-
+    À chaque fois que le joueur avance le pion Conflit sur la Piste, son adversaire perd une Pièce par case avancée.
+
+    _Exemple : Élodie dispose du jeton Poliorcétique et construit un Prétoire (3 Boucliers). Elle déplace le pion Conflit de 3 cases vers la capitale adverse. Son adversaire perd 3 Pièces._
+- id: engineering
+  image: engineering.webp
+  name: Ingénierie
+  page: 15
+  expansion: pantheon
+  summary: >-
+    Construisez pour 1 pièce toute carte qui porte un symbole de chaînage
+    (symbole blanc) sous son coût, même si vous n’avez ni le Bâtiment ni le
+    jeton qui comporte ce symbole.
+  details: |-
+    Le joueur peut construire pour 1 Pièce toute carte disposant, en dessous de son coût, d’un symbole de chaînage (symbole blanc), même s’il n’a pas dans sa Cité le Bâtiment ou le jeton qui comporte ce symbole.
+
+    _Exemple : Élodie dispose du jeton Ingénierie et souhaite construire les Fortifications. Elle ne possède pas la Palissade et paye donc 1 Pièce à la Banque pour construire les Fortifications._
+
+    **Q : Si un joueur possède les jetons Progrès Ingénierie et Urbanisme, gagne-t-il 4 Pièces lorsqu’il construit un Bâtiment grâce à l’Ingénierie ?**
+
+    R : Non, cette construction n’est pas considérée comme un chaînage.

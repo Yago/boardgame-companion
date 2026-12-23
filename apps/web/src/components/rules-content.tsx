@@ -1,5 +1,6 @@
 import { Link, useParams, useRouteContext } from "@tanstack/react-router"
 import {
+  chapterFor,
   isBlockShown,
   isFigureShown,
   rulebookFor,
@@ -9,22 +10,31 @@ import type {
   BlockProps,
   FigureProps,
   Level,
-  ReferenceEntry,
+  LoadedReferenceEntry,
   SymbolProps,
 } from "@workspace/game-kit"
 import { MDXProvider } from "@mdx-js/react"
+import { Play } from "lucide-react"
 import type { MDXComponents } from "mdx/types"
 import { ExpansionBadge, VariantBadge } from "@/components/session-badge"
+import { formatTimestamp } from "@/lib/game-meta"
 import {
   Children,
   createContext,
   isValidElement,
   use,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
   type ReactNode,
 } from "react"
 
 const LevelContext = createContext<Level>("summary")
-const ReferenceContext = createContext<ReferenceEntry[]>([])
+const ReferenceContext = createContext<LoadedReferenceEntry[]>([])
+
+const blockLink =
+  "flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full px-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
 
 /** Wraps a Block's Synthèse in a Section's MDX. */
 export function Summary({ children }: { children?: ReactNode }) {
@@ -32,9 +42,40 @@ export function Summary({ children }: { children?: ReactNode }) {
 }
 
 /**
+ * « p. N »: links the `page` of a Block or a Fiche to that page of its
+ * Rulebook, keeping the level. Renders nothing without a page.
+ */
+export function RulebookLink({
+  page,
+  expansion,
+  rulebook: rulebookId,
+}: Pick<LoadedReferenceEntry, "page" | "expansion" | "rulebook">) {
+  const { game } = useRouteContext({ from: "/$gameSlug" })
+  const level = use(LevelContext)
+  const rulebook =
+    page === undefined
+      ? undefined
+      : rulebookFor(game.rulebooks, { expansion, rulebook: rulebookId })
+  if (!rulebook) return null
+
+  return (
+    <Link
+      to="/$gameSlug/rulebooks/$rulebookId"
+      params={{ gameSlug: game.slug, rulebookId: rulebook.id }}
+      search={level === "full" ? { level, page } : { page }}
+      aria-label={`Livret, page ${page}`}
+      className={blockLink}
+    >
+      {`p. ${page}`}
+    </Link>
+  )
+}
+
+/**
  * A rule unit: shows its Synthèse or its Règles complètes, per the level.
  * An Expansion or Variant Block shows only while it is active in the Session.
- * Its `page` links to that page of its Rulebook.
+ * Its `page` links to that page of its Rulebook, and the rules video chapter
+ * that cites it, if any, to that moment of the video.
  */
 export function Block({
   id,
@@ -50,8 +91,7 @@ export function Block({
   if (!isBlockShown({ expansion, variant }, session)) return null
   const blockExpansion = game.expansions.find(({ id }) => id === expansion)
   const blockVariant = game.variants.find(({ id }) => id === variant)
-  const rulebook =
-    page === undefined ? undefined : rulebookFor(game.rulebooks, { expansion })
+  const linked = chapterFor(game.videos, id)
   const isSummary = (child: ReactNode) =>
     isValidElement(child) && child.type === Summary
   const parts = Children.toArray(children).filter((child) =>
@@ -68,16 +108,26 @@ export function Block({
         <h2 id={`${id}-title`} className="text-lg font-extrabold">
           {title}
         </h2>
-        {rulebook && (
-          <Link
-            to="/$gameSlug/rulebooks/$rulebookId"
-            params={{ gameSlug: game.slug, rulebookId: rulebook.id }}
-            search={level === "full" ? { level, page } : { page }}
-            aria-label={`Livret, page ${page}`}
-            className="-my-2.5 -mr-2 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full px-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
-          >
-            {`p. ${page}`}
-          </Link>
+        {(linked || page !== undefined) && (
+          <div className="-my-2.5 -mr-2 flex shrink-0">
+            {linked && (
+              <Link
+                to="/$gameSlug/video"
+                params={{ gameSlug: game.slug }}
+                search={{
+                  ...(level === "full" ? { level } : {}),
+                  video: linked.video.youtubeId,
+                  t: linked.chapter.time,
+                }}
+                aria-label={`Vidéo, ${formatTimestamp(linked.chapter.time)}`}
+                className={blockLink}
+              >
+                <Play aria-hidden className="size-3 fill-current" />
+                {formatTimestamp(linked.chapter.time)}
+              </Link>
+            )}
+            <RulebookLink page={page} expansion={expansion} />
+          </div>
         )}
       </div>
       {(blockExpansion || blockVariant) && (
@@ -127,13 +177,64 @@ export function SymbolIcon({ id }: SymbolProps) {
       params={{ gameSlug }}
       search={level === "full" ? { level } : {}}
       hash={entry.id}
+      // In the Reference Tab, only the anchor of the URL is the current page.
+      activeOptions={{ includeHash: true }}
     >
       <img
-        src={entry.image}
+        src={entry.image.src}
         alt={entry.name}
         className="inline-block h-[1em] w-auto align-baseline"
       />
     </Link>
+  )
+}
+
+/**
+ * A table wider than the Block scrolls in its own frame, also with the
+ * keyboard, never the page: its cells only wrap past `max-w-32`, so that four
+ * columns fit in the Block on a desktop. A shadow over its right edge shows
+ * while columns remain on that side.
+ */
+function Table(props: ComponentProps<"table">) {
+  const frame = useRef<HTMLDivElement>(null)
+  const [hasMore, setHasMore] = useState(false)
+
+  const update = () => {
+    if (!frame.current) return
+    const { scrollLeft, clientWidth, scrollWidth } = frame.current
+    // The scroll position is rounded: the end may be a pixel short.
+    setHasMore(scrollLeft + clientWidth < scrollWidth - 1)
+  }
+
+  useEffect(() => {
+    if (!frame.current) return
+    const observer = new ResizeObserver(update)
+    observer.observe(frame.current)
+    // The table too: it widens as its Symbols load.
+    for (const table of frame.current.children) observer.observe(table)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div className="relative">
+      <div
+        ref={frame}
+        role="group"
+        aria-label="Tableau, à faire défiler horizontalement"
+        tabIndex={0}
+        onScroll={update}
+        className="overflow-x-auto rounded-lg border outline-none focus-visible:ring-3 focus-visible:ring-ring"
+      >
+        <table className="w-max min-w-full text-left" {...props} />
+      </div>
+      {hasMore && (
+        <div
+          aria-hidden
+          data-slot="table-more"
+          className="pointer-events-none absolute inset-y-px right-px w-8 rounded-r-lg bg-linear-to-l from-black/25 to-transparent dark:from-black/70"
+        />
+      )}
+    </div>
   )
 }
 
@@ -151,16 +252,27 @@ const components: MDXComponents = {
   ul: (props) => (
     <ul className="list-disc space-y-1 pl-6 marker:text-primary" {...props} />
   ),
+  table: Table,
+  tr: (props) => (
+    <tr className="border-b last:border-b-0 even:bg-muted/50" {...props} />
+  ),
+  th: (props) => (
+    <th scope="col" className="bg-muted px-2 py-2 font-bold" {...props} />
+  ),
+  td: (props) => <td className="max-w-32 px-2 py-2 align-top" {...props} />,
 }
 
-/** Renders a Section's MDX at the given level, its Symbols from `entries`. */
+/**
+ * Renders the MDX of a Section or of Fiches at the given level, its Symbols
+ * from `entries`.
+ */
 export function RulesContent({
   level,
   entries,
   children,
 }: {
   level: Level
-  entries: ReferenceEntry[]
+  entries: LoadedReferenceEntry[]
   children: ReactNode
 }) {
   return (

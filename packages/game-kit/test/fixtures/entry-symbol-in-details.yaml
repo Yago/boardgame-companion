@@ -1,0 +1,5 @@
+- id: entry-symbol-in-details
+  image: clay.webp
+  name: Argile
+  summary: Une ressource brute.
+  details: Elle coûte <Symbol id="inconnu" />.

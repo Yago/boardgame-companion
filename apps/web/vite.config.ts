@@ -1,6 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { basename, join, resolve } from "node:path"
-import mdx from "@mdx-js/rollup"
 import tailwindcss from "@tailwindcss/vite"
 import { tanstackRouter } from "@tanstack/router-plugin/vite"
 import react from "@vitejs/plugin-react"
@@ -12,40 +11,7 @@ import { parse } from "yaml"
 
 import { games } from "./src/games.ts"
 import { MEDIA_CACHE } from "./src/lib/offline.ts"
-
-/**
- * Loads a Game's `reference/<category>.yaml`: validates its Fiches with the
- * game-kit schema, then imports each `image` from the Game's `assets/`.
- */
-function reference(): Plugin {
-  return {
-    name: "reference",
-    enforce: "pre",
-    transform(source, id) {
-      if (!id.endsWith(".yaml")) return
-      const result = referenceFileSchema.safeParse(parse(source))
-      if (!result.success)
-        this.error(
-          `Fiches invalides : ${result.error.issues
-            .map(({ path, message }) => `${path.join(".")} (${message})`)
-            .join(", ")}`
-        )
-      const imports = result.data.map(
-        (entry, index) =>
-          `import image${index} from ${JSON.stringify(`../assets/${entry.image}`)}`
-      )
-      const entries = result.data.map(
-        (entry, index) =>
-          `{ ...${JSON.stringify(entry)}, image: image${index} }`
-      )
-      return {
-        code: `${imports.join("\n")}\nexport default [${entries.join(", ")}]`,
-        moduleType: "js",
-        map: null,
-      }
-    },
-  }
-}
+import { content } from "./vite/content.ts"
 
 /**
  * Builds the search index of every Game of the registry from its
@@ -98,12 +64,8 @@ function searchIndex(): Plugin {
 export default defineConfig({
   plugins: [
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
-    reference(),
+    content(),
     searchIndex(),
-    {
-      enforce: "pre",
-      ...mdx({ providerImportSource: "@mdx-js/react" }),
-    },
     react({ include: /\.(mdx|js|jsx|ts|tsx)$/ }),
     tailwindcss(),
     VitePWA({

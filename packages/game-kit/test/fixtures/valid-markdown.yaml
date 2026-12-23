@@ -1,0 +1,13 @@
+- id: brick
+  image: clay.webp
+  name: Brique
+  page: 4
+  summary: Une ressource **brute**, comme <Symbol id="clay" />.
+  details: |-
+    Produite par les cartes *marron* :
+
+    - une première ;
+    - une seconde.
+
+    1. <Symbol id="brick" /> d'abord.
+    2. Le reste ensuite.

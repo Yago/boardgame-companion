@@ -1,0 +1,44 @@
+- id: square
+  image: square.webp
+  name: Visuel carré
+  page: 3
+  summary: |-
+    Un texte en **gras** et en *italique*, avec <Symbol id="tall" />.
+
+    - Une puce
+
+    1. Un numéro
+  details: |-
+    Les Règles complètes en **gras** et en *italique*, avec <Symbol id="tall" />.
+
+    - Une puce
+
+    1. Un numéro
+- id: tall
+  image: tall.webp
+  name: Visuel haut
+  page: 2
+  expansion: pantheon
+  summary: Un premier paragraphe.
+  details: |-
+    Un premier paragraphe.
+
+    Un second paragraphe.
+- id: wide
+  image: wide.webp
+  name: Visuel large au nom assez long pour tenir sur plusieurs lignes
+  page: 15
+  summary: Il cite <Symbol id="square" />, <Symbol id="tall" /> et <Symbol id="wide" />.
+  details: Il cite <Symbol id="square" />, <Symbol id="tall" /> et <Symbol id="wide" />.
+- id: tall-base
+  image: tall.webp
+  name: Visuel haut
+  summary: Une Fiche sans page.
+  details: Une Fiche sans page, en détail.
+- id: other-rulebook
+  image: square.webp
+  name: Autre Livret
+  page: 1
+  rulebook: helpsheet
+  summary: Une Fiche qui vise un autre Livret.
+  details: Une Fiche qui vise un autre Livret, en détail.

@@ -33,6 +33,7 @@
     "mdast-util-to-string": "^4.0.0",
     "minisearch": "^7.2.0",
     "pdfjs-dist": "^6.5.438",
+    "remark-gfm": "^4.0.1",
     "remark-mdx": "^3.1.1",
     "remark-parse": "^11.0.0",
     "unified": "^11.0.5",

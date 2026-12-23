@@ -8,19 +8,19 @@ import {
 } from "@tanstack/react-router"
 import { game } from "@games/7-wonders-duel"
 import { SessionProvider } from "@workspace/game-kit"
-import type { Level, ReferenceEntry } from "@workspace/game-kit"
+import type { Level, LoadedReferenceEntry } from "@workspace/game-kit"
 import type { ReactNode } from "react"
 import { renderToString } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
 import { Block, RulesContent, Summary, SymbolIcon } from "./rules-content"
 
-const clay: ReferenceEntry = {
+const clay: LoadedReferenceEntry = {
   id: "clay",
-  image: "/assets/clay.webp",
+  image: { src: "/assets/clay.webp", width: 120, height: 120 },
   name: "Argile",
-  summary: "Matière première.",
-  details: "Produite par les cartes marron.",
+  summary: () => "Matière première.",
+  details: () => "Produite par les cartes marron.",
 }
 
 /** Renders `<Symbol id>` in a Section of 7 Wonders Duel at `level`, as HTML. */
@@ -96,9 +96,13 @@ async function renderSection(content: ReactNode, level: Level = "summary") {
     getParentRoute: () => gameRoute,
     path: "rulebooks/$rulebookId",
   })
+  const videoRoute = createRoute({
+    getParentRoute: () => gameRoute,
+    path: "video",
+  })
   const router = createRouter({
     routeTree: rootRoute.addChildren([
-      gameRoute.addChildren([sectionRoute, rulebookRoute]),
+      gameRoute.addChildren([sectionRoute, rulebookRoute, videoRoute]),
     ]),
     history: createMemoryHistory({
       initialEntries: ["/7-wonders-duel/rules/setup"],
@@ -142,5 +146,37 @@ describe("<Block> « p. N »", () => {
     )
     expect(html).toContain("But")
     expect(html).not.toContain("Livret, page")
+  })
+})
+
+describe("<Block> « ▶ m:ss »", () => {
+  const block = (id: string) => (
+    <Block id={id} title="Construire" page={10}>
+      <Summary>Construire.</Summary>
+      Construire, en détail.
+    </Block>
+  )
+
+  it("links to the chapter of the rules video that cites it", async () => {
+    const html = await renderSection(block("build-building"))
+    expect(html).toContain('aria-label="Vidéo, 4:38"')
+    expect(html).toContain(
+      'href="/7-wonders-duel/video?video=VjTToH-E8MQ&amp;t=278"'
+    )
+    expect(html).toContain('aria-label="Livret, page 10"')
+  })
+
+  it("keeps the Règles complètes in its link", async () => {
+    const html = await renderSection(block("build-building"), "full")
+    expect(html).toContain('aria-label="Vidéo, 4:38"')
+    expect(html).toContain(
+      'href="/7-wonders-duel/video?level=full&amp;video=VjTToH-E8MQ&amp;t=278"'
+    )
+  })
+
+  it("shows no link without a chapter", async () => {
+    const html = await renderSection(block("trade"))
+    expect(html).toContain("Livret, page 10")
+    expect(html).not.toContain("Vidéo,")
   })
 })

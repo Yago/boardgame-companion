@@ -112,6 +112,61 @@ describe("searchDocuments", () => {
   })
 })
 
+describe("searchDocuments, for a table", () => {
+  const table = [
+    '<Block id="cards" title="Cartes">',
+    "",
+    "| Carte | Coût |",
+    "| --- | --- |",
+    '| Mine | 2 <Symbol id="clay" /> |',
+    "| Autel | Gratuit |",
+    "",
+    "</Block>",
+  ].join("\n")
+  const found = searchDocuments(
+    [{ sectionId: "overview", source: table }],
+    entries
+  )
+
+  it("keeps the words of neighbouring cells apart, without its syntax", () => {
+    expect(found.find(({ id }) => id === "block:cards:full")).toMatchObject({
+      text: "Carte\nCoût\nMine\n2 Argile\nAutel\nGratuit",
+    })
+    expect(buildSearchIndex(found)).not.toContain("|")
+  })
+})
+
+describe("searchDocuments, for a Fiche in Markdown", () => {
+  const [found] = searchDocuments(
+    [],
+    [
+      {
+        id: "brick",
+        image: "brick.webp",
+        name: "Brique",
+        summary: 'Une ressource **brute**, *comme* <Symbol id="clay" />.',
+        details:
+          'Elle sert à :\n\n- bâtir ;\n- vendre <Symbol id="clay" />.\n\n1. Payer\n2. Poser',
+      },
+      ...entries,
+    ]
+  )
+
+  it("gives plain text, with the name of the Fiche a <Symbol> cites", () => {
+    expect(found).toMatchObject({
+      id: "entry:brick",
+      summary: "Une ressource brute, comme Argile.",
+      details: "Elle sert à :\nbâtir ;\nvendre Argile.\nPayer\nPoser",
+    })
+  })
+
+  it("stores no Markdown in the index", () => {
+    const index = buildSearchIndex(found ? [found] : [])
+    expect(index).toContain("Argile")
+    expect(index).not.toMatch(/\*|Symbol/)
+  })
+})
+
 describe("search index", () => {
   it("finds an accented title without accents nor capitals", () => {
     expect(search("chainage")).toContain("block:chaining:summary")

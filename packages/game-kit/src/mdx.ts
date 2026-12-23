@@ -1,11 +1,12 @@
 import type { RootContent } from "mdast"
 import type { MdxJsxFlowElement, MdxJsxTextElement } from "mdast-util-mdx-jsx"
+import remarkGfm from "remark-gfm"
 import remarkMdx from "remark-mdx"
 import remarkParse from "remark-parse"
 import { unified } from "unified"
 
-/** Parses a Section's MDX source into its syntax tree. */
-export const parser = unified().use(remarkParse).use(remarkMdx)
+/** Parses the MDX source of a Section or of a Fiche's text into its syntax tree. */
+export const parser = unified().use(remarkParse).use(remarkGfm).use(remarkMdx)
 
 export function isElement(
   node: RootContent,

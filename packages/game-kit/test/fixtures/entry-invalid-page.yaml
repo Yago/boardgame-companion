@@ -1,0 +1,6 @@
+- id: entry-invalid-page
+  image: clay.webp
+  name: Argile
+  page: 99
+  summary: Une ressource brute.
+  details: Produite par les cartes marron.

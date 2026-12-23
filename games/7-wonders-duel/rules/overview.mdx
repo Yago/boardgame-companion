@@ -194,11 +194,11 @@ Les jetons Progrès représentent les effets que les joueurs peuvent obtenir en 
 
 2 Merveilles et 3 jetons Progrès, marqués d’un logo étoile, s’ajoutent à ceux du jeu de base :
 
-- **Le Sanctuaire** : activer le Panthéon coûte 2 pièces de moins ; rejouer.
-- **Le Théâtre Divin** : révéler tout un paquet Mythologie au choix, activer gratuitement une de ses Divinités, reformer le paquet dans l’ordre voulu ; 2 points.
-- **Mysticisme** : 2 points par jeton Mythologie et Offrande gardé.
-- **Poliorcétique** : l’adversaire perd 1 pièce par case avancée par le pion Conflit.
-- **Ingénierie** : toute carte à symbole de chaînage se construit pour 1 pièce.
+- <Symbol id="sanctuary" /> Le Sanctuaire
+- <Symbol id="divine-theater" /> Le Théâtre Divin
+- <Symbol id="mysticism" /> Mysticisme
+- <Symbol id="poliorcetics" /> Poliorcétique
+- <Symbol id="engineering" /> Ingénierie
 
 <Figure
   src={pantheonWondersProgress}
@@ -211,39 +211,11 @@ Les 2 nouvelles cartes Merveille et les 3 jetons Progrès sont à ajouter à ceu
 
 _Les cartes Merveille et les jetons Progrès possèdent un logo étoile à côté de leur nom pour les trier facilement après votre partie._
 
-### Le Sanctuaire
-
-Les coûts d’activation du Panthéon sont réduits de 2 Pièces pour le joueur.
-
-Le joueur rejoue immédiatement un tour.
-
-### Le Théâtre Divin
-
-Le joueur révèle l’ensemble des cartes d’un paquet Mythologie de son choix. Il choisit une des Divinités révélées de cette façon et l’active gratuitement. Il reconstitue ensuite un paquet, dans l’ordre de son choix, à l’aide des cartes non utilisées.
-
-Cette Merveille rapporte 2 points de victoire.
-
-### Mysticisme
-
-À la fin de la partie, le joueur marque 2 points de victoire pour chaque jeton Mythologie et pour chaque jeton Offrande encore en sa possession.
-
-_Exemple : À la fin de la partie, Élodie possède 2 jetons Mythologie et 1 jeton Offrande. Elle marque 6 points de victoire._
-
-### Poliorcétique
-
-À chaque fois que le joueur avance le pion Conflit sur la Piste, son adversaire perd une Pièce par case avancée.
-
-_Exemple : Élodie dispose du jeton Poliorcétique et construit un Prétoire (3 Boucliers). Elle déplace le pion Conflit de 3 cases vers la capitale adverse. Son adversaire perd 3 Pièces._
-
-### Ingénierie
-
-Le joueur peut construire pour 1 Pièce toute carte disposant, en dessous de son coût, d’un symbole de chaînage (symbole blanc), même s’il n’a pas dans sa Cité le Bâtiment ou le jeton qui comporte ce symbole.
-
-_Exemple : Élodie dispose du jeton Ingénierie et souhaite construire les Fortifications. Elle ne possède pas la Palissade et paye donc 1 Pièce à la Banque pour construire les Fortifications._
-
-**Q : Si un joueur possède les jetons Progrès Ingénierie et Urbanisme, gagne-t-il 4 Pièces lorsqu’il construit un Bâtiment grâce à l’Ingénierie ?**
-
-R : Non, cette construction n’est pas considérée comme un chaînage.
+- <Symbol id="sanctuary" /> Le Sanctuaire
+- <Symbol id="divine-theater" /> Le Théâtre Divin
+- <Symbol id="mysticism" /> Mysticisme
+- <Symbol id="poliorcetics" /> Poliorcétique
+- <Symbol id="engineering" /> Ingénierie
 
 <Figure
   src={pantheonWondersProgress}
@@ -319,37 +291,28 @@ _Sur chaque emplacement, la pièce tournée vers vous indique votre coût ; cell
 <Block id="divinity-cards" title="Cartes Divinité" page={3} expansion="pantheon">
 <Summary>
 
-15 Divinités, 3 par Mythologie, chacune avec son orientation : Grecque (civile), Phénicienne (commerciale), Mésopotamienne (scientifique), Égyptienne (merveille) et Romaine (militaire).
+15 Divinités, 3 par Mythologie, chacune avec son orientation :
 
-**Mésopotamienne**
-
-- **Enki** : dès qu’Enki est révélé, 2 jetons Progrès écartés sont posés sur la carte ; à l’activation, en choisir un, l’autre retourne dans la boîte.
-- **Ishtar** : le symbole scientifique Balance (celui du jeton Loi).
-- **Nisaba** : le jeton Serpent sur une carte verte **adverse**, dont on copie le symbole scientifique.
-
-**Phénicienne**
-
-- **Astarté** : 7 pièces sur la carte, hors Trésor, donc protégées des pertes, mais dépensables ; 1 point par pièce restante.
-- **Baal** : voler une carte marron ou grise adverse.
-- **Tanit** : 12 pièces.
-
-**Grecque**
-
-- **Aphrodite** : 9 points.
-- **Hadès** : construire gratuitement une carte de la défausse.
-- **Zeus** : défausser une carte de la structure, visible ou cachée, et gagner son jeton.
-
-**Égyptienne**
-
-- **Anubis** : défausser la carte d’une Merveille construite (de l’un ou l’autre joueur) ; ses effets immédiats restent acquis, elle peut être reconstruite.
-- **Isis** : construire gratuitement une de ses Merveilles avec une carte de la défausse.
-- **Râ** : voler une Merveille adverse **non construite**.
-
-**Romaine**
-
-- **Mars** : 2 Boucliers.
-- **Minerve** : le pion Minerve sur une case de la Piste Militaire ; le pion Conflit s’arrête avant d’y entrer, puis le pion Minerve est défaussé.
-- **Neptune** : défausser un jeton Militaire sans l’appliquer, puis appliquer un autre jeton Militaire, n’importe lequel.
+- **Mésopotamienne** (scientifique)
+  - <Symbol id="enki" /> Enki
+  - <Symbol id="ishtar" /> Ishtar
+  - <Symbol id="nisaba" /> Nisaba
+- **Phénicienne** (commerciale)
+  - <Symbol id="astarte" /> Astarté
+  - <Symbol id="baal" /> Baal
+  - <Symbol id="tanit" /> Tanit
+- **Grecque** (civile)
+  - <Symbol id="aphrodite" /> Aphrodite
+  - <Symbol id="hades" /> Hadès
+  - <Symbol id="zeus" /> Zeus
+- **Égyptienne** (merveille)
+  - <Symbol id="anubis" /> Anubis
+  - <Symbol id="isis" /> Isis
+  - <Symbol id="ra" /> Râ
+- **Romaine** (militaire)
+  - <Symbol id="mars" /> Mars
+  - <Symbol id="minerva" /> Minerve
+  - <Symbol id="neptune" /> Neptune
 
 <Figure
   src={divinityCards}
@@ -360,82 +323,30 @@ _Sur chaque emplacement, la pièce tournée vers vous indique votre coût ; cell
 
 Chaque carte représente une Divinité. Ces Divinités sont réparties en 5 Mythologies différentes ayant toutes une orientation principale : Grecque (civile), Phénicienne (commerciale), Mésopotamienne (scientifique), Égyptienne (merveille) et Romaine (militaire).
 
-### Mythologie Mésopotamienne
-
-**Enki.** Au moment où Enki est révélé, tirez aléatoirement 2 jetons Progrès parmi ceux écartés au début de partie. Ces jetons sont posés face visible sur la carte Enki. Lorsqu’un joueur invoque Enki, il choisit l’un des deux jetons Progrès. L’autre jeton est remis dans la boîte avec ceux écartés en début de partie.
-
-**Q : Qu’advient-il des jetons Progrès remis dans la boîte ?**
-
-R : Ils sont mélangés avec les autres jetons Progrès présents dans la boîte.
-
-**Ishtar.** La Divinité octroie le symbole scientifique indiqué (identique à celui du jeton Progrès Loi).
-
-**Nisaba.** Le joueur place immédiatement le jeton Serpent sur une carte verte **adverse**. Nisaba rapporte le symbole scientifique indiqué sur la carte.
-
-**Q : Le symbole copié par Nisaba et le symbole octroyé par Ishtar permettent-ils l’obtention d’un jeton Progrès ?**
-
-R : Oui, ces symboles scientifiques sont traités comme tous les autres.
+- **Mésopotamienne**
+  - <Symbol id="enki" /> Enki
+  - <Symbol id="ishtar" /> Ishtar
+  - <Symbol id="nisaba" /> Nisaba
+- **Phénicienne**
+  - <Symbol id="astarte" /> Astarté
+  - <Symbol id="baal" /> Baal
+  - <Symbol id="tanit" /> Tanit
+- **Grecque**
+  - <Symbol id="aphrodite" /> Aphrodite
+  - <Symbol id="hades" /> Hadès
+  - <Symbol id="zeus" /> Zeus
+- **Égyptienne**
+  - <Symbol id="anubis" /> Anubis
+  - <Symbol id="isis" /> Isis
+  - <Symbol id="ra" /> Râ
+- **Romaine**
+  - <Symbol id="mars" /> Mars
+  - <Symbol id="minerva" /> Minerve
+  - <Symbol id="neptune" /> Neptune
 
 **Q : Que se passe-t-il si un joueur réalise une paire de symboles scientifiques et qu’il n’y a plus de jeton Progrès disponible sur le plateau ?**
 
 R : Le joueur ne gagne rien.
-
-### Mythologie Phénicienne
-
-**Astarté.** Le joueur place 7 Pièces de la Banque sur la carte Astarté. Elles ne font pas partie du Trésor de sa Cité, elles sont donc protégées contre les pertes monétaires. Il est possible de les dépenser normalement. À la fin de la partie, chaque Pièce présente sur la carte Astarté rapporte 1 point de victoire au joueur.
-
-**Baal.** Le joueur vole une carte marron ou grise construite par l’adversaire, elle rejoint les cartes de sa Cité.
-
-**Tanit.** Le joueur prend 12 Pièces à la Banque.
-
-### Mythologie Grecque
-
-**Aphrodite.** Cette Divinité rapporte 9 points de victoire.
-
-**Hadès.** Le joueur prend toutes les cartes défaussées depuis le début de la partie et en construit gratuitement une au choix.
-
-**Zeus.** Le joueur place dans la défausse une carte de son choix (visible ou cachée) **présente dans la structure** et gagne l’éventuel jeton présent sur cette dernière.
-
-### Mythologie Égyptienne
-
-**Anubis.** Le joueur défausse une carte indiquant la construction d’une Merveille (adverse ou lui appartenant). Le joueur ne perd pas les effets **immédiats** précédemment octroyés par cette dernière (Pièces, jeton Progrès, carte construite ou défaussée, effet Rejouer).
-
-Il est possible de reconstruire cette Merveille et ainsi d’en appliquer à nouveau les effets.
-
-**Q : 7 Merveilles ont été construites et Anubis vient d’être activé. Qu’advient-il de la 8e Merveille précédemment remise dans la boîte ?**
-
-R : La 8e Merveille reste dans la boîte.
-
-**Isis.** Le joueur choisit une carte de la défausse et construit gratuitement une de ses Merveilles à l’aide de cette dernière.
-
-**Râ.** Le joueur vole une Merveille **adverse** qui n’a pas encore été construite, elle rejoint ses Merveilles.
-
-**Q : Si un joueur vole une Merveille à l’aide du pouvoir de Râ, peut-il construire 5 Merveilles et donc son adversaire 2 ?**
-
-R : Oui, le nombre de Merveilles construites par un joueur n’est pas limité à 4. Par contre, il ne peut y avoir que 7 Merveilles construites au total.
-
-### Mythologie Romaine
-
-**Mars.** Cette Divinité rapporte 2 Boucliers.
-
-**Minerve.** Le joueur place le pion Minerve sur une case de la Piste Militaire. Si le pion Conflit doit entrer sur la case où le pion Minerve est présent, à la place, il ne bouge pas et son mouvement est terminé. Le joueur défausse le pion Minerve.
-
-**_Rappel : Le pion Conflit avance d’une case à la fois._**
-
-_Exemple : Élodie construit un Prétoire. Elle avance le pion Conflit de deux cases, puis le pion Minerve est défaussé (le dernier Bouclier octroyé par le Prétoire est perdu)._
-
-<Figure
-  src={minervaExample}
-  alt="Le Prétoire, ses 3 Boucliers entourés. Sur la Piste Militaire, le pion Conflit avance de 2 cases et le troisième pas, vers le pion Minerve, est barré ; en dessous, le pion Conflit arrêté juste avant cette case et le pion Minerve défaussé."
-/>
-
-**Neptune.** Le joueur choisit et défausse un jeton Militaire sans appliquer son effet. Ensuite, il choisit et applique le pouvoir d’un autre jeton Militaire (ce dernier est ensuite défaussé).
-
-_Exemple : Élodie active le pouvoir de Neptune, elle défausse le jeton Militaire qui pourrait lui faire perdre 5 Pièces. Ensuite, elle applique le jeton Militaire qui fait perdre 5 Pièces à Jacques. Le jeton est défaussé._
-
-**Q : Un joueur peut-il choisir un jeton de son côté grâce à l’effet de Neptune afin de faire perdre des Pièces à son adversaire ?**
-
-R : Oui, Neptune permet de choisir n’importe quel jeton.
 
 <Figure
   src={divinityCards}
@@ -447,7 +358,7 @@ R : Oui, Neptune permet de choisir n’importe quel jeton.
 <Block id="gate-card" title="Carte Porte" page={3} expansion="pantheon">
 <Summary>
 
-Posée en dernier au Panthéon. Son activation coûte **le double** de son emplacement : on révèle la première Divinité de chaque paquet Mythologie, on en active une gratuitement et on replace les autres sur leurs paquets.
+Posée en dernier au Panthéon, elle offre un accès particulier aux Divinités. Son coût et son effet sont dans sa Fiche : <Symbol id="gate" /> Porte.
 
 <Figure
   src={gateCard}
@@ -458,15 +369,7 @@ Posée en dernier au Panthéon. Son activation coûte **le double** de son empla
 
 Dernière carte à être placée au Panthéon, la Porte offre un accès particulier aux différentes Divinités.
 
-### Effet
-
-**Attention, le coût d’activation de la Porte correspond au double du coût d’activation normal de l’emplacement où elle se trouve.**
-
-Le joueur révèle la première carte Divinité de chaque paquet Mythologie. Il choisit une Divinité révélée et l’active **gratuitement.** Il replace face cachée les autres Divinités sur leurs paquets respectifs.
-
-**Q : Que se passe-t-il si Enki n’est pas choisi lors de l’activation de la Porte ou du Théâtre Divin ?**
-
-R : Les jetons Progrès révélés sont remis dans la boîte avec ceux écartés en début de partie.
+Son coût et son effet sont dans sa Fiche : <Symbol id="gate" /> Porte.
 
 <Figure
   src={gateCard}
@@ -528,7 +431,7 @@ Le pouvoir de Nisaba : il se pose sur une carte verte adverse.
 
 </Summary>
 
-Le jeton matérialise le pouvoir de la Divinité Nisaba (voir « Cartes Divinité »).
+Le jeton matérialise le pouvoir de la Divinité <Symbol id="nisaba" /> Nisaba.
 
 <Figure src={snakeToken} alt="Le jeton Serpent, vert, orné d’un cobra." />
 
@@ -546,15 +449,18 @@ Le pouvoir de Minerve : posé sur la Piste Militaire, il arrête le pion Conflit
 
 </Summary>
 
-Le pion matérialise le pouvoir de la Divinité Minerve (voir « Cartes Divinité »).
-
-**Q : Est-ce qu’un joueur peut placer le jeton Minerve sur sa case Capitale ?**
-
-R : Oui, c’est une case de la Piste Militaire.
+Le pion matérialise le pouvoir de la Divinité <Symbol id="minerva" /> Minerve.
 
 <Figure
   src={minervaPawn}
   alt="Le pion Minerve, rouge, en forme de fronton de temple."
+/>
+
+L’exemple du Prétoire, dans la Fiche <Symbol id="minerva" /> Minerve, en image :
+
+<Figure
+  src={minervaExample}
+  alt="Le Prétoire, ses 3 Boucliers entourés. Sur la Piste Militaire, le pion Conflit avance de 2 cases et le troisième pas, vers le pion Minerve, est barré ; en dessous, le pion Conflit arrêté juste avant cette case et le pion Minerve défaussé."
 />
 
 </Block>
@@ -582,7 +488,7 @@ Le trésor, c’est-à-dire les pièces accumulées, rapporte des points de vict
 <Block id="age-cards" title="Cartes Âge et Guilde" page={5}>
 <Summary>
 
-Toutes les cartes Âge et Guilde sont des Bâtiments, de 7 couleurs : marron et gris (ressources), bleu (points), vert (science), jaune (commerce), rouge (militaire), violet (Guildes). L’Âge III n’a ni marron ni gris, mais les Guildes.
+Toutes les cartes Âge et Guilde sont des Bâtiments, de 7 couleurs : marron et gris (ressources), bleu (<Symbol id="victory-points" /> points), vert (science), jaune (commerce), rouge (<Symbol id="shield" /> militaire), violet (Guildes). L’Âge III n’a ni marron ni gris, mais les Guildes.
 
 <Figure
   src={ageCard}
@@ -595,12 +501,12 @@ Toutes les cartes Âge et Guilde représentent des Bâtiments. Une carte Bâtime
 
 Il y a 7 types de Bâtiments, reconnaissables à la couleur de leur bord :
 
-- **Matières premières (cartes marron)** : elles produisent des ressources (Bois, Pierre, Argile).
-- **Produits manufacturés (cartes grises)** : elles produisent des ressources (Papyrus, Verre).
-- **Bâtiments civils (cartes bleues)** : ils rapportent des points de victoire.
-- **Bâtiments scientifiques (cartes vertes)** : ils font marquer des points de victoire et octroient un symbole scientifique (Sphère armillaire, Roue, Cadran solaire, Pilon et mortier, Fil à plomb ou Plume).
+- **Matières premières (cartes marron)** : elles produisent des ressources (<Symbol id="wood" /> Bois, <Symbol id="stone" /> Pierre, <Symbol id="clay" /> Argile).
+- **Produits manufacturés (cartes grises)** : elles produisent des ressources (<Symbol id="papyrus" /> Papyrus, <Symbol id="glass" /> Verre).
+- **Bâtiments civils (cartes bleues)** : ils rapportent des <Symbol id="victory-points" /> points de victoire.
+- **Bâtiments scientifiques (cartes vertes)** : ils font marquer des points de victoire et octroient un symbole scientifique (<Symbol id="armillary-sphere" /> Sphère armillaire, <Symbol id="wheel" /> Roue, <Symbol id="sundial" /> Cadran solaire, <Symbol id="mortar-and-pestle" /> Pilon et mortier, <Symbol id="plumb-line" /> Fil à plomb ou <Symbol id="quill" /> Plume).
 - **Bâtiments commerciaux (cartes jaunes)** : ils rapportent des pièces, produisent des ressources, modifient les règles de commerce et rapportent parfois des points de victoire.
-- **Bâtiments militaires (cartes rouges)** : ils augmentent votre puissance militaire (Boucliers).
+- **Bâtiments militaires (cartes rouges)** : ils augmentent votre puissance militaire (<Symbol id="shield" /> Boucliers).
 - **Guildes (cartes violettes)** : elles font marquer des points selon des critères particuliers.
 
 _Note : le paquet d’Âge III ne contient aucune matière première (cartes marron) ni aucun produit manufacturé (cartes grises), mais il contient les cartes Guilde (cartes violettes)._
@@ -664,5 +570,107 @@ _Exemple : construire le Haras demande 1 Argile et 1 Bois **ou** la possession d
   src={haras}
   alt="La carte Haras, zone de coût entourée : 1 Argile et 1 Bois et, en dessous, le symbole Fer à cheval de l’Écurie."
 />
+
+</Block>
+
+<Block id="card-list" title="Liste des cartes" page={18}>
+<Summary>
+
+23 cartes Âge I, 23 cartes Âge II, 20 cartes Âge III et 7 Guildes. 17 cartes des Âges I et II portent un symbole de chaînage : chacune rend gratuite une carte d’un Âge suivant. Le coût, l’effet et le chaînage de chaque carte sont dans les Règles complètes.
+
+</Summary>
+
+### Âge I
+
+| Carte           | Coût                    | Effet                                                        | Chaînage                                     |
+| --------------- | ----------------------- | ------------------------------------------------------------ | -------------------------------------------- |
+| Chantier        | Gratuit                 | <Symbol id="wood" />                                         | —                                            |
+| Exploitation    | 1 <Symbol id="coin" />  | <Symbol id="wood" />                                         | —                                            |
+| Bassin argileux | Gratuit                 | <Symbol id="clay" />                                         | —                                            |
+| Cavité          | 1 <Symbol id="coin" />  | <Symbol id="clay" />                                         | —                                            |
+| Gisement        | Gratuit                 | <Symbol id="stone" />                                        | —                                            |
+| Mine            | 1 <Symbol id="coin" />  | <Symbol id="stone" />                                        | —                                            |
+| Verrerie        | 1 <Symbol id="coin" />  | <Symbol id="glass" />                                        | —                                            |
+| Presse          | 1 <Symbol id="coin" />  | <Symbol id="papyrus" />                                      | —                                            |
+| Tour de garde   | Gratuit                 | <Symbol id="shield" />                                       | —                                            |
+| Atelier         | <Symbol id="papyrus" /> | <Symbol id="plumb-line" />, 1 <Symbol id="victory-points" /> | —                                            |
+| Apothicaire     | <Symbol id="glass" />   | <Symbol id="wheel" />, 1 <Symbol id="victory-points" />      | —                                            |
+| Dépôt de pierre | 3 <Symbol id="coin" />  | Achat de <Symbol id="stone" /> à 1 pièce l’unité             | —                                            |
+| Dépôt d’argile  | 3 <Symbol id="coin" />  | Achat de <Symbol id="clay" /> à 1 pièce l’unité              | —                                            |
+| Dépôt de bois   | 3 <Symbol id="coin" />  | Achat de <Symbol id="wood" /> à 1 pièce l’unité              | —                                            |
+| Écuries         | <Symbol id="wood" />    | <Symbol id="shield" />                                       | Donne <Symbol id="horseshoe" /> Fer à cheval |
+| Caserne         | <Symbol id="clay" />    | <Symbol id="shield" />                                       | Donne <Symbol id="sword" /> Épée             |
+| Palissade       | 2 <Symbol id="coin" />  | <Symbol id="shield" />                                       | Donne <Symbol id="tower" /> Tour             |
+| Scriptorium     | 2 <Symbol id="coin" />  | <Symbol id="quill" />                                        | Donne <Symbol id="book" /> Livre             |
+| Officine        | 2 <Symbol id="coin" />  | <Symbol id="mortar-and-pestle" />                            | Donne <Symbol id="gear" /> Engrenage         |
+| Théâtre         | Gratuit                 | 3 <Symbol id="victory-points" />                             | Donne <Symbol id="mask" /> Masque            |
+| Autel           | Gratuit                 | 3 <Symbol id="victory-points" />                             | Donne <Symbol id="moon" /> Lune              |
+| Bains           | <Symbol id="stone" />   | 3 <Symbol id="victory-points" />                             | Donne <Symbol id="drop" /> Goutte            |
+| Taverne         | Gratuit                 | 4 <Symbol id="coin" />                                       | Donne <Symbol id="amphora" /> Amphore        |
+
+### Âge II
+
+| Carte         | Coût                                                                 | Effet                                                                       | Chaînage                                                                         |
+| ------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Scierie       | 2 <Symbol id="coin" />                                               | <Symbol id="wood" /> <Symbol id="wood" />                                   | —                                                                                |
+| Briqueterie   | 2 <Symbol id="coin" />                                               | <Symbol id="clay" /> <Symbol id="clay" />                                   | —                                                                                |
+| Carrière      | 2 <Symbol id="coin" />                                               | <Symbol id="stone" /> <Symbol id="stone" />                                 | —                                                                                |
+| Soufflerie    | Gratuit                                                              | <Symbol id="glass" />                                                       | —                                                                                |
+| Séchoir       | Gratuit                                                              | <Symbol id="papyrus" />                                                     | —                                                                                |
+| Muraille      | <Symbol id="stone" /> <Symbol id="stone" />                          | <Symbol id="shield" /> <Symbol id="shield" />                               | —                                                                                |
+| Forum         | 3 <Symbol id="coin" /> <Symbol id="clay" />                          | <Symbol id="manufactured-good-choice" />                                    | —                                                                                |
+| Caravansérail | 2 <Symbol id="coin" /> <Symbol id="glass" /> <Symbol id="papyrus" /> | <Symbol id="raw-material-choice" />                                         | —                                                                                |
+| Douanes       | 4 <Symbol id="coin" />                                               | Achat de <Symbol id="papyrus" /> et <Symbol id="glass" /> à 1 pièce l’unité | —                                                                                |
+| Tribunal      | <Symbol id="wood" /> <Symbol id="wood" /> <Symbol id="glass" />      | 5 <Symbol id="victory-points" />                                            | —                                                                                |
+| Haras         | <Symbol id="clay" /> <Symbol id="wood" />                            | <Symbol id="shield" />                                                      | Gratuite avec <Symbol id="horseshoe" /> Fer à cheval                             |
+| Baraquements  | 3 <Symbol id="coin" />                                               | <Symbol id="shield" />                                                      | Gratuite avec <Symbol id="sword" /> Épée                                         |
+| Champ de tir  | <Symbol id="stone" /> <Symbol id="wood" /> <Symbol id="papyrus" />   | <Symbol id="shield" /> <Symbol id="shield" />                               | Donne <Symbol id="target" /> Cible                                               |
+| Place d’armes | <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="glass" />      | <Symbol id="shield" /> <Symbol id="shield" />                               | Donne <Symbol id="helmet" /> Casque                                              |
+| Bibliothèque  | <Symbol id="stone" /> <Symbol id="wood" /> <Symbol id="glass" />     | <Symbol id="quill" />, 2 <Symbol id="victory-points" />                     | Gratuite avec <Symbol id="book" /> Livre                                         |
+| Dispensaire   | <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="stone" />      | <Symbol id="mortar-and-pestle" />, 2 <Symbol id="victory-points" />         | Gratuite avec <Symbol id="gear" /> Engrenage                                     |
+| École         | <Symbol id="wood" /> <Symbol id="papyrus" /> <Symbol id="papyrus" /> | <Symbol id="wheel" />, 1 <Symbol id="victory-points" />                     | Donne <Symbol id="lyre" /> Lyre                                                  |
+| Laboratoire   | <Symbol id="wood" /> <Symbol id="glass" /> <Symbol id="glass" />     | <Symbol id="plumb-line" />, 1 <Symbol id="victory-points" />                | Donne <Symbol id="lamp" /> Lampe                                                 |
+| Statue        | <Symbol id="clay" /> <Symbol id="clay" />                            | 4 <Symbol id="victory-points" />                                            | Donne <Symbol id="column" /> Colonne · Gratuite avec <Symbol id="mask" /> Masque |
+| Temple        | <Symbol id="wood" /> <Symbol id="papyrus" />                         | 4 <Symbol id="victory-points" />                                            | Donne <Symbol id="sun" /> Soleil · Gratuite avec <Symbol id="moon" /> Lune       |
+| Aqueduc       | <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="stone" />    | 5 <Symbol id="victory-points" />                                            | Gratuite avec <Symbol id="drop" /> Goutte                                        |
+| Rostres       | <Symbol id="stone" /> <Symbol id="wood" />                           | 4 <Symbol id="victory-points" />                                            | Donne <Symbol id="temple" /> Temple                                              |
+| Brasserie     | Gratuit                                                              | 6 <Symbol id="coin" />                                                      | Donne <Symbol id="barrel" /> Tonneau                                             |
+
+### Âge III
+
+| Carte               | Coût                                                                                                        | Effet                                                                                            | Chaînage                                      |
+| ------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------- |
+| Arsenal             | <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="wood" /> <Symbol id="wood" />    | <Symbol id="shield" /> <Symbol id="shield" /> <Symbol id="shield" />                             | —                                             |
+| Prétoire            | 8 <Symbol id="coin" />                                                                                      | <Symbol id="shield" /> <Symbol id="shield" /> <Symbol id="shield" />                             | —                                             |
+| Académie            | <Symbol id="stone" /> <Symbol id="wood" /> <Symbol id="glass" /> <Symbol id="glass" />                      | <Symbol id="sundial" />, 3 <Symbol id="victory-points" />                                        | —                                             |
+| Étude               | <Symbol id="wood" /> <Symbol id="wood" /> <Symbol id="glass" /> <Symbol id="papyrus" />                     | <Symbol id="sundial" />, 3 <Symbol id="victory-points" />                                        | —                                             |
+| Chambre de commerce | <Symbol id="papyrus" /> <Symbol id="papyrus" />                                                             | <Symbol id="coins-per-grey-card" /> 3 pièces par carte grise, 3 <Symbol id="victory-points" />   | —                                             |
+| Port                | <Symbol id="wood" /> <Symbol id="glass" /> <Symbol id="papyrus" />                                          | <Symbol id="coins-per-brown-card" /> 2 pièces par carte marron, 3 <Symbol id="victory-points" /> | —                                             |
+| Armurerie           | <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="glass" />                                           | <Symbol id="coins-per-red-card" /> 1 pièce par carte rouge, 3 <Symbol id="victory-points" />     | —                                             |
+| Palace              | <Symbol id="clay" /> <Symbol id="stone" /> <Symbol id="wood" /> <Symbol id="glass" /> <Symbol id="glass" /> | 7 <Symbol id="victory-points" />                                                                 | —                                             |
+| Hôtel de ville      | <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="wood" /> <Symbol id="wood" /> | 7 <Symbol id="victory-points" />                                                                 | —                                             |
+| Obélisque           | <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="glass" />                                           | 5 <Symbol id="victory-points" />                                                                 | —                                             |
+| Fortifications      | <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="clay" /> <Symbol id="papyrus" />                    | <Symbol id="shield" /> <Symbol id="shield" />                                                    | Gratuite avec <Symbol id="tower" /> Tour      |
+| Atelier de siège    | <Symbol id="wood" /> <Symbol id="wood" /> <Symbol id="wood" /> <Symbol id="glass" />                        | <Symbol id="shield" /> <Symbol id="shield" />                                                    | Gratuite avec <Symbol id="target" /> Cible    |
+| Cirque              | <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="stone" /> <Symbol id="stone" />                       | <Symbol id="shield" /> <Symbol id="shield" />                                                    | Gratuite avec <Symbol id="helmet" /> Casque   |
+| Université          | <Symbol id="clay" /> <Symbol id="glass" /> <Symbol id="papyrus" />                                          | <Symbol id="armillary-sphere" />, 2 <Symbol id="victory-points" />                               | Gratuite avec <Symbol id="lyre" /> Lyre       |
+| Observatoire        | <Symbol id="stone" /> <Symbol id="papyrus" /> <Symbol id="papyrus" />                                       | <Symbol id="armillary-sphere" />, 2 <Symbol id="victory-points" />                               | Gratuite avec <Symbol id="lamp" /> Lampe      |
+| Jardins             | <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="wood" /> <Symbol id="wood" />                         | 6 <Symbol id="victory-points" />                                                                 | Gratuite avec <Symbol id="column" /> Colonne  |
+| Panthéon            | <Symbol id="clay" /> <Symbol id="wood" /> <Symbol id="papyrus" /> <Symbol id="papyrus" />                   | 6 <Symbol id="victory-points" />                                                                 | Gratuite avec <Symbol id="sun" /> Soleil      |
+| Sénat               | <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="stone" /> <Symbol id="papyrus" />                     | 5 <Symbol id="victory-points" />                                                                 | Gratuite avec <Symbol id="temple" /> Temple   |
+| Phare               | <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="glass" />                                             | <Symbol id="coins-per-yellow-card" /> 1 pièce par carte jaune, 3 <Symbol id="victory-points" />  | Gratuite avec <Symbol id="amphora" /> Amphore |
+| Arène               | <Symbol id="clay" /> <Symbol id="stone" /> <Symbol id="wood" />                                             | <Symbol id="coins-per-wonder" /> 2 pièces par Merveille, 3 <Symbol id="victory-points" />        | Gratuite avec <Symbol id="barrel" /> Tonneau  |
+
+### Guildes
+
+| Carte                    | Coût                                                                                                        | Effet                                                                                                                                | Chaînage |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------- |
+| Guilde des commerçants   | <Symbol id="clay" /> <Symbol id="wood" /> <Symbol id="glass" /> <Symbol id="papyrus" />                     | <Symbol id="merchants-guild" /> 1 pièce et 1 <Symbol id="victory-points" /> par carte jaune dans la cité qui en a le plus            | —        |
+| Guilde des armateurs     | <Symbol id="clay" /> <Symbol id="stone" /> <Symbol id="glass" /> <Symbol id="papyrus" />                    | <Symbol id="shipowners-guild" /> 1 pièce et 1 <Symbol id="victory-points" /> par carte marron et grise dans la cité qui en a le plus | —        |
+| Guilde des bâtisseurs    | <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="clay" /> <Symbol id="wood" /> <Symbol id="glass" /> | <Symbol id="builders-guild" /> 2 <Symbol id="victory-points" /> par Merveille construite dans la cité qui en a le plus               | —        |
+| Guilde des magistrats    | <Symbol id="wood" /> <Symbol id="wood" /> <Symbol id="clay" /> <Symbol id="papyrus" />                      | <Symbol id="magistrates-guild" /> 1 pièce et 1 <Symbol id="victory-points" /> par carte bleue dans la cité qui en a le plus          | —        |
+| Guilde des scientifiques | <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="wood" /> <Symbol id="wood" />                         | <Symbol id="scientists-guild" /> 1 pièce et 1 <Symbol id="victory-points" /> par carte verte dans la cité qui en a le plus           | —        |
+| Guilde des usuriers      | <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="wood" /> <Symbol id="wood" />                       | <Symbol id="moneylenders-guild" /> 1 <Symbol id="victory-points" /> par lot de 3 pièces dans la cité la plus riche                   | —        |
+| Guilde des tacticiens    | <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="clay" /> <Symbol id="papyrus" />                    | <Symbol id="tacticians-guild" /> 1 pièce et 1 <Symbol id="victory-points" /> par carte rouge dans la cité qui en a le plus           | —        |
 
 </Block>

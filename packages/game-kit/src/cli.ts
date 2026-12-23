@@ -10,12 +10,15 @@ import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs"
 
 import type { Game } from "./index.ts"
 import {
+  blockIds,
   checkCover,
   checkDuplicateIds,
   checkReference,
   checkRulebooks,
   checkSection,
+  checkVideos,
   formatIssue,
+  referenceIds,
   type EntryId,
   type Issue,
   type RulebookPages,
@@ -42,13 +45,16 @@ for await (const path of new Glob("assets/**/*").scan(root))
   assets.push(relative("assets", path))
 issues.push(...checkCover(game.cover, assets, manifest, label("game.ts")))
 
-const ids: EntryId[] = []
-for await (const path of new Glob("reference/*.yaml").scan(root)) {
-  const source = await readFile(join(root, path), "utf8")
-  const checked = checkReference(source, label(path), declared, assets)
-  issues.push(...checked.issues)
-  ids.push(...checked.ids)
-}
+// Read first: a `<Symbol>` may cite a Fiche of any category.
+const references: { file: string; source: string }[] = []
+for await (const path of new Glob("reference/*.yaml").scan(root))
+  references.push({
+    file: label(path),
+    source: await readFile(join(root, path), "utf8"),
+  })
+const ids: EntryId[] = references.flatMap(({ file, source }) =>
+  referenceIds(source, file)
+)
 issues.push(...checkDuplicateIds(ids))
 const entryIds = ids.map(({ id }) => id)
 
@@ -70,14 +76,24 @@ for (const rulebook of game.rulebooks) {
   await task.destroy()
 }
 
+for (const { file, source } of references)
+  issues.push(
+    ...checkReference(source, file, declared, assets, entryIds, rulebooks)
+  )
+
 let files = 0
+const sectionBlockIds: string[] = []
 for await (const path of new Glob("rules/**/*.mdx").scan(root)) {
   files++
   const source = await readFile(join(root, path), "utf8")
   issues.push(
     ...checkSection(source, label(path), declared, entryIds, rulebooks)
   )
+  sectionBlockIds.push(...blockIds(source))
 }
+issues.push(
+  ...checkVideos(game.videos, sectionBlockIds, manifest, label("game.ts"))
+)
 
 for (const issue of issues) console.error(formatIssue(issue))
 if (issues.length > 0) {
@@ -85,5 +101,5 @@ if (issues.length > 0) {
   process.exit(1)
 }
 console.log(
-  `Contenu cohérent (${files} Section(s), ${ids.length} Fiche(s), ${rulebooks.length} Livret(s)).`
+  `Contenu cohérent (${files} Section(s), ${ids.length} Fiche(s), ${rulebooks.length} Livret(s), ${game.videos.length} Vidéo(s)).`
 )

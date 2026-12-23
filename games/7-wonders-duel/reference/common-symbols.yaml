@@ -1,0 +1,46 @@
+- id: victory-points
+  image: victory-points.webp
+  name: Points de victoire
+  page: 15
+  summary: >-
+    La carte vous rapporte le nombre de points indiqué. Ils se comptent en fin
+    de partie, en cas de victoire civile.
+  details: |-
+    La carte rapporte le nombre de points de victoire indiqué.
+
+    Ces points se comptent en cas de victoire civile : si aucun joueur n'a remporté la victoire par suprématie avant la fin de l'Âge III, le joueur qui totalise le plus de points de victoire remporte la partie.
+- id: coin
+  image: coin.webp
+  name: Pièce
+  page: 15
+  summary: >-
+    La monnaie du jeu : vos pièces forment le trésor de votre cité. En fin de
+    partie, chaque lot complet de 3 pièces vous rapporte 1 point.
+  details: |-
+    La pièce est la monnaie du jeu. Elle permet de construire certains Bâtiments et d'acheter des ressources grâce au commerce. Un nombre sur la pièce donne le montant.
+
+    Les pièces accumulées forment le trésor de la cité. En fin de partie, lors du décompte de la victoire civile, chaque lot complet de 3 pièces rapporte 1 point de victoire.
+- id: shield
+  image: shield.webp
+  name: Bouclier
+  page: 15
+  summary: >-
+    Chaque bouclier avance immédiatement le pion Conflit d'une case vers la
+    capitale adverse.
+  details: |-
+    La carte rapporte le nombre de boucliers indiqué.
+
+    Chaque bouclier représenté sur les Bâtiments militaires (cartes rouges) ou les Merveilles permet à son propriétaire d'avancer immédiatement le pion Conflit d'une case dans la direction de la capitale adverse.
+- id: play-again
+  image: play-again.webp
+  name: Rejouer
+  page: 10
+  summary: >-
+    Vous rejouez immédiatement un tour, après avoir révélé les cartes devenues
+    accessibles. L'effet est perdu si l'Âge est terminé.
+  details: |-
+    Effet de certaines Merveilles : le joueur rejoue immédiatement un tour.
+
+    Il commence son nouveau tour après avoir révélé les cartes devenues accessibles.
+
+    Si un joueur bénéficie d'un effet « Rejouer » à la fin d'un Âge (lorsque la structure est vide), cet effet est perdu.
