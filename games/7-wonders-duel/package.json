@@ -19,6 +19,7 @@
   },
   "devDependencies": {
     "@types/mdx": "^2.0.14",
+    "@types/node": "^24",
     "@types/react": "^19.3.4",
     "typescript": "~6.0.2",
     "vitest": "^5.1.2"

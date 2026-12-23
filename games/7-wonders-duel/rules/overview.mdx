@@ -572,3 +572,105 @@ _Exemple : construire le Haras demande 1 Argile et 1 Bois **ou** la possession d
 />
 
 </Block>
+
+<Block id="card-list" title="Liste des cartes" page={18}>
+<Summary>
+
+23 cartes Âge I, 23 cartes Âge II, 20 cartes Âge III et 7 Guildes. 17 cartes des Âges I et II portent un symbole de chaînage : chacune rend gratuite une carte d’un Âge suivant. Le coût, l’effet et le chaînage de chaque carte sont dans les Règles complètes.
+
+</Summary>
+
+### Âge I
+
+| Carte           | Coût                    | Effet                                                        | Chaînage                                     |
+| --------------- | ----------------------- | ------------------------------------------------------------ | -------------------------------------------- |
+| Chantier        | Gratuit                 | <Symbol id="wood" />                                         | —                                            |
+| Exploitation    | 1 <Symbol id="coin" />  | <Symbol id="wood" />                                         | —                                            |
+| Bassin argileux | Gratuit                 | <Symbol id="clay" />                                         | —                                            |
+| Cavité          | 1 <Symbol id="coin" />  | <Symbol id="clay" />                                         | —                                            |
+| Gisement        | Gratuit                 | <Symbol id="stone" />                                        | —                                            |
+| Mine            | 1 <Symbol id="coin" />  | <Symbol id="stone" />                                        | —                                            |
+| Verrerie        | 1 <Symbol id="coin" />  | <Symbol id="glass" />                                        | —                                            |
+| Presse          | 1 <Symbol id="coin" />  | <Symbol id="papyrus" />                                      | —                                            |
+| Tour de garde   | Gratuit                 | <Symbol id="shield" />                                       | —                                            |
+| Atelier         | <Symbol id="papyrus" /> | <Symbol id="plumb-line" />, 1 <Symbol id="victory-points" /> | —                                            |
+| Apothicaire     | <Symbol id="glass" />   | <Symbol id="wheel" />, 1 <Symbol id="victory-points" />      | —                                            |
+| Dépôt de pierre | 3 <Symbol id="coin" />  | Achat de <Symbol id="stone" /> à 1 pièce l’unité             | —                                            |
+| Dépôt d’argile  | 3 <Symbol id="coin" />  | Achat de <Symbol id="clay" /> à 1 pièce l’unité              | —                                            |
+| Dépôt de bois   | 3 <Symbol id="coin" />  | Achat de <Symbol id="wood" /> à 1 pièce l’unité              | —                                            |
+| Écuries         | <Symbol id="wood" />    | <Symbol id="shield" />                                       | Donne <Symbol id="horseshoe" /> Fer à cheval |
+| Caserne         | <Symbol id="clay" />    | <Symbol id="shield" />                                       | Donne <Symbol id="sword" /> Épée             |
+| Palissade       | 2 <Symbol id="coin" />  | <Symbol id="shield" />                                       | Donne <Symbol id="tower" /> Tour             |
+| Scriptorium     | 2 <Symbol id="coin" />  | <Symbol id="quill" />                                        | Donne <Symbol id="book" /> Livre             |
+| Officine        | 2 <Symbol id="coin" />  | <Symbol id="mortar-and-pestle" />                            | Donne <Symbol id="gear" /> Engrenage         |
+| Théâtre         | Gratuit                 | 3 <Symbol id="victory-points" />                             | Donne <Symbol id="mask" /> Masque            |
+| Autel           | Gratuit                 | 3 <Symbol id="victory-points" />                             | Donne <Symbol id="moon" /> Lune              |
+| Bains           | <Symbol id="stone" />   | 3 <Symbol id="victory-points" />                             | Donne <Symbol id="drop" /> Goutte            |
+| Taverne         | Gratuit                 | 4 <Symbol id="coin" />                                       | Donne <Symbol id="amphora" /> Amphore        |
+
+### Âge II
+
+| Carte         | Coût                                                                 | Effet                                                                       | Chaînage                                                                         |
+| ------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Scierie       | 2 <Symbol id="coin" />                                               | <Symbol id="wood" /> <Symbol id="wood" />                                   | —                                                                                |
+| Briqueterie   | 2 <Symbol id="coin" />                                               | <Symbol id="clay" /> <Symbol id="clay" />                                   | —                                                                                |
+| Carrière      | 2 <Symbol id="coin" />                                               | <Symbol id="stone" /> <Symbol id="stone" />                                 | —                                                                                |
+| Soufflerie    | Gratuit                                                              | <Symbol id="glass" />                                                       | —                                                                                |
+| Séchoir       | Gratuit                                                              | <Symbol id="papyrus" />                                                     | —                                                                                |
+| Muraille      | <Symbol id="stone" /> <Symbol id="stone" />                          | <Symbol id="shield" /> <Symbol id="shield" />                               | —                                                                                |
+| Forum         | 3 <Symbol id="coin" /> <Symbol id="clay" />                          | <Symbol id="manufactured-good-choice" />                                    | —                                                                                |
+| Caravansérail | 2 <Symbol id="coin" /> <Symbol id="glass" /> <Symbol id="papyrus" /> | <Symbol id="raw-material-choice" />                                         | —                                                                                |
+| Douanes       | 4 <Symbol id="coin" />                                               | Achat de <Symbol id="papyrus" /> et <Symbol id="glass" /> à 1 pièce l’unité | —                                                                                |
+| Tribunal      | <Symbol id="wood" /> <Symbol id="wood" /> <Symbol id="glass" />      | 5 <Symbol id="victory-points" />                                            | —                                                                                |
+| Haras         | <Symbol id="clay" /> <Symbol id="wood" />                            | <Symbol id="shield" />                                                      | Gratuite avec <Symbol id="horseshoe" /> Fer à cheval                             |
+| Baraquements  | 3 <Symbol id="coin" />                                               | <Symbol id="shield" />                                                      | Gratuite avec <Symbol id="sword" /> Épée                                         |
+| Champ de tir  | <Symbol id="stone" /> <Symbol id="wood" /> <Symbol id="papyrus" />   | <Symbol id="shield" /> <Symbol id="shield" />                               | Donne <Symbol id="target" /> Cible                                               |
+| Place d’armes | <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="glass" />      | <Symbol id="shield" /> <Symbol id="shield" />                               | Donne <Symbol id="helmet" /> Casque                                              |
+| Bibliothèque  | <Symbol id="stone" /> <Symbol id="wood" /> <Symbol id="glass" />     | <Symbol id="quill" />, 2 <Symbol id="victory-points" />                     | Gratuite avec <Symbol id="book" /> Livre                                         |
+| Dispensaire   | <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="stone" />      | <Symbol id="mortar-and-pestle" />, 2 <Symbol id="victory-points" />         | Gratuite avec <Symbol id="gear" /> Engrenage                                     |
+| École         | <Symbol id="wood" /> <Symbol id="papyrus" /> <Symbol id="papyrus" /> | <Symbol id="wheel" />, 1 <Symbol id="victory-points" />                     | Donne <Symbol id="lyre" /> Lyre                                                  |
+| Laboratoire   | <Symbol id="wood" /> <Symbol id="glass" /> <Symbol id="glass" />     | <Symbol id="plumb-line" />, 1 <Symbol id="victory-points" />                | Donne <Symbol id="lamp" /> Lampe                                                 |
+| Statue        | <Symbol id="clay" /> <Symbol id="clay" />                            | 4 <Symbol id="victory-points" />                                            | Donne <Symbol id="column" /> Colonne · Gratuite avec <Symbol id="mask" /> Masque |
+| Temple        | <Symbol id="wood" /> <Symbol id="papyrus" />                         | 4 <Symbol id="victory-points" />                                            | Donne <Symbol id="sun" /> Soleil · Gratuite avec <Symbol id="moon" /> Lune       |
+| Aqueduc       | <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="stone" />    | 5 <Symbol id="victory-points" />                                            | Gratuite avec <Symbol id="drop" /> Goutte                                        |
+| Rostres       | <Symbol id="stone" /> <Symbol id="wood" />                           | 4 <Symbol id="victory-points" />                                            | Donne <Symbol id="temple" /> Temple                                              |
+| Brasserie     | Gratuit                                                              | 6 <Symbol id="coin" />                                                      | Donne <Symbol id="barrel" /> Tonneau                                             |
+
+### Âge III
+
+| Carte               | Coût                                                                                                        | Effet                                                                                            | Chaînage                                      |
+| ------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------- |
+| Arsenal             | <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="wood" /> <Symbol id="wood" />    | <Symbol id="shield" /> <Symbol id="shield" /> <Symbol id="shield" />                             | —                                             |
+| Prétoire            | 8 <Symbol id="coin" />                                                                                      | <Symbol id="shield" /> <Symbol id="shield" /> <Symbol id="shield" />                             | —                                             |
+| Académie            | <Symbol id="stone" /> <Symbol id="wood" /> <Symbol id="glass" /> <Symbol id="glass" />                      | <Symbol id="sundial" />, 3 <Symbol id="victory-points" />                                        | —                                             |
+| Étude               | <Symbol id="wood" /> <Symbol id="wood" /> <Symbol id="glass" /> <Symbol id="papyrus" />                     | <Symbol id="sundial" />, 3 <Symbol id="victory-points" />                                        | —                                             |
+| Chambre de commerce | <Symbol id="papyrus" /> <Symbol id="papyrus" />                                                             | <Symbol id="coins-per-grey-card" /> 3 pièces par carte grise, 3 <Symbol id="victory-points" />   | —                                             |
+| Port                | <Symbol id="wood" /> <Symbol id="glass" /> <Symbol id="papyrus" />                                          | <Symbol id="coins-per-brown-card" /> 2 pièces par carte marron, 3 <Symbol id="victory-points" /> | —                                             |
+| Armurerie           | <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="glass" />                                           | <Symbol id="coins-per-red-card" /> 1 pièce par carte rouge, 3 <Symbol id="victory-points" />     | —                                             |
+| Palace              | <Symbol id="clay" /> <Symbol id="stone" /> <Symbol id="wood" /> <Symbol id="glass" /> <Symbol id="glass" /> | 7 <Symbol id="victory-points" />                                                                 | —                                             |
+| Hôtel de ville      | <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="wood" /> <Symbol id="wood" /> | 7 <Symbol id="victory-points" />                                                                 | —                                             |
+| Obélisque           | <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="glass" />                                           | 5 <Symbol id="victory-points" />                                                                 | —                                             |
+| Fortifications      | <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="clay" /> <Symbol id="papyrus" />                    | <Symbol id="shield" /> <Symbol id="shield" />                                                    | Gratuite avec <Symbol id="tower" /> Tour      |
+| Atelier de siège    | <Symbol id="wood" /> <Symbol id="wood" /> <Symbol id="wood" /> <Symbol id="glass" />                        | <Symbol id="shield" /> <Symbol id="shield" />                                                    | Gratuite avec <Symbol id="target" /> Cible    |
+| Cirque              | <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="stone" /> <Symbol id="stone" />                       | <Symbol id="shield" /> <Symbol id="shield" />                                                    | Gratuite avec <Symbol id="helmet" /> Casque   |
+| Université          | <Symbol id="clay" /> <Symbol id="glass" /> <Symbol id="papyrus" />                                          | <Symbol id="armillary-sphere" />, 2 <Symbol id="victory-points" />                               | Gratuite avec <Symbol id="lyre" /> Lyre       |
+| Observatoire        | <Symbol id="stone" /> <Symbol id="papyrus" /> <Symbol id="papyrus" />                                       | <Symbol id="armillary-sphere" />, 2 <Symbol id="victory-points" />                               | Gratuite avec <Symbol id="lamp" /> Lampe      |
+| Jardins             | <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="wood" /> <Symbol id="wood" />                         | 6 <Symbol id="victory-points" />                                                                 | Gratuite avec <Symbol id="column" /> Colonne  |
+| Panthéon            | <Symbol id="clay" /> <Symbol id="wood" /> <Symbol id="papyrus" /> <Symbol id="papyrus" />                   | 6 <Symbol id="victory-points" />                                                                 | Gratuite avec <Symbol id="sun" /> Soleil      |
+| Sénat               | <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="stone" /> <Symbol id="papyrus" />                     | 5 <Symbol id="victory-points" />                                                                 | Gratuite avec <Symbol id="temple" /> Temple   |
+| Phare               | <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="glass" />                                             | <Symbol id="coins-per-yellow-card" /> 1 pièce par carte jaune, 3 <Symbol id="victory-points" />  | Gratuite avec <Symbol id="amphora" /> Amphore |
+| Arène               | <Symbol id="clay" /> <Symbol id="stone" /> <Symbol id="wood" />                                             | <Symbol id="coins-per-wonder" /> 2 pièces par Merveille, 3 <Symbol id="victory-points" />        | Gratuite avec <Symbol id="barrel" /> Tonneau  |
+
+### Guildes
+
+| Carte                    | Coût                                                                                                        | Effet                                                                                                                                | Chaînage |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------- |
+| Guilde des commerçants   | <Symbol id="clay" /> <Symbol id="wood" /> <Symbol id="glass" /> <Symbol id="papyrus" />                     | <Symbol id="merchants-guild" /> 1 pièce et 1 <Symbol id="victory-points" /> par carte jaune dans la cité qui en a le plus            | —        |
+| Guilde des armateurs     | <Symbol id="clay" /> <Symbol id="stone" /> <Symbol id="glass" /> <Symbol id="papyrus" />                    | <Symbol id="shipowners-guild" /> 1 pièce et 1 <Symbol id="victory-points" /> par carte marron et grise dans la cité qui en a le plus | —        |
+| Guilde des bâtisseurs    | <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="clay" /> <Symbol id="wood" /> <Symbol id="glass" /> | <Symbol id="builders-guild" /> 2 <Symbol id="victory-points" /> par Merveille construite dans la cité qui en a le plus               | —        |
+| Guilde des magistrats    | <Symbol id="wood" /> <Symbol id="wood" /> <Symbol id="clay" /> <Symbol id="papyrus" />                      | <Symbol id="magistrates-guild" /> 1 pièce et 1 <Symbol id="victory-points" /> par carte bleue dans la cité qui en a le plus          | —        |
+| Guilde des scientifiques | <Symbol id="clay" /> <Symbol id="clay" /> <Symbol id="wood" /> <Symbol id="wood" />                         | <Symbol id="scientists-guild" /> 1 pièce et 1 <Symbol id="victory-points" /> par carte verte dans la cité qui en a le plus           | —        |
+| Guilde des usuriers      | <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="wood" /> <Symbol id="wood" />                       | <Symbol id="moneylenders-guild" /> 1 <Symbol id="victory-points" /> par lot de 3 pièces dans la cité la plus riche                   | —        |
+| Guilde des tacticiens    | <Symbol id="stone" /> <Symbol id="stone" /> <Symbol id="clay" /> <Symbol id="papyrus" />                    | <Symbol id="tacticians-guild" /> 1 pièce et 1 <Symbol id="victory-points" /> par carte rouge dans la cité qui en a le plus           | —        |
+
+</Block>
