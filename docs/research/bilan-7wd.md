@@ -58,7 +58,7 @@ Agora, pour mémoire (#52) : Complots, Sénateurs, Décrets, 2 Merveilles, 2 jet
 - **Un recadrage peut couper un pictogramme.** Certains sont déjà coupés dans le PDF. Regarder chaque visuel agrandi avant de pousser : #46 a demandé deux corrections pour cela.
 - **Un tableau se mesure à trois largeurs.** Tester 320, 390 et 1280 px : sur grand écran, la colonne d'un Bloc ne fait que 512 px (#50).
 - **Une Synthèse trop courte peut changer la règle.** « Produit à chaque tour… et vous rejouez » laissait croire qu'on rejoue à chaque tour (#48).
-- **Une Fiche de base peut devenir fausse avec une Extension.** Relire les Fiches de base concernées en ajoutant une Extension (voir la Balance, plus bas).
+- **Une Fiche de base peut devenir fausse avec une Extension.** Relire les Fiches de base concernées en ajoutant une Extension (la Fiche Balance ne citait que le jeton Loi, alors qu'avec Pantheon Ishtar donne aussi ce symbole).
 - **Les issues de contenu d'un même Jeu se gênent.** Elles modifient toutes `game.ts` et `COVERAGE.md`. Lancées en parallèle, trois ont fini en conflit, et chaque conflit coûte un round complet : les enchaîner par « blocked by ».
 - **`page` est l'index du PDF**, pas le numéro imprimé.
 - **Une issue trop grosse est tronquée.** Une issue de contenu couvre au plus une Section, une Extension par type de contenu, ou une à deux familles de Fiches.
@@ -82,7 +82,6 @@ Agora, pour mémoire (#52) : Complots, Sénateurs, Décrets, 2 Merveilles, 2 jet
 
 Relevé par les revues, sans bloquer la clôture. À traiter dans des issues à part.
 
-- Fiche Balance : elle attribue le symbole au seul jeton Loi, alors qu'Ishtar le donne aussi avec Pantheon. Elle rappelle aussi la règle des paires, sans objet avec le seul jeu de base.
 - `minerva-example.webp` est coupée en bas.
 - Liste des cartes, sur téléphone : le nom de la carte sort de l'écran quand on défile jusqu'au chaînage.
 - `<Symbol>` : un lecteur d'écran annonce le nom deux fois, et le pictogramme peut rester seul en fin de ligne.
