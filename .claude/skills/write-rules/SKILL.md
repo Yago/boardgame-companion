@@ -1,0 +1,141 @@
+---
+name: write-rules
+description: Write a Game's Sections in MDX, the Full rules first, then the Summary once the user has validated them. Use after write-reference, to add the Blocks of a Section, an Expansion or a Variant, or to write the Summary of validated Full rules.
+---
+
+# Write the rules
+
+First read "Phase contract" in `.claude/skills/add-game/SKILL.md`.
+
+- **Scope**: the Blocks of the whole Game, of one Expansion or of one Variant.
+  One Section per batch, or one Expansion.
+- **Input**: the transcription in `games/<slug>/rulebooks/`, the rows of
+  `games/<slug>/COVERAGE.md` (otherwise: `extract-rulebook`), and the reference
+  entries of the scope (otherwise: `write-reference`).
+- **Output**: the Blocks in `games/<slug>/rules/<section>.mdx`, their visuals,
+  `COVERAGE.md` up to date, with the dated validation.
+
+The work has two parts with a human stop between them. Part 2 starts from a
+validation dated in `COVERAGE.md`, never from an unvalidated text.
+
+## Part 1: the Full rules
+
+### 1. Write the Section
+
+Follow the Rulebook's order. `games/7-wonders-duel/rules/turn.mdx` is an example
+of the form.
+
+- **Everything is there**: each rule, precision and example of the assigned
+  pages is in a Block, or in a reference entry for the effects of a named
+  element. The Block then points to the entries.
+- **No `<Summary>` yet**, and no placeholder in its place: a provisional text
+  turns the check green and could be published.
+- **`page`** is the page index in the PDF, not the printed number.
+- **`<Symbol>`** goes where the Rulebook prints a pictogram, with the name still
+  written in the sentence.
+- **Visuals are part of the writing**: each diagram, setup or illustrated
+  example that carries a rule gets its `<Figure>` in the same batch, made with
+  "Visuals" in `.claude/skills/write-reference/SKILL.md`. Mood illustrations
+  stay out.
+- **The card list** is one Block with tables, written once all the entries
+  exist, since its effects are `<Symbol>`s.
+- **A Section of the Game's own** is declared in `game.ts` with its first Block.
+- For a Rulebook in another language, translate as ADR 0010 says.
+
+An Expansion or a Variant also follows "Expansions and Variants" below.
+
+### 2. Compare
+
+Go through the transcription sentence by sentence and find each one in the Blocks
+or the entries: same numbers, conditions, exceptions and order. Compare tables
+and pictograms with the page image too, card by card.
+
+Done when every sentence of the assigned pages has its place, or is excluded
+with a reason in `COVERAGE.md`.
+
+### 3. Look at it in the app
+
+With the dev server (`CLAUDE.md`), open the Section with `?level=full` at 320,
+390 and 1280 px wide. At 1280 px a Block's column is still only 512 px. The page
+never scrolls sideways, a table's last column can be reached, and each visual is
+legible.
+
+### 4. Update the coverage and check
+
+In `COVERAGE.md`, replace each « Manque » you filled with the ids of the Blocks.
+
+Then run `bun run check` in `games/<slug>/`. **Expected red**: one
+`[block-levels]` error « il manque la Synthèse (<Summary>) » per new Block, and
+nothing else. `bun run build` runs the same check and fails for the same reason.
+Any other error is to be fixed now.
+
+### 5. Human stop: the Full rules
+
+Reached when every Section of the scope has been through steps 1 to 4.
+
+**Present**: the Sections to read, with their URL in `?level=full` (and the
+Expansion or Variant to turn on in the Partie window); the Rulebook pages each
+one covers; the ambiguities, with page and passage; the base entries the
+addition makes false; the expected red.
+
+**Wait for** an explicit approval of the Full rules, read against the Rulebook.
+Apply the corrections, repeat steps 2 to 4 on what changed, and present again.
+
+**Record it** in `COVERAGE.md`, under `## Validations`:
+
+```markdown
+- Règles complètes relues contre le Livret le AAAA-MM-JJ : <périmètre>.
+```
+
+## Part 2: the Summary
+
+### 6. Write the Summary
+
+Without a dated validation for the scope, go back to step 5. With it, write each
+Block's `<Summary>`, its first child, from the validated text and not from the
+PDF.
+
+- Keep what players look up at the table: the sequence, the numbers, the
+  exceptions, the scoring. A Summary that says an element exists but not what it
+  is for has missed the point.
+- Shortening must not change the rule. Reread each Summary alone, as someone who
+  has forgotten the game: would they play it as the Full rules say? "Every
+  turn", "once" and "if" are the words whose loss changes a rule.
+- The Full rules stay as validated.
+
+### 7. Check
+
+- `bun run check` in `games/<slug>/` and `bun run build` from the repo root are
+  green.
+- `bun run test` is green, except, for a new Game, the reds that
+  `.claude/skills/source-game/SKILL.md` lists under "Expected red" and that
+  still apply.
+- The Summary level is legible at the three widths of step 3.
+
+The phase is finished when no row of the scope is marked « Manque » and every
+Block of the scope has its two levels.
+
+## Expansions and Variants
+
+- Their rules are Blocks of their own, with `expansion` or `variant`, placed
+  right after the base Block they change. The text of the base Block stays as it
+  is.
+- When an Expansion contradicts a base visual, hide that `<Figure>` with
+  `hiddenWith` and put the Expansion's visual in its Block. A visual that is
+  only incomplete stays. `hiddenWith` takes Expansion ids only: report a base
+  visual that a Variant contradicts.
+- Reread the base reference entries the addition touches. Report to the user
+  those it makes false, with the sentence at fault.
+
+`game-kit` has two limits for Variants. Check first whether it still does: a
+`rulebook` prop on `BlockProps` in `packages/game-kit/src/index.ts`, a `variant`
+field in `packages/game-kit/src/reference.ts`. If one is lifted, use it.
+
+- **A Block's `page` always points to the base Rulebook, or to its
+  Expansion's.** When a Variant has a Rulebook of its own, its Blocks have no
+  `page`: no link is better than a link to the wrong page.
+- **A reference entry has no `variant`**: it shows even when the Variant is off.
+  Its text names the Variant, and `rulebook` its Rulebook, as in
+  `write-reference`.
+
+Tell the user which limits the content met.
