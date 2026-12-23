@@ -67,6 +67,14 @@ describe("<EntryCard> « p. N »", () => {
     )
   })
 
+  it("links the page of a Fiche to the Rulebook it names", async () => {
+    const html = await renderEntry("other-rulebook")
+    expect(html).toContain('aria-label="Livret, page 1"')
+    expect(html).toContain(
+      'href="/7-wonders-duel/rulebooks/helpsheet?page=1">p. 1</a>'
+    )
+  })
+
   it("keeps the Règles complètes in its link", async () => {
     const html = await renderEntry("tall", "full")
     expect(html).toContain(
