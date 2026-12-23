@@ -17,6 +17,7 @@ Décidé avec l'utilisateur le 2026-12-14.
 
 **Éditions visées**
 - **7 Wonders Duel** : base + Pantheon + Agora. Promos exclues. Livrets FR officiels en texte (rprod.com).
+  - **Précisé le 2026-12-23** (issue #54) : exception pour la Merveille promo « La Messe d'Essen », possédée. Elle a sa Fiche et son Livret, sans Extension à activer. Les autres promos restent exclues.
 - **Gwent** : « GWENT : Le Jeu de Cartes Légendaire », édition Gigamic / No Loading Games.
   - Aucune Extension. Les modes de jeu sont des **Variantes** (nouveau terme dans CONTEXT.md).
   - Livret fourni par l'utilisateur : https://lodysseedescoccinelles.com/wp-content/uploads/2025/10/Gwent-rulebookQwent-gameModes.pdf. Ce site bloquait les téléchargements automatisés (o2switch « badbots », 403).

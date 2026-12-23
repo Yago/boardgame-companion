@@ -141,3 +141,21 @@
     Le joueur rejoue immédiatement un tour.
 
     Cette Merveille rapporte 3 points de victoire.
+- id: messe-essen
+  image: messe-essen.webp
+  name: La Messe d'Essen
+  page: 1
+  rulebook: messe-essen
+  summary: >-
+    Carte promo. Construisez gratuitement une carte de la dernière ligne de la
+    structure, même si elle n'est pas encore accessible. 2 points de victoire.
+  details: |-
+    Carte promo.
+
+    La Messe d'Essen est une merveille exclusive et limitée qui s'ajoute aux 12 Merveilles du jeu 7 Wonders DUEL.
+
+    Le joueur construit gratuitement une carte de la dernière ligne de la structure, même si elle n'est pas encore accessible.
+
+    _«Vous avez accès à un bâtiment en avant-première mondiale.»_
+
+    Cette Merveille rapporte 2 points de victoire.

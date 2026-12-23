@@ -12,20 +12,20 @@
 
 Référence : https://github.com/Yago/7-wonders-duel-guide. Hors Agora, traitée par #52.
 
-| Ancienne app                                          | Aujourd'hui                                       | État                                      |
-| ----------------------------------------------------- | ------------------------------------------------- | ----------------------------------------- |
-| Mise en place, Âges I à III                           | Section Mise en place, structure dans Tour de jeu | ✅                                        |
-| Construire un bâtiment, une Merveille, défausser      | Section Tour de jeu                               | ✅                                        |
-| Grand Temple, Panthéon, jetons Mythologie et Offrande | Blocs Pantheon                                    | ✅                                        |
-| Victoires civile, militaire, scientifique             | Section Fin & décompte                            | ✅                                        |
-| Symboles des bâtiments (12)                           | 5 Fiches Ressources                               | ⏳ #46                                    |
-| Jetons Progrès : base (10), Pantheon (3)              | Pantheon seulement, dans un Bloc                  | ⏳ #47, #49                               |
-| Guildes (7)                                           | –                                                 | ⏳ #47                                    |
-| Merveilles : base (12), Pantheon (2)                  | Pantheon seulement, dans un Bloc                  | ⏳ #48, #49                               |
-| Merveille promo « Messe » (Essen)                     | –                                                 | ❓ Absente des trois Livrets : à trancher |
-| Dieux et Porte (16)                                   | Blocs Pantheon                                    | ⏳ Fiches : #49                           |
-| Compteur de points                                    | Outil Points                                      | ✅                                        |
-| Compteur de coûts                                     | Outil Coûts                                       | ✅                                        |
+| Ancienne app                                          | Aujourd'hui                                       | État            |
+| ----------------------------------------------------- | ------------------------------------------------- | --------------- |
+| Mise en place, Âges I à III                           | Section Mise en place, structure dans Tour de jeu | ✅              |
+| Construire un bâtiment, une Merveille, défausser      | Section Tour de jeu                               | ✅              |
+| Grand Temple, Panthéon, jetons Mythologie et Offrande | Blocs Pantheon                                    | ✅              |
+| Victoires civile, militaire, scientifique             | Section Fin & décompte                            | ✅              |
+| Symboles des bâtiments (12)                           | 5 Fiches Ressources                               | ⏳ #46          |
+| Jetons Progrès : base (10), Pantheon (3)              | Pantheon seulement, dans un Bloc                  | ⏳ #47, #49     |
+| Guildes (7)                                           | –                                                 | ⏳ #47          |
+| Merveilles : base (12), Pantheon (2)                  | Pantheon seulement, dans un Bloc                  | ⏳ #48, #49     |
+| Merveille promo « Messe » (Essen)                     | Fiche `messe-essen`, avec son propre Livret       | ✅              |
+| Dieux et Porte (16)                                   | Blocs Pantheon                                    | ⏳ Fiches : #49 |
+| Compteur de points                                    | Outil Points                                      | ✅              |
+| Compteur de coûts                                     | Outil Coûts                                       | ✅              |
 
 Agora, pour mémoire (#52) : Complots, Sénateurs, Décrets, 2 Merveilles, 2 jetons Progrès, suprématie politique et trois pages de tour de jeu.
 

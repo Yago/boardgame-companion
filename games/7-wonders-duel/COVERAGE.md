@@ -59,3 +59,11 @@ Les effets des p. 11 à 15 passent des Blocs aux Fiches avec #49.
 ## Aide de jeu (`helpsheet.pdf`)
 
 Exclue : ses 2 pages résument le Livret de base, qui fait foi.
+
+## Merveille promo La Messe d'Essen (`messe-essen.pdf`)
+
+| Page | Contenu              | Couverture                                 |
+| ---- | -------------------- | ------------------------------------------ |
+| 1    | La Messe d'Essen     | Fiche `messe-essen`                        |
+| 2    | Traduction anglaise  | Exclue : traduction anglaise de la page 1  |
+| 3    | Traduction allemande | Exclue : traduction allemande de la page 1 |
