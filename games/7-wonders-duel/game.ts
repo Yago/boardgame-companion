@@ -45,6 +45,16 @@ export const game: Game = {
       entries: () => import("./reference/resources.yaml"),
     },
     {
+      id: "progress-tokens",
+      name: "Jetons Progrès",
+      entries: () => import("./reference/progress-tokens.yaml"),
+    },
+    {
+      id: "guilds",
+      name: "Guildes",
+      entries: () => import("./reference/guilds.yaml"),
+    },
+    {
       id: "wonders",
       name: "Merveilles",
       entries: () => import("./reference/wonders.yaml"),

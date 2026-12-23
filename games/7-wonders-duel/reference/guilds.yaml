@@ -1,0 +1,104 @@
+- id: shipowners-guild
+  image: shipowners-guild.webp
+  name: Guilde des Armateurs
+  page: 16
+  summary: >-
+    À la construction, 1 pièce par carte marron et grise dans la cité qui en a
+    le plus. En fin de partie, 1 point de victoire par carte marron et grise
+    dans la cité qui en a le plus. Une seule cité pour les 2 couleurs.
+  details: |-
+    Au moment où elle est construite, la carte rapporte 1 pièce au joueur par carte marron et grise dans la cité qui en possède le plus grand nombre.
+
+    À la fin du jeu, cette carte rapporte 1 point de victoire par carte marron et grise dans la cité qui en possède le plus grand nombre.
+
+    _Précisions :_
+
+    - _Le joueur est obligé de choisir une et une seule cité pour les 2 couleurs de carte._
+    - _Les pièces sont prises à la banque, une et une seule fois, au moment où la carte est construite._
+    - _À la fin de la partie, la cité choisie pour le gain des points de victoire peut être différente de celle choisie précédemment pour le gain de pièces._
+- id: builders-guild
+  image: builders-guild.webp
+  name: Guilde des Bâtisseurs
+  page: 16
+  summary: >-
+    En fin de partie, 2 points de victoire par Merveille construite dans la
+    cité qui en a le plus.
+  details: |-
+    À la fin du jeu, cette carte rapporte 2 points de victoire par Merveille construite dans la cité qui en possède le plus grand nombre.
+- id: merchants-guild
+  image: merchants-guild.webp
+  name: Guilde des Commerçants
+  page: 16
+  summary: >-
+    À la construction, 1 pièce par carte jaune dans la cité qui en a le plus.
+    En fin de partie, 1 point de victoire par carte jaune dans la cité qui en
+    a le plus.
+  details: |-
+    Au moment où elle est construite, la carte rapporte 1 pièce au joueur par carte jaune dans la cité qui en possède le plus grand nombre.
+
+    À la fin du jeu, cette carte rapporte 1 point de victoire par carte jaune dans la cité qui en possède le plus grand nombre.
+
+    _Précisions :_
+
+    - _Les pièces sont prises à la banque, une et une seule fois, au moment où la carte est construite._
+    - _À la fin de la partie, la cité choisie pour le gain des points de victoire peut être différente de celle choisie précédemment pour le gain de pièces._
+- id: magistrates-guild
+  image: magistrates-guild.webp
+  name: Guilde des Magistrats
+  page: 16
+  summary: >-
+    À la construction, 1 pièce par carte bleue dans la cité qui en a le plus.
+    En fin de partie, 1 point de victoire par carte bleue dans la cité qui en
+    a le plus.
+  details: |-
+    Au moment où elle est construite, la carte rapporte 1 pièce au joueur par carte bleue dans la cité qui en possède le plus grand nombre.
+
+    À la fin du jeu, cette carte rapporte 1 point de victoire par carte bleue dans la cité qui en possède le plus grand nombre.
+
+    _Précisions :_
+
+    - _Les pièces sont prises à la banque, une et une seule fois, au moment où la carte est construite._
+    - _À la fin de la partie, la cité choisie pour le gain des points de victoire peut être différente de celle choisie précédemment pour le gain de pièces._
+- id: tacticians-guild
+  image: tacticians-guild.webp
+  name: Guilde des Tacticiens
+  page: 16
+  summary: >-
+    À la construction, 1 pièce par carte rouge dans la cité qui en a le plus.
+    En fin de partie, 1 point de victoire par carte rouge dans la cité qui en
+    a le plus.
+  details: |-
+    Au moment où elle est construite, la carte rapporte 1 pièce au joueur par carte rouge dans la cité qui en possède le plus grand nombre.
+
+    À la fin du jeu, cette carte rapporte 1 point de victoire par carte rouge dans la cité qui en possède le plus grand nombre.
+
+    _Précisions :_
+
+    - _Les pièces sont prises à la banque, une et une seule fois, au moment où la carte est construite._
+    - _À la fin de la partie, la cité choisie pour le gain des points de victoire peut être différente de celle choisie précédemment pour le gain de pièces._
+- id: scientists-guild
+  image: scientists-guild.webp
+  name: Guilde des Scientifiques
+  page: 16
+  summary: >-
+    À la construction, 1 pièce par carte verte dans la cité qui en a le plus.
+    En fin de partie, 1 point de victoire par carte verte dans la cité qui en
+    a le plus.
+  details: |-
+    Au moment où elle est construite, la carte rapporte 1 pièce au joueur par carte verte dans la cité qui en possède le plus grand nombre.
+
+    À la fin du jeu, cette carte rapporte 1 point de victoire par carte verte dans la cité qui en possède le plus grand nombre.
+
+    _Précisions :_
+
+    - _Les pièces sont prises à la banque, une et une seule fois, au moment où la carte est construite._
+    - _À la fin de la partie, la cité choisie pour le gain des points de victoire peut être différente de celle choisie précédemment pour le gain de pièces._
+- id: moneylenders-guild
+  image: moneylenders-guild.webp
+  name: Guilde des Usuriers
+  page: 16
+  summary: >-
+    En fin de partie, 1 point de victoire par lot de 3 pièces dans la cité la
+    plus riche.
+  details: |-
+    À la fin du jeu, cette carte rapporte 1 point de victoire par lot de 3 pièces dans la cité la plus riche.
