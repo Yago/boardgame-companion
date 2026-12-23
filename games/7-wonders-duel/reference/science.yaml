@@ -1,0 +1,99 @@
+- id: armillary-sphere
+  image: armillary-sphere.webp
+  name: Sphère armillaire
+  page: 15
+  summary: >-
+    Symbole scientifique des cartes vertes. Une paire de symboles identiques
+    vous donne aussitôt un jeton Progrès du plateau, au choix. Avec 6 symboles
+    différents, vous gagnez immédiatement la partie.
+  details: |-
+    La carte rapporte ce symbole scientifique : Sphère armillaire.
+
+    Chaque fois qu'un joueur réunit une paire de symboles scientifiques identiques, il choisit immédiatement l'un des jetons Progrès sur le plateau de jeu.
+
+    Si un joueur réunit 6 symboles scientifiques différents, il remporte immédiatement la partie.
+- id: scales
+  image: scales.webp
+  name: Balance
+  page: 12
+  summary: >-
+    Symbole scientifique du jeton Progrès Loi, et non d'une carte verte. Une
+    paire de symboles identiques vous donne aussitôt un jeton Progrès du
+    plateau, au choix. Avec 6 symboles différents, vous gagnez immédiatement
+    la partie.
+  details: |-
+    Ce symbole scientifique vient du jeton Progrès Loi, et non d'une carte verte.
+
+    Chaque fois qu'un joueur réunit une paire de symboles scientifiques identiques, il choisit immédiatement l'un des jetons Progrès sur le plateau de jeu.
+
+    Si un joueur réunit 6 symboles scientifiques différents, il remporte immédiatement la partie.
+- id: sundial
+  image: sundial.webp
+  name: Cadran solaire
+  page: 15
+  summary: >-
+    Symbole scientifique des cartes vertes. Une paire de symboles identiques
+    vous donne aussitôt un jeton Progrès du plateau, au choix. Avec 6 symboles
+    différents, vous gagnez immédiatement la partie.
+  details: |-
+    La carte rapporte ce symbole scientifique : Cadran solaire.
+
+    Chaque fois qu'un joueur réunit une paire de symboles scientifiques identiques, il choisit immédiatement l'un des jetons Progrès sur le plateau de jeu.
+
+    Si un joueur réunit 6 symboles scientifiques différents, il remporte immédiatement la partie.
+- id: mortar-and-pestle
+  image: mortar-and-pestle.webp
+  name: Pilon et mortier
+  page: 15
+  summary: >-
+    Symbole scientifique des cartes vertes. Une paire de symboles identiques
+    vous donne aussitôt un jeton Progrès du plateau, au choix. Avec 6 symboles
+    différents, vous gagnez immédiatement la partie.
+  details: |-
+    La carte rapporte ce symbole scientifique : Pilon et mortier.
+
+    Chaque fois qu'un joueur réunit une paire de symboles scientifiques identiques, il choisit immédiatement l'un des jetons Progrès sur le plateau de jeu.
+
+    Si un joueur réunit 6 symboles scientifiques différents, il remporte immédiatement la partie.
+- id: plumb-line
+  image: plumb-line.webp
+  name: Fil à plomb
+  page: 15
+  summary: >-
+    Symbole scientifique des cartes vertes. Une paire de symboles identiques
+    vous donne aussitôt un jeton Progrès du plateau, au choix. Avec 6 symboles
+    différents, vous gagnez immédiatement la partie.
+  details: |-
+    La carte rapporte ce symbole scientifique : Fil à plomb.
+
+    Chaque fois qu'un joueur réunit une paire de symboles scientifiques identiques, il choisit immédiatement l'un des jetons Progrès sur le plateau de jeu.
+
+    Si un joueur réunit 6 symboles scientifiques différents, il remporte immédiatement la partie.
+- id: quill
+  image: quill.webp
+  name: Plume
+  page: 15
+  summary: >-
+    Symbole scientifique des cartes vertes. Une paire de symboles identiques
+    vous donne aussitôt un jeton Progrès du plateau, au choix. Avec 6 symboles
+    différents, vous gagnez immédiatement la partie.
+  details: |-
+    La carte rapporte ce symbole scientifique : Plume.
+
+    Chaque fois qu'un joueur réunit une paire de symboles scientifiques identiques, il choisit immédiatement l'un des jetons Progrès sur le plateau de jeu.
+
+    Si un joueur réunit 6 symboles scientifiques différents, il remporte immédiatement la partie.
+- id: wheel
+  image: wheel.webp
+  name: Roue
+  page: 15
+  summary: >-
+    Symbole scientifique des cartes vertes. Une paire de symboles identiques
+    vous donne aussitôt un jeton Progrès du plateau, au choix. Avec 6 symboles
+    différents, vous gagnez immédiatement la partie.
+  details: |-
+    La carte rapporte ce symbole scientifique : Roue.
+
+    Chaque fois qu'un joueur réunit une paire de symboles scientifiques identiques, il choisit immédiatement l'un des jetons Progrès sur le plateau de jeu.
+
+    Si un joueur réunit 6 symboles scientifiques différents, il remporte immédiatement la partie.

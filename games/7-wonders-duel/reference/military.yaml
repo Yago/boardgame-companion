@@ -1,0 +1,11 @@
+- id: looting
+  image: military-tokens.webp
+  name: Saccage de 2 ou 5 pièces
+  page: 14
+  summary: >-
+    Votre adversaire perd 2 ou 5 pièces selon le jeton. S'il n'en a pas assez,
+    il perd tout son trésor.
+  details: |-
+    L'adversaire perd 2 ou 5 pièces selon le jeton. Elles sont remises à la banque. Puis le jeton est remis dans la boîte.
+
+    Si l'adversaire ne possède pas assez de pièces, il perd la totalité de son trésor.
