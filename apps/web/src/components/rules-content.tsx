@@ -23,6 +23,10 @@ import {
   createContext,
   isValidElement,
   use,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
   type ReactNode,
 } from "react"
 
@@ -185,6 +189,54 @@ export function SymbolIcon({ id }: SymbolProps) {
   )
 }
 
+/**
+ * A table wider than the Block scrolls in its own frame, also with the
+ * keyboard, never the page: its cells only wrap past `max-w-40`. A shadow over
+ * its right edge shows while columns remain on that side.
+ */
+function Table(props: ComponentProps<"table">) {
+  const frame = useRef<HTMLDivElement>(null)
+  const [hasMore, setHasMore] = useState(false)
+
+  const update = () => {
+    if (!frame.current) return
+    const { scrollLeft, clientWidth, scrollWidth } = frame.current
+    // The scroll position is rounded: the end may be a pixel short.
+    setHasMore(scrollLeft + clientWidth < scrollWidth - 1)
+  }
+
+  useEffect(() => {
+    if (!frame.current) return
+    const observer = new ResizeObserver(update)
+    observer.observe(frame.current)
+    // The table too: it widens as its Symbols load.
+    for (const table of frame.current.children) observer.observe(table)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div className="relative">
+      <div
+        ref={frame}
+        role="group"
+        aria-label="Tableau, à faire défiler horizontalement"
+        tabIndex={0}
+        onScroll={update}
+        className="overflow-x-auto rounded-lg border outline-none focus-visible:ring-3 focus-visible:ring-ring"
+      >
+        <table className="w-max min-w-full text-left" {...props} />
+      </div>
+      {hasMore && (
+        <div
+          aria-hidden
+          data-slot="table-more"
+          className="pointer-events-none absolute inset-y-px right-px w-8 rounded-r-lg bg-linear-to-l from-black/25 to-transparent dark:from-black/70"
+        />
+      )}
+    </div>
+  )
+}
+
 const components: MDXComponents = {
   Block,
   Figure,
@@ -199,18 +251,7 @@ const components: MDXComponents = {
   ul: (props) => (
     <ul className="list-disc space-y-1 pl-6 marker:text-primary" {...props} />
   ),
-  // A table wider than the Block scrolls in its own frame, also with the
-  // keyboard, never the page: its cells only wrap past `max-w-40`.
-  table: (props) => (
-    <div
-      role="group"
-      aria-label="Tableau, à faire défiler horizontalement"
-      tabIndex={0}
-      className="overflow-x-auto rounded-lg border outline-none focus-visible:ring-3 focus-visible:ring-ring"
-    >
-      <table className="w-max min-w-full text-left" {...props} />
-    </div>
-  ),
+  table: Table,
   tr: (props) => (
     <tr className="border-b last:border-b-0 even:bg-muted/50" {...props} />
   ),

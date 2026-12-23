@@ -90,6 +90,8 @@ test("un tableau trop large défile dans son cadre, pas la page", async ({
 
   const lastColumn = frame.getByRole("columnheader", { name: "Quatrième" })
   await expect(lastColumn).not.toBeInViewport()
+  const more = page.locator('[data-slot="table-more"]')
+  await expect(more).toBeVisible()
   await page.locator("#visuals a").last().focus()
   await page.keyboard.press("Tab")
   await expect(frame).toBeFocused()
@@ -98,6 +100,7 @@ test("un tableau trop large défile dans son cadre, pas la page", async ({
     // Not 1: the scroll position is rounded to a pixel.
     await expect(lastColumn).toBeInViewport({ ratio: 0.99, timeout: 200 })
   }).toPass()
+  await expect(more).toHaveCount(0)
   await expectNoSideScroll(page)
 })
 
