@@ -1,6 +1,7 @@
 - id: clay
   image: clay.webp
   name: Argile
+  page: 15
   summary: >-
     Matière première, produite par les cartes marron. Elle n'est pas dépensée
     quand vous construisez.
@@ -13,6 +14,7 @@
 - id: wood
   image: wood.webp
   name: Bois
+  page: 15
   summary: >-
     Matière première, produite par les cartes marron. Il n'est pas dépensé
     quand vous construisez.
@@ -25,6 +27,7 @@
 - id: stone
   image: stone.webp
   name: Pierre
+  page: 15
   summary: >-
     Matière première, produite par les cartes marron. Elle n'est pas dépensée
     quand vous construisez.
@@ -37,6 +40,7 @@
 - id: glass
   image: glass.webp
   name: Verre
+  page: 15
   summary: >-
     Produit manufacturé, produit par les cartes grises. Il n'est pas dépensé
     quand vous construisez.
@@ -49,6 +53,7 @@
 - id: papyrus
   image: papyrus.webp
   name: Papyrus
+  page: 15
   summary: >-
     Produit manufacturé, produit par les cartes grises. Il n'est pas dépensé
     quand vous construisez.

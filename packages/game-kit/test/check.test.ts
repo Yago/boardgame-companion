@@ -10,6 +10,7 @@ import {
   checkRulebooks,
   checkSection,
   checkVideos,
+  referenceIds,
 } from "../src/check/index.ts"
 
 const declared = { expansions: ["pantheon"], variants: ["duo"] }
@@ -37,13 +38,17 @@ function check(fixture: string) {
 
 /** Checks a Fiches fixture as the CLI does: the file, then duplicate ids. */
 function checkEntries(fixture: string) {
-  const { issues, ids } = checkReference(
-    read(`${fixture}.yaml`),
+  const source = read(`${fixture}.yaml`)
+  const issues = checkReference(
+    source,
     fixture,
     declared,
-    assets
+    assets,
+    // "clay" stands for a Fiche of another category.
+    ["clay", ...referenceIds(source, fixture).map(({ id }) => id)],
+    rulebooks
   )
-  return [...issues, ...checkDuplicateIds(ids)]
+  return [...issues, ...checkDuplicateIds(referenceIds(source, fixture))]
 }
 
 describe("block-levels", () => {
@@ -270,14 +275,10 @@ describe("rules videos", () => {
 
 describe("Fiches", () => {
   it("accepts valid Fiches", () => {
-    const { issues, ids } = checkReference(
-      read("valid-reference.yaml"),
-      "valid-reference",
-      declared,
-      assets
-    )
-    expect(issues).toEqual([])
-    expect(ids).toEqual([
+    expect(checkEntries("valid-reference")).toEqual([])
+    expect(
+      referenceIds(read("valid-reference.yaml"), "valid-reference")
+    ).toEqual([
       { id: "clay", file: "valid-reference", line: 1 },
       { id: "idol", file: "valid-reference", line: 9 },
     ])
@@ -294,6 +295,60 @@ describe("Fiches", () => {
     const issues = checkEntries(fixture)
     expect(issues).toHaveLength(1)
     expect(issues[0]).toMatchObject({ rule, line })
+    expect(issues[0]?.message).toContain(message)
+  })
+
+  it("accepts a page, Markdown and a Symbol of another category", () => {
+    expect(checkEntries("valid-markdown")).toEqual([])
+  })
+
+  it.each([
+    [
+      "entry-invalid-page",
+      "invalid-page",
+      "la page 99 dépasse les 4 pages du Livret « base »",
+    ],
+    [
+      "entry-page-not-integer",
+      "invalid-page",
+      "la page « 1.5 » n'est pas un entier",
+    ],
+    [
+      "entry-page-not-number",
+      "invalid-page",
+      'la page « "2" » n\'est pas un entier',
+    ],
+    [
+      "entry-page-below-one",
+      "invalid-page",
+      "la page « 0 » n'est pas un entier supérieur ou égal à 1",
+    ],
+    [
+      "entry-page-without-rulebook",
+      "invalid-page",
+      "aucun Livret de l'Extension « pantheon » n'est déclaré",
+    ],
+    [
+      "entry-symbol-in-summary",
+      "unknown-symbol",
+      "`summary` : <Symbol> « inconnu »",
+    ],
+    [
+      "entry-symbol-in-details",
+      "unknown-symbol",
+      "`details` : <Symbol> « inconnu »",
+    ],
+    [
+      "entry-symbol-without-id",
+      "unknown-symbol",
+      "`summary` : <Symbol> sans id",
+    ],
+    ["entry-invalid-mdx", "invalid-entry", "`details` illisible en MDX"],
+  ])("rejects %s with %s, naming the Fiche", (fixture, rule, message) => {
+    const issues = checkEntries(fixture)
+    expect(issues).toHaveLength(1)
+    expect(issues[0]).toMatchObject({ rule, file: fixture, line: 1 })
+    expect(issues[0]?.message).toMatch(new RegExp(`^Fiche « ${fixture} » : `))
     expect(issues[0]?.message).toContain(message)
   })
 

@@ -59,7 +59,7 @@ Code : `Block`
 _Avoid_: Paragraphe, règle, article
 
 **Fiche**:
-Une entrée de l'onglet Référence (symbole, type de carte, jeton, Divinité…), avec un visuel et un texte dans chacun des deux niveaux.
+Une entrée de l'onglet Référence (symbole, type de carte, jeton, Divinité…), avec un visuel et un texte dans chacun des deux niveaux. Une fiche peut renvoyer à une page du Livret.
 Code : `ReferenceEntry`
 _Avoid_: Entrée, carte, item
 

@@ -1,0 +1,7 @@
+- id: entry-page-without-rulebook
+  image: clay.webp
+  name: Argile
+  page: 2
+  expansion: pantheon
+  summary: Une ressource brute.
+  details: Produite par les cartes marron.

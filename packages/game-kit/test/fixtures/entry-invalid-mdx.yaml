@@ -1,0 +1,5 @@
+- id: entry-invalid-mdx
+  image: clay.webp
+  name: Argile
+  summary: Une ressource brute.
+  details: "Une accolade { jamais fermée."

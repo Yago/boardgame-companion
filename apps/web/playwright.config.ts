@@ -20,7 +20,9 @@ async function freePort(): Promise<number> {
 }
 
 process.env.E2E_PORT ??= String(await freePort())
+process.env.E2E_VISUALS_PORT ??= String(await freePort())
 const port = Number(process.env.E2E_PORT)
+const visualsPort = Number(process.env.E2E_VISUALS_PORT)
 
 // Smoke tests on the production build (`vite preview`), per ADR 0013.
 export default defineConfig({
@@ -32,10 +34,19 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   projects: [{ name: "mobile", use: { ...devices["Pixel 7"] } }],
-  webServer: {
-    command: `bunx vite build && bunx vite preview --port ${port} --strictPort`,
-    url: `http://localhost:${port}`,
-    reuseExistingServer: false,
-    timeout: 120_000,
-  },
+  webServer: [
+    {
+      command: `bunx vite build && bunx vite preview --port ${port} --strictPort`,
+      url: `http://localhost:${port}`,
+      reuseExistingServer: false,
+      timeout: 120_000,
+    },
+    // The same app on the Fiches of `e2e/fixtures/`, for `visuals.spec.ts`.
+    {
+      command: `bunx vite build --config e2e/visuals.config.ts && bunx vite preview --config e2e/visuals.config.ts --port ${visualsPort} --strictPort`,
+      url: `http://localhost:${visualsPort}`,
+      reuseExistingServer: false,
+      timeout: 120_000,
+    },
+  ],
 })
