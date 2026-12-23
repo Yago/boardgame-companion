@@ -16,19 +16,6 @@ export function formatAge({ age }: Game): string {
   return `${age}+`
 }
 
-/** Thumbnail initials: "7 Wonders Duel" gives "7W", "Gwent" gives "Gw". */
-export function initials({ name }: Game): string {
-  const words = name.split(/\s+/).filter(Boolean)
-  if (words.length === 1) {
-    const word = words[0] ?? ""
-    return word.charAt(0).toUpperCase() + word.slice(1, 2)
-  }
-  return words
-    .slice(0, 2)
-    .map((word) => word.charAt(0).toUpperCase())
-    .join("")
-}
-
 /** Lowercase, accents removed: for the name filter. */
 export function normalize(text: string): string {
   return text

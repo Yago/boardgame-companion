@@ -1,23 +1,27 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
 import type { Game } from "@workspace/game-kit"
-import { useState, type CSSProperties } from "react"
+import { useState } from "react"
 
 import { ThemeToggle } from "@/components/theme-toggle"
 import { games } from "@/games"
-import {
-  formatDuration,
-  formatPlayers,
-  initials,
-  normalize,
-} from "@/lib/game-meta"
+import { formatDuration, formatPlayers, normalize } from "@/lib/game-meta"
 
 export const Route = createFileRoute("/")({
+  loader: async () => ({
+    cards: await Promise.all(
+      games.map(async (game) => ({
+        game,
+        cover: (await game.cover.url()).default,
+      }))
+    ),
+  }),
   component: Home,
 })
 
 function Home() {
+  const { cards } = Route.useLoaderData()
   const [query, setQuery] = useState("")
-  const shown = games.filter((game) =>
+  const shown = cards.filter(({ game }) =>
     normalize(game.name).includes(normalize(query.trim()))
   )
 
@@ -42,10 +46,10 @@ function Home() {
           Aucun jeu ne correspond à « {query.trim()} ».
         </p>
       ) : (
-        <ul className="flex flex-col divide-y divide-border px-4">
-          {shown.map((game) => (
+        <ul className="flex flex-col gap-5 px-4 pt-2">
+          {shown.map(({ game, cover }) => (
             <li key={game.slug}>
-              <GameRow game={game} />
+              <GameCard game={game} cover={cover} />
             </li>
           ))}
         </ul>
@@ -54,23 +58,21 @@ function Home() {
   )
 }
 
-function GameRow({ game }: { game: Game }) {
+function GameCard({ game, cover }: { game: Game; cover: string }) {
   return (
     <Link
       to="/$gameSlug/rules/$sectionId"
       params={{ gameSlug: game.slug, sectionId: game.sections[0]?.id ?? "" }}
-      className="flex items-center gap-4 py-3"
+      className="relative block aspect-square scroll-mt-20 overflow-hidden rounded-[1.25rem] bg-card shadow-card outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
-      <span
-        aria-hidden
-        style={{ "--game-accent": game.accent } as CSSProperties}
-        className="flex h-14 w-11 shrink-0 items-center justify-center rounded-lg bg-linear-to-b from-(--game-accent) to-[color-mix(in_oklab,var(--game-accent)_70%,black)] text-sm font-extrabold text-white shadow-thumb"
-      >
-        {initials(game)}
-      </span>
-      <span className="flex flex-col">
-        <span className="font-bold">{game.name}</span>
-        <span className="text-sm text-muted-foreground">
+      <img src={cover} alt="" className="size-full object-cover" />
+      {/* The scrim fades out in the top padding only: behind the text it stays
+          at 60% black or more, for AA contrast over any image. */}
+      <span className="absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-black/80 via-black/60 via-[calc(100%-5rem)] to-transparent px-5 pt-20 pb-4 text-white">
+        <span className="text-2xl leading-tight font-extrabold tracking-tight">
+          {game.name}
+        </span>
+        <span className="font-semibold">
           {formatPlayers(game)} · {formatDuration(game)}
         </span>
       </span>
