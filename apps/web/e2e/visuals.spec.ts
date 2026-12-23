@@ -74,6 +74,33 @@ for (const [place, path, text] of [
     await expectNoSideScroll(page)
   })
 
+test("un tableau trop large défile dans son cadre, pas la page", async ({
+  page,
+}) => {
+  await page.goto("/7-wonders-duel/rules/overview")
+  const frame = page.getByRole("group", { name: /^Tableau/ })
+  await expect(frame.getByRole("table")).toBeVisible()
+  await expect(frame.getByRole("columnheader")).toHaveCount(4)
+  expect(
+    await frame.evaluate(
+      ({ scrollWidth, clientWidth }) => scrollWidth > clientWidth
+    )
+  ).toBe(true)
+  await expectNoSideScroll(page)
+
+  const lastColumn = frame.getByRole("columnheader", { name: "Quatrième" })
+  await expect(lastColumn).not.toBeInViewport()
+  await page.locator("#visuals a").last().focus()
+  await page.keyboard.press("Tab")
+  await expect(frame).toBeFocused()
+  await expect(async () => {
+    await page.keyboard.press("ArrowRight")
+    // Not 1: the scroll position is rounded to a pixel.
+    await expect(lastColumn).toBeInViewport({ ratio: 0.99, timeout: 200 })
+  }).toPass()
+  await expectNoSideScroll(page)
+})
+
 test("l'ancre amène la Fiche à l'écran sous de grands visuels", async ({
   page,
 }) => {

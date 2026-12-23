@@ -3,6 +3,7 @@ import { basename, dirname, join } from "node:path"
 import mdx from "@mdx-js/rollup"
 import { referenceFileSchema } from "@workspace/game-kit/reference"
 import { imageSize } from "image-size"
+import remarkGfm from "remark-gfm"
 import type { Plugin, PluginOption } from "vite"
 import { parse } from "yaml"
 
@@ -70,6 +71,13 @@ function reference(): Plugin {
 export function content(): PluginOption[] {
   return [
     reference(),
-    { enforce: "pre", ...mdx({ providerImportSource: "@mdx-js/react" }) },
+    {
+      enforce: "pre",
+      ...mdx({
+        providerImportSource: "@mdx-js/react",
+        // As in the `parser` of the content check and the search index.
+        remarkPlugins: [remarkGfm],
+      }),
+    },
   ]
 }

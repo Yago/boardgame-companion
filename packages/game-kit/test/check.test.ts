@@ -107,6 +107,13 @@ describe("unknown-symbol", () => {
     expect(issues[0]).toMatchObject({ rule: "unknown-symbol", line: 4 })
     expect(issues[0]?.message).toContain("« inconnu »")
   })
+
+  it("rejects a Symbol citing no Fiche in a table cell", () => {
+    const issues = check("unknown-symbol-in-table")
+    expect(issues).toHaveLength(1)
+    expect(issues[0]).toMatchObject({ rule: "unknown-symbol", line: 11 })
+    expect(issues[0]?.message).toContain("« inconnu »")
+  })
 })
 
 describe("invalid-page", () => {

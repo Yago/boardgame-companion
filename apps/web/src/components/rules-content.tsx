@@ -199,6 +199,25 @@ const components: MDXComponents = {
   ul: (props) => (
     <ul className="list-disc space-y-1 pl-6 marker:text-primary" {...props} />
   ),
+  // A table wider than the Block scrolls in its own frame, also with the
+  // keyboard, never the page: its cells only wrap past `max-w-40`.
+  table: (props) => (
+    <div
+      role="group"
+      aria-label="Tableau, à faire défiler horizontalement"
+      tabIndex={0}
+      className="overflow-x-auto rounded-lg border outline-none focus-visible:ring-3 focus-visible:ring-ring"
+    >
+      <table className="w-max min-w-full text-left" {...props} />
+    </div>
+  ),
+  tr: (props) => (
+    <tr className="border-b last:border-b-0 even:bg-muted/50" {...props} />
+  ),
+  th: (props) => (
+    <th scope="col" className="bg-muted px-2.5 py-2 font-bold" {...props} />
+  ),
+  td: (props) => <td className="max-w-40 px-2.5 py-2 align-top" {...props} />,
 }
 
 /**
