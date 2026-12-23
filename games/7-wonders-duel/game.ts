@@ -44,6 +44,31 @@ export const game: Game = {
       name: "Ressources",
       entries: () => import("./reference/resources.yaml"),
     },
+    {
+      id: "common-symbols",
+      name: "Pictogrammes courants",
+      entries: () => import("./reference/common-symbols.yaml"),
+    },
+    {
+      id: "card-effects",
+      name: "Effets des cartes",
+      entries: () => import("./reference/card-effects.yaml"),
+    },
+    {
+      id: "military",
+      name: "Jetons Militaire",
+      entries: () => import("./reference/military.yaml"),
+    },
+    {
+      id: "science",
+      name: "Symboles scientifiques",
+      entries: () => import("./reference/science.yaml"),
+    },
+    {
+      id: "chaining",
+      name: "Symboles de chaînage",
+      entries: () => import("./reference/chaining.yaml"),
+    },
   ],
   expansions: [
     { id: "pantheon", name: "Pantheon", color: "#1d4ed8" },

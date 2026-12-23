@@ -1,0 +1,187 @@
+- id: amphora
+  image: amphora.webp
+  name: Amphore
+  page: 15
+  summary: >-
+    Lors d'un Âge suivant, vous pourrez construire gratuitement une carte qui
+    a le symbole Amphore dans son coût.
+  details: |-
+    La carte rapporte le symbole de chaînage Amphore.
+
+    Lors d'un Âge suivant, le joueur pourra, grâce à ce symbole, construire gratuitement une carte qui possède le symbole Amphore dans son coût.
+- id: barrel
+  image: barrel.webp
+  name: Tonneau
+  page: 15
+  summary: >-
+    Lors d'un Âge suivant, vous pourrez construire gratuitement une carte qui
+    a le symbole Tonneau dans son coût.
+  details: |-
+    La carte rapporte le symbole de chaînage Tonneau.
+
+    Lors d'un Âge suivant, le joueur pourra, grâce à ce symbole, construire gratuitement une carte qui possède le symbole Tonneau dans son coût.
+- id: mask
+  image: mask.webp
+  name: Masque
+  page: 15
+  summary: >-
+    Lors d'un Âge suivant, vous pourrez construire gratuitement une carte qui
+    a le symbole Masque dans son coût.
+  details: |-
+    La carte rapporte le symbole de chaînage Masque.
+
+    Lors d'un Âge suivant, le joueur pourra, grâce à ce symbole, construire gratuitement une carte qui possède le symbole Masque dans son coût.
+- id: temple
+  image: temple.webp
+  name: Temple
+  page: 15
+  summary: >-
+    Lors d'un Âge suivant, vous pourrez construire gratuitement une carte qui
+    a le symbole Temple dans son coût.
+  details: |-
+    La carte rapporte le symbole de chaînage Temple.
+
+    Lors d'un Âge suivant, le joueur pourra, grâce à ce symbole, construire gratuitement une carte qui possède le symbole Temple dans son coût.
+- id: sun
+  image: sun.webp
+  name: Soleil
+  page: 15
+  summary: >-
+    Lors d'un Âge suivant, vous pourrez construire gratuitement une carte qui
+    a le symbole Soleil dans son coût.
+  details: |-
+    La carte rapporte le symbole de chaînage Soleil.
+
+    Lors d'un Âge suivant, le joueur pourra, grâce à ce symbole, construire gratuitement une carte qui possède le symbole Soleil dans son coût.
+- id: drop
+  image: drop.webp
+  name: Goutte
+  page: 15
+  summary: >-
+    Lors d'un Âge suivant, vous pourrez construire gratuitement une carte qui
+    a le symbole Goutte dans son coût.
+  details: |-
+    La carte rapporte le symbole de chaînage Goutte.
+
+    Lors d'un Âge suivant, le joueur pourra, grâce à ce symbole, construire gratuitement une carte qui possède le symbole Goutte dans son coût.
+- id: column
+  image: column.webp
+  name: Colonne
+  page: 15
+  summary: >-
+    Lors d'un Âge suivant, vous pourrez construire gratuitement une carte qui
+    a le symbole Colonne dans son coût.
+  details: |-
+    La carte rapporte le symbole de chaînage Colonne.
+
+    Lors d'un Âge suivant, le joueur pourra, grâce à ce symbole, construire gratuitement une carte qui possède le symbole Colonne dans son coût.
+- id: moon
+  image: moon.webp
+  name: Lune
+  page: 15
+  summary: >-
+    Lors d'un Âge suivant, vous pourrez construire gratuitement une carte qui
+    a le symbole Lune dans son coût.
+  details: |-
+    La carte rapporte le symbole de chaînage Lune.
+
+    Lors d'un Âge suivant, le joueur pourra, grâce à ce symbole, construire gratuitement une carte qui possède le symbole Lune dans son coût.
+- id: target
+  image: target.webp
+  name: Cible
+  page: 15
+  summary: >-
+    Lors d'un Âge suivant, vous pourrez construire gratuitement une carte qui
+    a le symbole Cible dans son coût.
+  details: |-
+    La carte rapporte le symbole de chaînage Cible.
+
+    Lors d'un Âge suivant, le joueur pourra, grâce à ce symbole, construire gratuitement une carte qui possède le symbole Cible dans son coût.
+- id: helmet
+  image: helmet.webp
+  name: Casque
+  page: 15
+  summary: >-
+    Lors d'un Âge suivant, vous pourrez construire gratuitement une carte qui
+    a le symbole Casque dans son coût.
+  details: |-
+    La carte rapporte le symbole de chaînage Casque.
+
+    Lors d'un Âge suivant, le joueur pourra, grâce à ce symbole, construire gratuitement une carte qui possède le symbole Casque dans son coût.
+- id: horseshoe
+  image: horseshoe.webp
+  name: Fer à cheval
+  page: 15
+  summary: >-
+    Lors d'un Âge suivant, vous pourrez construire gratuitement une carte qui
+    a le symbole Fer à cheval dans son coût.
+  details: |-
+    La carte rapporte le symbole de chaînage Fer à cheval.
+
+    Lors d'un Âge suivant, le joueur pourra, grâce à ce symbole, construire gratuitement une carte qui possède le symbole Fer à cheval dans son coût.
+- id: sword
+  image: sword.webp
+  name: Épée
+  page: 15
+  summary: >-
+    Lors d'un Âge suivant, vous pourrez construire gratuitement une carte qui
+    a le symbole Épée dans son coût.
+  details: |-
+    La carte rapporte le symbole de chaînage Épée.
+
+    Lors d'un Âge suivant, le joueur pourra, grâce à ce symbole, construire gratuitement une carte qui possède le symbole Épée dans son coût.
+- id: tower
+  image: tower.webp
+  name: Tour
+  page: 15
+  summary: >-
+    Lors d'un Âge suivant, vous pourrez construire gratuitement une carte qui
+    a le symbole Tour dans son coût.
+  details: |-
+    La carte rapporte le symbole de chaînage Tour.
+
+    Lors d'un Âge suivant, le joueur pourra, grâce à ce symbole, construire gratuitement une carte qui possède le symbole Tour dans son coût.
+- id: lyre
+  image: lyre.webp
+  name: Lyre
+  page: 15
+  summary: >-
+    Lors d'un Âge suivant, vous pourrez construire gratuitement une carte qui
+    a le symbole Lyre dans son coût.
+  details: |-
+    La carte rapporte le symbole de chaînage Lyre.
+
+    Lors d'un Âge suivant, le joueur pourra, grâce à ce symbole, construire gratuitement une carte qui possède le symbole Lyre dans son coût.
+- id: gear
+  image: gear.webp
+  name: Engrenage
+  page: 15
+  summary: >-
+    Lors d'un Âge suivant, vous pourrez construire gratuitement une carte qui
+    a le symbole Engrenage dans son coût.
+  details: |-
+    La carte rapporte le symbole de chaînage Engrenage.
+
+    Lors d'un Âge suivant, le joueur pourra, grâce à ce symbole, construire gratuitement une carte qui possède le symbole Engrenage dans son coût.
+- id: book
+  image: book.webp
+  name: Livre
+  page: 15
+  summary: >-
+    Lors d'un Âge suivant, vous pourrez construire gratuitement une carte qui
+    a le symbole Livre dans son coût.
+  details: |-
+    La carte rapporte le symbole de chaînage Livre.
+
+    Lors d'un Âge suivant, le joueur pourra, grâce à ce symbole, construire gratuitement une carte qui possède le symbole Livre dans son coût.
+- id: lamp
+  image: lamp.webp
+  name: Lampe
+  page: 15
+  summary: >-
+    Lors d'un Âge suivant, vous pourrez construire gratuitement une carte qui
+    a le symbole Lampe dans son coût.
+  details: |-
+    La carte rapporte le symbole de chaînage Lampe.
+
+    Lors d'un Âge suivant, le joueur pourra, grâce à ce symbole, construire gratuitement une carte qui possède le symbole Lampe dans son coût.
