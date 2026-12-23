@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 import type { Game, ReferenceEntry, Rulebook } from "@workspace/game-kit"
 import { foldTerm, searchDocuments } from "@workspace/game-kit/search"
 import { parse } from "yaml"
@@ -52,9 +52,9 @@ async function waitForServiceWorker(page: Page) {
     .toBe(true)
 }
 
-/** The Game's card on the accueil shows its Cover, loaded. */
-async function expectCover(page: Page, game: Game) {
-  const image = page.getByRole("link", { name: game.name }).locator("img")
+/** The Game's card (accueil) or header shows its Cover, loaded and decorative. */
+async function expectCover(container: Locator) {
+  const image = container.locator("img")
   await expect(image).toBeVisible()
   await expect
     .poll(() =>
@@ -63,6 +63,14 @@ async function expectCover(page: Page, game: Game) {
       )
     )
     .toBe(true)
+  await expect(image).toHaveAttribute("alt", "")
+}
+
+/** The header of a Game's screens. */
+function gameHeader(page: Page, game: Game): Locator {
+  return page.locator("header").filter({
+    has: page.getByRole("heading", { level: 1, name: game.name }),
+  })
 }
 
 /** The Rulebook shows its first page, painted opaque by pdf.js. */
@@ -108,8 +116,7 @@ for (const game of games) {
     }) => {
       await page.goto("/")
       const card = page.getByRole("link", { name: game.name })
-      await expectCover(page, game)
-      await expect(card.locator("img")).toHaveAttribute("alt", "")
+      await expectCover(card)
       // The exact name: the Game's own name is in it only once.
       await expect(card).toHaveAccessibleName(
         `${game.name} ${formatPlayers(game)} · ${formatDuration(game)}`
@@ -159,6 +166,43 @@ for (const game of games) {
         await tab.click()
         await expect(page).toHaveURL(new RegExp(`${path}$`))
         await expect(tab).toHaveAttribute("aria-current", "page")
+      }
+    })
+
+    test("l'en-tête montre la Couverture sur chaque onglet", async ({
+      page,
+    }) => {
+      const header = gameHeader(page, game)
+      const image = header.locator("img")
+      for (const path of [
+        rulesPath,
+        `/${game.slug}/reference`,
+        `/${game.slug}/tools`,
+        `/${game.slug}/video`,
+      ]) {
+        await page.goto(path)
+        await expectCover(header)
+
+        const outer = await header.boundingBox()
+        const inner = await image.boundingBox()
+        expect(outer?.height).toBeGreaterThan(0)
+        for (const side of ["x", "y", "width", "height"] as const)
+          expect(
+            Math.abs((inner?.[side] ?? 0) - (outer?.[side] ?? 0))
+          ).toBeLessThanOrEqual(1)
+
+        // The browser computes the declared value too: "top" is "50% 0%".
+        const [actual, expected] = await image.evaluate((image, position) => {
+          const reference = document.createElement("img")
+          reference.style.objectPosition = position
+          document.body.append(reference)
+          const values = [image, reference].map(
+            (element) => getComputedStyle(element).objectPosition
+          )
+          reference.remove()
+          return values
+        }, game.cover.position ?? "50% 50%")
+        expect(actual).toBe(expected)
       }
     })
 
@@ -485,7 +529,18 @@ for (const game of games) {
       await waitForServiceWorker(page)
       await context.setOffline(true)
       await page.goto("/")
-      await expectCover(page, game)
+      await expectCover(page.getByRole("link", { name: game.name }))
+    })
+
+    test("la Couverture s'affiche hors-ligne dans l'en-tête", async ({
+      page,
+      context,
+    }) => {
+      await page.goto("/")
+      await waitForServiceWorker(page)
+      await context.setOffline(true)
+      await page.goto(rulesPath)
+      await expectCover(gameHeader(page, game))
     })
 
     if (game.rulebooks.length > 0) {

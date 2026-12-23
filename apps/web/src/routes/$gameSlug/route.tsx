@@ -25,8 +25,9 @@ export const Route = createFileRoute("/$gameSlug")({
     if (!game) throw notFound()
     return { game }
   },
-  // The Fiches serve both the Reference Tab and the Symbols of the Sections.
   loader: async ({ context }) => ({
+    cover: (await context.game.cover.url()).default,
+    // The Fiches serve both the Reference Tab and the Symbols of the Sections.
     reference: await Promise.all(
       context.game.reference.map(async (category) => ({
         category,
@@ -39,10 +40,11 @@ export const Route = createFileRoute("/$gameSlug")({
 
 function GameLayout() {
   const { game } = Route.useRouteContext()
+  const { cover } = Route.useLoaderData()
 
   return (
     <SessionProvider game={game}>
-      <GameHeader game={game} />
+      <GameHeader game={game} cover={cover} />
       <main className="flex flex-col gap-4 px-4 pt-4 pb-28">
         <Outlet />
       </main>
@@ -51,7 +53,7 @@ function GameLayout() {
   )
 }
 
-function GameHeader({ game }: { game: Game }) {
+function GameHeader({ game, cover }: { game: Game; cover: string }) {
   const session = useSession()
   const active = game.expansions.filter((expansion) =>
     session.expansions.includes(expansion.id)
@@ -60,13 +62,22 @@ function GameHeader({ game }: { game: Game }) {
   return (
     <header
       style={{ "--game-accent": game.accent } as CSSProperties}
-      className="flex flex-col items-start gap-2 rounded-b-[1.5rem] bg-linear-to-b from-[color-mix(in_oklab,var(--game-accent)_85%,black)] to-[color-mix(in_oklab,var(--game-accent)_55%,black)] px-4 pt-1 pb-5 text-white"
+      className="relative isolate flex flex-col items-start gap-2 overflow-hidden rounded-b-[1.5rem] px-4 pt-1 pb-5 text-white"
     >
+      <img
+        src={cover}
+        alt=""
+        style={{ objectPosition: game.cover.position }}
+        className="pointer-events-none absolute inset-0 -z-10 size-full object-cover"
+      />
+      {/* Light over the row of buttons, which have their own background, then
+          dense enough from the name down for AA contrast over any image. */}
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-[color-mix(in_oklab,var(--game-accent)_85%,black)]/35 via-[color-mix(in_oklab,var(--game-accent)_70%,black)]/70 via-[3.75rem] to-[color-mix(in_oklab,var(--game-accent)_55%,black)]/90" />
       <div className="flex w-full items-center justify-between">
         <Link
           to="/"
           aria-label="Retour à Mes jeux"
-          className="-ml-3 flex min-h-11 min-w-11 items-center justify-center rounded-full text-2xl leading-none"
+          className="-ml-3 flex min-h-11 min-w-11 items-center justify-center rounded-full bg-black/40 text-2xl leading-none outline-none hover:bg-black/55 focus-visible:ring-3 focus-visible:ring-white"
         >
           ←
         </Link>

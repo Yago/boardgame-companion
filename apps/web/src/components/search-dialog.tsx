@@ -177,7 +177,7 @@ export function SearchDialog({ game }: { game: Game }) {
           <Button
             variant="ghost"
             aria-label="Rechercher"
-            className="size-11 rounded-full text-white hover:bg-white/15 hover:text-white [&_svg:not([class*='size-'])]:size-5"
+            className="size-11 rounded-full bg-black/40 text-white hover:bg-black/55 hover:text-white focus-visible:ring-white dark:hover:bg-black/55 [&_svg:not([class*='size-'])]:size-5"
           />
         }
       >
