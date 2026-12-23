@@ -44,6 +44,11 @@ export const game: Game = {
       name: "Ressources",
       entries: () => import("./reference/resources.yaml"),
     },
+    {
+      id: "wonders",
+      name: "Merveilles",
+      entries: () => import("./reference/wonders.yaml"),
+    },
   ],
   expansions: [
     { id: "pantheon", name: "Pantheon", color: "#1d4ed8" },
