@@ -1,5 +1,6 @@
 import { Link, useParams, useRouteContext } from "@tanstack/react-router"
 import {
+  chapterFor,
   isBlockShown,
   isFigureShown,
   rulebookFor,
@@ -13,8 +14,10 @@ import type {
   SymbolProps,
 } from "@workspace/game-kit"
 import { MDXProvider } from "@mdx-js/react"
+import { Play } from "lucide-react"
 import type { MDXComponents } from "mdx/types"
 import { ExpansionBadge, VariantBadge } from "@/components/session-badge"
+import { formatTimestamp } from "@/lib/game-meta"
 import {
   Children,
   createContext,
@@ -25,6 +28,9 @@ import {
 
 const LevelContext = createContext<Level>("summary")
 const ReferenceContext = createContext<LoadedReferenceEntry[]>([])
+
+const blockLink =
+  "flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full px-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
 
 /** Wraps a Block's Synthèse in a Section's MDX. */
 export function Summary({ children }: { children?: ReactNode }) {
@@ -51,7 +57,7 @@ export function RulebookLink({
       params={{ gameSlug: game.slug, rulebookId: rulebook.id }}
       search={level === "full" ? { level, page } : { page }}
       aria-label={`Livret, page ${page}`}
-      className="-my-2.5 -mr-2 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full px-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
+      className={blockLink}
     >
       {`p. ${page}`}
     </Link>
@@ -61,7 +67,8 @@ export function RulebookLink({
 /**
  * A rule unit: shows its Synthèse or its Règles complètes, per the level.
  * An Expansion or Variant Block shows only while it is active in the Session.
- * Its `page` links to that page of its Rulebook.
+ * Its `page` links to that page of its Rulebook, and the rules video chapter
+ * that cites it, if any, to that moment of the video.
  */
 export function Block({
   id,
@@ -77,6 +84,7 @@ export function Block({
   if (!isBlockShown({ expansion, variant }, session)) return null
   const blockExpansion = game.expansions.find(({ id }) => id === expansion)
   const blockVariant = game.variants.find(({ id }) => id === variant)
+  const linked = chapterFor(game.videos, id)
   const isSummary = (child: ReactNode) =>
     isValidElement(child) && child.type === Summary
   const parts = Children.toArray(children).filter((child) =>
@@ -93,7 +101,27 @@ export function Block({
         <h2 id={`${id}-title`} className="text-lg font-extrabold">
           {title}
         </h2>
-        <RulebookLink page={page} expansion={expansion} />
+        {(linked || page !== undefined) && (
+          <div className="-my-2.5 -mr-2 flex shrink-0">
+            {linked && (
+              <Link
+                to="/$gameSlug/video"
+                params={{ gameSlug: game.slug }}
+                search={{
+                  ...(level === "full" ? { level } : {}),
+                  video: linked.video.youtubeId,
+                  t: linked.chapter.time,
+                }}
+                aria-label={`Vidéo, ${formatTimestamp(linked.chapter.time)}`}
+                className={blockLink}
+              >
+                <Play aria-hidden className="size-3 fill-current" />
+                {formatTimestamp(linked.chapter.time)}
+              </Link>
+            )}
+            <RulebookLink page={page} expansion={expansion} />
+          </div>
+        )}
       </div>
       {(blockExpansion || blockVariant) && (
         <div className="mb-2 flex flex-wrap gap-1.5">

@@ -6,7 +6,11 @@ import { foldTerm, searchDocuments } from "@workspace/game-kit/search"
 import { parse } from "yaml"
 
 import { games } from "../src/games"
-import { formatDuration, formatPlayers } from "../src/lib/game-meta"
+import {
+  formatDuration,
+  formatPlayers,
+  formatTimestamp,
+} from "../src/lib/game-meta"
 
 /** The Fiches of a category, read from its YAML: the app bundles them. */
 function readEntries(game: Game, category: string): ReferenceEntry[] {
@@ -37,6 +41,43 @@ function firstBlock(game: Game, entries: ReferenceEntry[]) {
       document.expansion === undefined &&
       document.variant === undefined
   )
+}
+
+/** The id of the Section that holds a base Block, if it is one. */
+function sectionOf(game: Game, blockId: string): string | undefined {
+  const dir = join(import.meta.dirname, "../../../games", game.slug, "rules")
+  return game.sections.find(({ id: sectionId }) => {
+    const source = readFileSync(join(dir, `${sectionId}.mdx`), "utf8")
+    return searchDocuments([{ sectionId, source }], []).some(
+      (document) =>
+        document.kind === "block" &&
+        document.blockId === blockId &&
+        document.expansion === undefined &&
+        document.variant === undefined
+    )
+  })?.id
+}
+
+/** Answers for YouTube, so that no test depends on it. Lists the requests. */
+async function stubYouTube(page: Page): Promise<string[]> {
+  const requests: string[] = []
+  await page.route("https://www.youtube-nocookie.com/**", (route) => {
+    requests.push(route.request().url())
+    return route.fulfill({
+      contentType: "text/html",
+      body: "<!doctype html><title>YouTube</title>",
+    })
+  })
+  return requests
+}
+
+/** The page doesn't scroll sideways. */
+async function expectNoSidewaysScroll(page: Page) {
+  const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }))
+  expect(scrollWidth).toBe(clientWidth)
 }
 
 /** Waits for the service worker to be active and to control the page. */
@@ -153,6 +194,7 @@ for (const game of games) {
     })
 
     test("la barre d'onglets mène à chaque onglet", async ({ page }) => {
+      await stubYouTube(page)
       await page.goto(rulesPath)
       const tabs = page.getByRole("navigation", { name: "Onglets" })
       const steps = [
@@ -172,6 +214,7 @@ for (const game of games) {
     test("l'en-tête montre la Couverture sur chaque onglet", async ({
       page,
     }) => {
+      await stubYouTube(page)
       const header = gameHeader(page, game)
       const image = header.locator("img")
       for (const path of [
@@ -239,10 +282,13 @@ for (const game of games) {
         ).toBeVisible()
       }
 
-      await page.goto(`/${game.slug}/video`)
-      await expect(
-        page.getByText("La Vidéo de règles de ce jeu arrive bientôt.")
-      ).toBeVisible()
+      if (game.videos.length === 0) {
+        await stubYouTube(page)
+        await page.goto(`/${game.slug}/video`)
+        await expect(
+          page.getByText("La Vidéo de règles de ce jeu arrive bientôt.")
+        ).toBeVisible()
+      }
 
       if (game.reference.length === 0) {
         await page.goto(`/${game.slug}/reference`)
@@ -454,11 +500,7 @@ for (const game of games) {
             })
           )
           .toBe(255)
-        const { scrollWidth, clientWidth } = await page.evaluate(() => ({
-          scrollWidth: document.documentElement.scrollWidth,
-          clientWidth: document.documentElement.clientWidth,
-        }))
-        expect(scrollWidth).toBe(clientWidth)
+        await expectNoSidewaysScroll(page)
       })
 
       test("la fenêtre Partie liste les Livrets de la Partie", async ({
@@ -606,6 +648,175 @@ for (const game of games) {
         await page.reload()
         if (rulebook) await expectFirstPage(page, rulebook)
       })
+    }
+
+    const [video] = game.videos
+    if (video) {
+      const videoPath = `/${game.slug}/video`
+      const player = (page: Page) => page.locator("main iframe")
+      const chapters = (page: Page) =>
+        page.getByRole("list", { name: "Chapitres" }).getByRole("link")
+      const embed = `https://www.youtube-nocookie.com/embed/${video.youtubeId}?playsinline=1`
+
+      test("l'onglet Vidéo montre le lecteur et ses chapitres", async ({
+        page,
+      }) => {
+        await stubYouTube(page)
+        await page.goto(videoPath)
+        await expect(player(page)).toHaveAttribute("src", embed)
+        await expect(player(page)).toHaveAttribute("title", video.name)
+        await expect(
+          page.getByRole("heading", { level: 2, name: video.name })
+        ).toBeVisible()
+        await expect(page.getByText(video.channel)).toBeVisible()
+        await expect(chapters(page)).toHaveText(
+          video.chapters.map(
+            ({ time, name }) => `${formatTimestamp(time)} ${name}`
+          )
+        )
+      })
+
+      test("toucher un chapitre y amène le lecteur, encore et encore", async ({
+        page,
+      }) => {
+        const requests = await stubYouTube(page)
+        await page.goto(`${videoPath}?level=full`)
+        await expect.poll(() => requests).toEqual([embed])
+
+        const chapter = chapters(page).last()
+        const time = video.chapters.at(-1)?.time
+        const jump = `${embed}&start=${time}&autoplay=1`
+        await chapter.click()
+        await expect(page).toHaveURL(
+          `${videoPath}?level=full&video=${video.youtubeId}&t=${time}`
+        )
+        await expect(player(page)).toHaveAttribute("src", jump)
+        await expect(player(page)).toBeInViewport()
+        await expect.poll(() => requests).toEqual([embed, jump])
+
+        await chapter.click()
+        await expect.poll(() => requests).toEqual([embed, jump, jump])
+        await chapter.click()
+        await expect.poll(() => requests).toEqual([embed, jump, jump, jump])
+      })
+
+      test("une URL de Vidéo invalide est ignorée", async ({ page }) => {
+        await stubYouTube(page)
+        const errors: Error[] = []
+        page.on("pageerror", (error) => errors.push(error))
+        for (const search of [
+          "t=abc",
+          "t=-5",
+          "t=1.5",
+          "t=",
+          "t=true",
+          `t=${video.duration}`,
+          "video=inconnu&t=39",
+          "video=123&t=39",
+        ]) {
+          await page.goto(`${videoPath}?${search}`)
+          await expect(player(page)).toHaveAttribute("src", embed)
+        }
+        expect(errors).toEqual([])
+      })
+
+      test("couper le réseau remplace le lecteur, le rétablir le ramène", async ({
+        page,
+        context,
+      }) => {
+        await stubYouTube(page)
+        const notice = page.getByText(
+          "La Vidéo de règles demande une connexion."
+        )
+        await page.goto(videoPath)
+        await expect(player(page)).toBeVisible()
+
+        await context.setOffline(true)
+        await expect(notice).toBeVisible()
+        await expect(player(page)).toHaveCount(0)
+        await expect(chapters(page)).toHaveCount(video.chapters.length)
+
+        await context.setOffline(false)
+        await expect(player(page)).toBeVisible()
+        await expect(notice).toHaveCount(0)
+      })
+
+      const linked = video.chapters.flatMap(({ time, block }) => {
+        const sectionId = block && sectionOf(game, block)
+        return sectionId ? [{ time, block, sectionId }] : []
+      })
+      if (linked.length > 0) {
+        test("le lien ▶ d'un Bloc ouvre la Vidéo, Retour ramène à la Section", async ({
+          page,
+        }) => {
+          await stubYouTube(page)
+          for (const { block, sectionId, time } of linked) {
+            const sectionPath = `/${game.slug}/rules/${sectionId}`
+            const section = page.locator(`section[id="${block}"]`)
+            await page.goto(sectionPath)
+            await section
+              .getByRole("link", { name: `Vidéo, ${formatTimestamp(time)}` })
+              .click()
+            await expect(page).toHaveURL(
+              `${videoPath}?video=${video.youtubeId}&t=${time}`
+            )
+            await expect(player(page)).toHaveAttribute(
+              "src",
+              `${embed}&start=${time}&autoplay=1`
+            )
+
+            for (const index of [0, video.chapters.length - 1]) {
+              await chapters(page).nth(index).click()
+              await expect(player(page)).toHaveAttribute(
+                "src",
+                `${embed}&start=${video.chapters[index]?.time}&autoplay=1`
+              )
+            }
+            await page.goBack()
+            await expect(page).toHaveURL(sectionPath)
+            await expect(section).toBeVisible()
+          }
+        })
+
+        test.describe("sur un écran de 360 px", () => {
+          test.use({ viewport: { width: 360, height: 740 } })
+
+          test("la Vidéo et les liens ▶ tiennent dans la largeur", async ({
+            page,
+          }) => {
+            await stubYouTube(page)
+            await page.goto(videoPath)
+            await expect(player(page)).toBeVisible()
+            await expectNoSidewaysScroll(page)
+
+            for (const sectionId of new Set(
+              linked.map(({ sectionId }) => sectionId)
+            )) {
+              await page.goto(`/${game.slug}/rules/${sectionId}`)
+              await expect(
+                page.getByRole("link", { name: /^Vidéo, / }).first()
+              ).toBeVisible()
+              await expectNoSidewaysScroll(page)
+            }
+
+            for (const { block, sectionId, time } of linked) {
+              await page.goto(`/${game.slug}/rules/${sectionId}`)
+              const section = page.locator(`section[id="${block}"]`)
+              const link = await section
+                .getByRole("link", { name: `Vidéo, ${formatTimestamp(time)}` })
+                .boundingBox()
+              expect(link?.height).toBeGreaterThanOrEqual(44)
+              expect(link?.width).toBeGreaterThanOrEqual(44)
+              const pageLink = section.getByRole("link", { name: /^Livret, / })
+              if ((await pageLink.count()) === 0) continue
+              const next = await pageLink.boundingBox()
+              expect((link?.x ?? 0) + (link?.width ?? 0)).toBeLessThanOrEqual(
+                next?.x ?? 0
+              )
+            }
+          })
+        })
+      }
     }
 
     for (const section of game.sections) {

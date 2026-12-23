@@ -38,7 +38,11 @@ export function EntryCard({
             {entry.name}
           </h3>
         </div>
-        <RulebookLink page={entry.page} expansion={entry.expansion} />
+        {entry.page !== undefined && (
+          <div className="-my-2.5 -mr-2 flex shrink-0">
+            <RulebookLink page={entry.page} expansion={entry.expansion} />
+          </div>
+        )}
       </div>
       {expansion && (
         <div className="mb-2 flex flex-wrap gap-1.5">

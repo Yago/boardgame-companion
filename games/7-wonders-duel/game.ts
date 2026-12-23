@@ -109,4 +109,23 @@ export const game: Game = {
       retrieved: "2026-12-14",
     },
   ],
+  videos: [
+    {
+      youtubeId: "VjTToH-E8MQ",
+      name: "TUTO VIDEO - 7 Wonders Duel",
+      channel: "Repos Production",
+      duration: 500,
+      chapters: [
+        { time: 0, name: "Introduction" },
+        { time: 39, name: "Mise en place", block: "board" },
+        { time: 139, name: "Présentation des cartes Âge", block: "age-cards" },
+        { time: 244, name: "Déroulement de la partie", block: "game-flow" },
+        { time: 278, name: "Construire un Bâtiment", block: "build-building" },
+        { time: 366, name: "Construire une Merveille", block: "build-wonder" },
+        { time: 390, name: "Défausser une carte", block: "discard" },
+        { time: 409, name: "Début d'un nouvel Âge", block: "end-of-age" },
+        { time: 441, name: "Fin de partie", block: "game-end" },
+      ],
+    },
+  ],
 }

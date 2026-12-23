@@ -3,11 +3,13 @@ import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 
 import {
+  blockIds,
   checkCover,
   checkDuplicateIds,
   checkReference,
   checkRulebooks,
   checkSection,
+  checkVideos,
   referenceIds,
 } from "../src/check/index.ts"
 
@@ -191,6 +193,83 @@ describe("missing-cover", () => {
           "Couverture : le fichier « cover.webp » n'existe pas dans assets/.",
       },
     ])
+  })
+})
+
+describe("rules videos", () => {
+  // Both names are also elsewhere: a Section's, and the other video's.
+  const source = [
+    'sections: [{ id: "setup", name: "Mise en place" }],',
+    "videos: [",
+    '  { youtubeId: "one", name: "Un", duration: 100, chapters: [',
+    '    { time: 0, name: "Introduction" },',
+    '    { time: 39, name: "Mise en place", block: "board" },',
+    "  ] },",
+    '  { youtubeId: "two", name: "Deux", duration: 100, chapters: [',
+    '    { time: 0, name: "Introduction" },',
+    "    {",
+    "      time: 39,",
+    '      name: "Mise en place",',
+    '      block: "board",',
+    "    },",
+    "  ] },",
+    "]",
+  ].join("\n")
+
+  /** Checks both videos, the second chapter of video `index` changed. */
+  function checkChapter(
+    index: number,
+    change: { time?: number; block?: string }
+  ) {
+    const videos = ["Un", "Deux"].map((name, video) => ({
+      youtubeId: ["one", "two"][video] ?? "",
+      name,
+      channel: "Éditeur",
+      duration: 100,
+      chapters: [
+        { time: 0, name: "Introduction" },
+        {
+          time: 39,
+          name: "Mise en place",
+          block: "board",
+          ...(video === index ? change : {}),
+        },
+      ],
+    }))
+    return checkVideos(videos, ["board", "trade"], source, "game.ts")
+  }
+
+  it("lists the ids of a Section's Blocks", () => {
+    expect(blockIds(read("valid.mdx"))).toEqual(["valid"])
+  })
+
+  it("accepts known Blocks and times within the video", () => {
+    expect(checkChapter(0, {})).toEqual([])
+    expect(checkChapter(0, { time: 0 })).toEqual([])
+    expect(checkChapter(0, { time: 99 })).toEqual([])
+  })
+
+  it.each([
+    [0, 5, "Un"],
+    [1, 10, "Deux"],
+  ])("rejects an unknown Block in video %d", (index, line, name) => {
+    expect(checkChapter(index, { block: "inconnu" })).toEqual([
+      {
+        file: "game.ts",
+        line,
+        rule: "unknown-block",
+        message: `Vidéo « ${name} », chapitre « Mise en place » : aucun Bloc ne porte l'id « inconnu ».`,
+      },
+    ])
+  })
+
+  it.each([-1, 1.5, 100, 101])("rejects the time %d", (time) => {
+    const issues = checkChapter(0, { time })
+    expect(issues).toHaveLength(1)
+    expect(issues[0]).toMatchObject({ rule: "invalid-chapter-time", line: 5 })
+    expect(issues[0]?.message).toContain(
+      `Vidéo « Un », chapitre « Mise en place » : l'horodatage « ${time} »`
+    )
   })
 })
 
