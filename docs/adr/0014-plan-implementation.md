@@ -19,3 +19,5 @@ Découpage en **tranche verticale d'abord**, puis tranches qui l'élargissent. L
 - **Contenu 7WD** : rédigé depuis les Livrets FR (Règles complètes puis Synthèse). Pour chaque Section, une liste d'écarts avec l'ancienne app est tranchée par le Livret, les ambiguïtés étant soumises à l'utilisateur. L'ancienne app est un filet, jamais une source.
 - **7WD « fini »** : checklist de parité avec l'ancienne app + couverture des Livrets sans omission + build et fumée e2e verts.
 - **Skills** : écrites après le bilan de 7WD, tirées de l'expérience réelle, puis validées sur Gwent.
+
+> Révisé le 2026-12-23 (issue #15) : l'ordre de fin devient base et Pantheon complets (#45 à #51) → bilan 7WD → skills (#16, #17) → Agora via `add-game` (#52) → Gwent. « 7WD fini » s'entend hors Agora, et la couverture se lit dans `games/7-wonders-duel/COVERAGE.md`. L'ajout d'Agora sert de premier essai aux skills.

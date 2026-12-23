@@ -104,10 +104,32 @@ short line per transition, e.g. `004-dark-mode #12: gate PASS → reviewing (cod
 decision:
 
 - `ACCEPT`: run `sfkit route <id>`, then `sfkit job advance <id> spec`
-  (it comments on the issue and creates the worktree). Go to **spec**.
+  (it comments on the issue and creates the worktree). Open the follow-up issue
+  if there is one (see **Follow-up issues**). Go to **spec**.
 - `NEEDS-INFO`: `sfkit job advance <id> needs-info`. The job parks until
   the author replies.
 - `REJECT`: `sfkit job advance <id> rejected`.
+
+**Follow-up issues.** The PR closes the whole issue, even when intake kept only
+a first slice. When `intake.md` has a `## Follow-up` section and the job folder
+has no `follow-up.url`, open the issue for the rest now, blocked by this one,
+with `<id>` and `<n>` filled in:
+
+```bash
+J=<repo>/factory/jobs/<id>
+if grep -q '^## Follow-up' "$J/intake.md" && [ ! -s "$J/follow-up.url" ]; then
+  awk 'on; /^## Follow-up/ {on=1}' "$J/intake.md" > "$J/follow-up.md"
+  TITLE=$(sed -n 's/^TITLE: *//p' "$J/follow-up.md" | head -1)
+  { sed '/^TITLE:/d' "$J/follow-up.md"; printf '\nSuite de #%s.\n' <n>; } > "$J/follow-up-body.md"
+  gh issue create --label factory --title "$TITLE" --body-file "$J/follow-up-body.md" > "$J/follow-up.url" &&
+  gh api -X POST "repos/{owner}/{repo}/issues/$(basename "$(cat "$J/follow-up.url")")/dependencies/blocked_by" \
+    -F issue_id="$(gh api "repos/{owner}/{repo}/issues/<n>" -q .id)" --silent
+fi
+```
+
+Report its number in the transition line. If a command fails, tell the user:
+the rest of the request must not be lost. The new issue goes through intake
+like any other once this one closes.
 
 **spec.** Spawn `spec-writer` with `<header>`. When it returns,
 `sfkit job advance <id> build` and go to **build**.

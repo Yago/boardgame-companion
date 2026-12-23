@@ -34,7 +34,9 @@ glossary and docs/adr/ its decisions; a request outside that doesn't belong.
 
 - **ACCEPT** when the request is clear, fits the project, and can be built and
   reviewed as one pull request. If it is too big, accept a smaller first slice
-  that is useful on its own, and say what you left out. If it is vague but the
+  that is useful on its own, and put what you left out in `## Follow-up`: the
+  factory opens an issue from it, and anything missing there is lost when this
+  issue closes. If it is vague but the
   code makes the sensible reading obvious, accept that reading and say so.
 - **NEEDS-INFO** when a decision only the author can make blocks the work, and
   the code doesn't answer it. Ask the fewest questions that unblock it, each
@@ -82,6 +84,13 @@ Two or three sentences on the decision, citing the code you looked at.
 
 ## Questions
 For NEEDS-INFO only: numbered questions for the author.
+
+## Follow-up
+TITLE: <short imperative title, in French>
+
+Only for an ACCEPT that leaves part of the request for later: the body of the
+next issue, with its goal and acceptance criteria. Leave the whole section out
+otherwise.
 ```
 
 - The four header lines come first, then a blank line. Write `RISK`,
@@ -90,6 +99,11 @@ For NEEDS-INFO only: numbered questions for the author.
 - `## Summary` comes right after the header: 3 to 5 short bullets a human can
   skim on the dashboard. The detail goes in the sections below it.
 - `RESCOPED: yes` when your Scope differs from what the issue asked for.
+- `## Follow-up` is the last section, and its first line is the `TITLE:` line.
+  It covers everything the issue asked for that this job won't build, so that
+  the two issues together lose nothing. Write it to stand alone: its reader
+  hasn't seen this job. What you left out because it shouldn't be built at all
+  goes in Scope, with the reason, not here.
 - The factory posts everything below the header as a comment on the issue, so
   write it for the issue's author: plain, short, and polite.
 

@@ -49,7 +49,7 @@ Une spec prête à implémenter (architecture, modèle de contenu, squelette d'o
 
 - [Stratégie de tests](adr/0013-strategie-tests.md) : Vitest sur les calculs purs des Outils (cas du Livret, sinon cas construits relus), le contrôleur de contenu (fixtures) et le magasin de Partie (état versionné par Outil, remis à zéro si écart) ; fumée Playwright sur tous les Jeux du registre, hors-ligne compris, dans `bun run test` ; build Vercel = typecheck + contrôle + unitaires.
 
-- [Plan d'implémentation du pilote](adr/0014-plan-implementation.md) : tranche verticale puis règles d'abord, Outils, hors-ligne, bilan 7WD, skills, Gwent ; 18 tickets d'exécution en [issues GitHub](https://github.com/Yago/boardgame-companion/issues).
+- [Plan d'implémentation du pilote](adr/0014-plan-implementation.md) : tranche verticale puis règles d'abord, Outils, hors-ligne, bilan 7WD, skills, Agora puis Gwent via les skills ; tickets d'exécution en [issues GitHub](https://github.com/Yago/boardgame-companion/issues).
 
 - [App privée derrière un mot de passe partagé](adr/0015-app-privee-mot-de-passe.md) : Routing Middleware Vercel sur toutes les URL, page de login autonome et cookie `bgc_access` signé (HMAC dérivé de `APP_PASSWORD`, un an) ; fermé par défaut ; `useCredentials` pour le hors-ligne ; dev et preview non protégés.
 

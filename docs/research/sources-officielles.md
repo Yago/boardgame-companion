@@ -51,7 +51,7 @@ Copie chez un revendeur, pour info : https://media.play-in.com/pdf/rules_games/7
 | **LudoChrono - 7 Wonders Duel** (2016) | Ludovox | 5 min 10 s | non | https://www.youtube.com/watch?v=wcHPgvhQWvQ |
 | **LudoChrono - 7 Wonders Duel : Pantheon** (2018) | Ludovox | 4 min 37 s | non | https://www.youtube.com/watch?v=u8S4yKMaX3U |
 | **Ludochrono - 7 Wonders Duel – Agora** (2021) | Ludovox | 4 min 32 s | non | https://www.youtube.com/watch?v=RyKDr-Wy_GE |
-| TUTO VIDEO - 7 Wonders Duel (officiel éditeur, 2022) | Repos Production | 8 min 20 s | **oui (10)** | https://www.youtube.com/watch?v=VjTToH-E8MQ |
+| TUTO VIDEO - 7 Wonders Duel (officiel éditeur, 2022) | Repos Production | 8 min 20 s | **oui (9)** | https://www.youtube.com/watch?v=VjTToH-E8MQ |
 | 7 WONDERS DUEL - Le Tutoriel (officiel, 2018) | asmodee France | 9 min 07 s | non | https://www.youtube.com/watch?v=7XTQgcifuzo |
 | Règles de Panthéon en moins de 2 minutes | Je vous explique les règles | 2 min 13 s | oui (10) | https://www.youtube.com/watch?v=eva3VTw0_10 |
 
