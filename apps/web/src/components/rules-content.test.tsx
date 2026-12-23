@@ -8,19 +8,19 @@ import {
 } from "@tanstack/react-router"
 import { game } from "@games/7-wonders-duel"
 import { SessionProvider } from "@workspace/game-kit"
-import type { Level, ReferenceEntry } from "@workspace/game-kit"
+import type { Level, LoadedReferenceEntry } from "@workspace/game-kit"
 import type { ReactNode } from "react"
 import { renderToString } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
 import { Block, RulesContent, Summary, SymbolIcon } from "./rules-content"
 
-const clay: ReferenceEntry = {
+const clay: LoadedReferenceEntry = {
   id: "clay",
-  image: "/assets/clay.webp",
+  image: { src: "/assets/clay.webp", width: 120, height: 120 },
   name: "Argile",
-  summary: "Matière première.",
-  details: "Produite par les cartes marron.",
+  summary: () => "Matière première.",
+  details: () => "Produite par les cartes marron.",
 }
 
 /** Renders `<Symbol id>` in a Section of 7 Wonders Duel at `level`, as HTML. */

@@ -130,9 +130,29 @@ function checkDeclared(
 }
 
 /**
- * Rule "invalid-page": a Block's `page` is an integer from 1, its Rulebook
- * (see `rulebookFor`) exists and has that page.
+ * Rule "invalid-page": the `page` of a Block or a Fiche is an integer from 1,
+ * its Rulebook (see `rulebookFor`) exists and has that page. `source` is the
+ * page as written. Returns what is wrong, if anything.
  */
+function pageError(
+  page: number,
+  source: string,
+  expansion: string | undefined,
+  rulebooks: RulebookPages[]
+): string | undefined {
+  if (!Number.isInteger(page) || page < 1)
+    return `la page « ${source} » n'est pas un entier supérieur ou égal à 1.`
+  const rulebook = rulebookFor(rulebooks, { expansion })
+  if (!rulebook)
+    return expansion === undefined
+      ? "aucun Livret de base n'est déclaré dans game.ts pour sa page."
+      : `aucun Livret de l'Extension « ${expansion} » n'est déclaré dans game.ts pour sa page.`
+  if (rulebook.pages !== undefined && page > rulebook.pages)
+    return `la page ${page} dépasse les ${rulebook.pages} pages du Livret « ${rulebook.id} ».`
+  return undefined
+}
+
+/** Rule "invalid-page", for a Block. */
 function checkPage(
   block: MdxJsxFlowElement,
   file: string,
@@ -140,32 +160,21 @@ function checkPage(
 ): Issue[] {
   const source = attributeSource(block, "page")
   if (source === undefined) return []
-  const issue = (message: string): Issue[] => [
+  const error = pageError(
+    Number(source.trim()),
+    source,
+    attribute(block, "expansion"),
+    rulebooks
+  )
+  if (error === undefined) return []
+  return [
     {
       file,
       line: block.position?.start.line ?? 0,
       rule: "invalid-page",
-      message: `Bloc « ${blockId(block)} » : ${message}`,
+      message: `Bloc « ${blockId(block)} » : ${error}`,
     },
   ]
-  const page = Number(source.trim())
-  if (!Number.isInteger(page) || page < 1)
-    return issue(
-      `la page « ${source} » n'est pas un entier supérieur ou égal à 1.`
-    )
-  const expansion = attribute(block, "expansion")
-  const rulebook = rulebookFor(rulebooks, { expansion })
-  if (!rulebook)
-    return issue(
-      expansion === undefined
-        ? "aucun Livret de base n'est déclaré dans game.ts pour sa page."
-        : `aucun Livret de l'Extension « ${expansion} » n'est déclaré dans game.ts pour sa page.`
-    )
-  if (rulebook.pages !== undefined && page > rulebook.pages)
-    return issue(
-      `la page ${page} dépasse les ${rulebook.pages} pages du Livret « ${rulebook.id} ».`
-    )
-  return []
 }
 
 /**
@@ -187,23 +196,35 @@ function checkFigure(
     }))
 }
 
-/** Rule "unknown-symbol": every `<Symbol>` cites the id of a Fiche. */
+/**
+ * Rule "unknown-symbol": every `<Symbol>` cites the id of a Fiche. Returns
+ * what is wrong, if anything.
+ */
+function symbolError(
+  symbol: MdxJsxFlowElement | MdxJsxTextElement,
+  entryIds: string[]
+): string | undefined {
+  const id = attribute(symbol, "id")
+  if (id === undefined) return "<Symbol> sans id."
+  if (!entryIds.includes(id))
+    return `<Symbol> « ${id} » : aucune Fiche ne porte cet id.`
+  return undefined
+}
+
+/** Rule "unknown-symbol", for a `<Symbol>` of a Section. */
 function checkSymbol(
   symbol: MdxJsxFlowElement | MdxJsxTextElement,
   file: string,
   entryIds: string[]
 ): Issue[] {
-  const id = attribute(symbol, "id")
-  if (id !== undefined && entryIds.includes(id)) return []
+  const error = symbolError(symbol, entryIds)
+  if (error === undefined) return []
   return [
     {
       file,
       line: symbol.position?.start.line ?? 0,
       rule: "unknown-symbol",
-      message:
-        id === undefined
-          ? "<Symbol> sans id."
-          : `<Symbol> « ${id} » : aucune Fiche ne porte cet id.`,
+      message: error,
     },
   ]
 }
@@ -292,51 +313,93 @@ export interface EntryId {
   line: number
 }
 
-const entryFieldsSchema = referenceEntrySchema.omit({ image: true })
+/**
+ * The ids of the Fiches of one `reference/<category>.yaml` source: those of
+ * the whole Game serve `checkDuplicateIds` and the rule "unknown-symbol".
+ * `file` only labels them.
+ */
+export function referenceIds(source: string, file: string): EntryId[] {
+  const lineCounter = new LineCounter()
+  const document = parseDocument(source, { lineCounter })
+  if (document.errors.length > 0 || !isSeq(document.contents)) return []
+  return document.contents.items.flatMap((node) => {
+    const id = isMap(node) ? node.get("id") : undefined
+    if (!isMap(node) || typeof id !== "string" || id === "") return []
+    return [{ id, file, line: lineCounter.linePos(node.range?.[0] ?? 0).line }]
+  })
+}
+
+/**
+ * Rules "invalid-entry" and "unknown-symbol", for a text of a Fiche: the MDX
+ * parser reads it, and its `<Symbol>`s cite Fiches of the Game.
+ */
+function checkText(
+  field: "summary" | "details",
+  text: string,
+  entryIds: string[]
+): { rule: Issue["rule"]; message: string }[] {
+  let tree: Root
+  try {
+    tree = parser.parse(text) as Root
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error)
+    return [
+      {
+        rule: "invalid-entry",
+        message: `\`${field}\` illisible en MDX : ${reason.split("\n")[0]}`,
+      },
+    ]
+  }
+  return [...symbols(tree.children)].flatMap((symbol) => {
+    const error = symbolError(symbol, entryIds)
+    if (error === undefined) return []
+    return [
+      { rule: "unknown-symbol" as const, message: `\`${field}\` : ${error}` },
+    ]
+  })
+}
+
+// `image` and `page` have their own rules.
+const entryFieldsSchema = referenceEntrySchema.omit({ image: true, page: true })
 
 /**
  * Checks one `reference/<category>.yaml` source: rules "invalid-entry",
- * "missing-image" and "unknown-expansion". `assets` lists the file names in
- * the Game's `assets/`; `file` only labels the issues. Returns the ids of its
- * Fiches too, for `checkDuplicateIds` over the whole Game.
+ * "missing-image", "unknown-expansion", "invalid-page" and "unknown-symbol".
+ * `assets` lists the file names in the Game's `assets/`, `entryIds` the ids
+ * of all its Fiches; `file` only labels the issues.
  */
 export function checkReference(
   source: string,
   file: string,
   declared: Pick<Declared, "expansions">,
-  assets: string[]
-): { issues: Issue[]; ids: EntryId[] } {
+  assets: string[],
+  entryIds: string[],
+  rulebooks: RulebookPages[]
+): Issue[] {
   const lineCounter = new LineCounter()
   const document = parseDocument(source, { lineCounter })
   const lineAt = (offset: number) => lineCounter.linePos(offset).line
   const [error] = document.errors
   if (error)
-    return {
-      issues: [
-        {
-          file,
-          line: lineAt(error.pos[0]),
-          rule: "invalid-entry",
-          message: `YAML illisible : ${error.message.split("\n")[0]}`,
-        },
-      ],
-      ids: [],
-    }
+    return [
+      {
+        file,
+        line: lineAt(error.pos[0]),
+        rule: "invalid-entry",
+        message: `YAML illisible : ${error.message.split("\n")[0]}`,
+      },
+    ]
   if (!isSeq(document.contents))
-    return {
-      issues: [
-        {
-          file,
-          line: 1,
-          rule: "invalid-entry",
-          message: "le fichier doit être une liste de Fiches.",
-        },
-      ],
-      ids: [],
-    }
+    return [
+      {
+        file,
+        line: 1,
+        rule: "invalid-entry",
+        message: "le fichier doit être une liste de Fiches.",
+      },
+    ]
 
   const issues: Issue[] = []
-  const ids: EntryId[] = []
   for (const node of document.contents.items) {
     const line = lineAt(isMap(node) ? (node.range?.[0] ?? 0) : 0)
     const entry: unknown = isMap(node) ? node.toJSON() : undefined
@@ -357,7 +420,6 @@ export function checkReference(
       rule,
       message: `Fiche « ${id} » : ${message}`,
     })
-    if (id !== "?") ids.push({ id, file, line })
 
     const parsed = entryFieldsSchema.safeParse(entry)
     if (!parsed.success) {
@@ -369,7 +431,13 @@ export function checkReference(
         )
       )
     }
-    const { image, expansion } = fields
+    for (const field of ["summary", "details"] as const) {
+      const text = fields[field]
+      if (typeof text !== "string") continue
+      for (const { rule, message } of checkText(field, text, entryIds))
+        issues.push(issue(rule, message))
+    }
+    const { image, expansion, page } = fields
     if (typeof image !== "string" || image === "")
       issues.push(issue("missing-image", "il manque `image`."))
     else if (!assets.includes(image))
@@ -389,8 +457,21 @@ export function checkReference(
           `l'Extension « ${expansion} » n'est pas déclarée dans game.ts.`
         )
       )
+    // An `expansion` that is no string is already an "invalid-entry".
+    if (
+      page !== undefined &&
+      (expansion === undefined || typeof expansion === "string")
+    ) {
+      const error = pageError(
+        typeof page === "number" ? page : NaN,
+        typeof page === "number" ? String(page) : JSON.stringify(page),
+        expansion,
+        rulebooks
+      )
+      if (error !== undefined) issues.push(issue("invalid-page", error))
+    }
   }
-  return { issues, ids }
+  return issues
 }
 
 /** Rule "duplicate-id": no two Fiches of a Game share an id. */

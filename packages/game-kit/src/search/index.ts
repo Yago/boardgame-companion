@@ -98,14 +98,19 @@ function blockDocuments(
   })
 }
 
-function entryDocument(entry: ReferenceEntry): EntryDocument {
+function entryDocument(
+  entry: ReferenceEntry,
+  names: Map<string, string>
+): EntryDocument {
+  const text = (source: string) =>
+    tidy(plainText(parser.parse(source) as Root, names))
   return {
     id: `entry:${entry.id}`,
     kind: "entry",
     entryId: entry.id,
     name: entry.name,
-    summary: entry.summary,
-    details: entry.details,
+    summary: text(entry.summary),
+    details: text(entry.details),
     ...(entry.expansion !== undefined && { expansion: entry.expansion }),
   }
 }
@@ -121,7 +126,7 @@ export function searchDocuments(
   const names = new Map(entries.map((entry) => [entry.id, entry.name]))
   return [
     ...sections.flatMap((section) => blockDocuments(section, names)),
-    ...entries.map(entryDocument),
+    ...entries.map((entry) => entryDocument(entry, names)),
   ]
 }
 

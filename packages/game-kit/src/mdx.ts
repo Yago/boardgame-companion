@@ -4,7 +4,7 @@ import remarkMdx from "remark-mdx"
 import remarkParse from "remark-parse"
 import { unified } from "unified"
 
-/** Parses a Section's MDX source into its syntax tree. */
+/** Parses the MDX source of a Section or of a Fiche's text into its syntax tree. */
 export const parser = unified().use(remarkParse).use(remarkMdx)
 
 export function isElement(

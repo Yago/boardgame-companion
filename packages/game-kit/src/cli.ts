@@ -16,6 +16,7 @@ import {
   checkRulebooks,
   checkSection,
   formatIssue,
+  referenceIds,
   type EntryId,
   type Issue,
   type RulebookPages,
@@ -42,13 +43,16 @@ for await (const path of new Glob("assets/**/*").scan(root))
   assets.push(relative("assets", path))
 issues.push(...checkCover(game.cover, assets, manifest, label("game.ts")))
 
-const ids: EntryId[] = []
-for await (const path of new Glob("reference/*.yaml").scan(root)) {
-  const source = await readFile(join(root, path), "utf8")
-  const checked = checkReference(source, label(path), declared, assets)
-  issues.push(...checked.issues)
-  ids.push(...checked.ids)
-}
+// Read first: a `<Symbol>` may cite a Fiche of any category.
+const references: { file: string; source: string }[] = []
+for await (const path of new Glob("reference/*.yaml").scan(root))
+  references.push({
+    file: label(path),
+    source: await readFile(join(root, path), "utf8"),
+  })
+const ids: EntryId[] = references.flatMap(({ file, source }) =>
+  referenceIds(source, file)
+)
 issues.push(...checkDuplicateIds(ids))
 const entryIds = ids.map(({ id }) => id)
 
@@ -69,6 +73,11 @@ for (const rulebook of game.rulebooks) {
   rulebooks.push({ ...rulebook, pages: (await task.promise).numPages })
   await task.destroy()
 }
+
+for (const { file, source } of references)
+  issues.push(
+    ...checkReference(source, file, declared, assets, entryIds, rulebooks)
+  )
 
 let files = 0
 for await (const path of new Glob("rules/**/*.mdx").scan(root)) {

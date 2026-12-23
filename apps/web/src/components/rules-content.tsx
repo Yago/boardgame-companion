@@ -9,7 +9,7 @@ import type {
   BlockProps,
   FigureProps,
   Level,
-  ReferenceEntry,
+  LoadedReferenceEntry,
   SymbolProps,
 } from "@workspace/game-kit"
 import { MDXProvider } from "@mdx-js/react"
@@ -24,11 +24,38 @@ import {
 } from "react"
 
 const LevelContext = createContext<Level>("summary")
-const ReferenceContext = createContext<ReferenceEntry[]>([])
+const ReferenceContext = createContext<LoadedReferenceEntry[]>([])
 
 /** Wraps a Block's Synthèse in a Section's MDX. */
 export function Summary({ children }: { children?: ReactNode }) {
   return <>{children}</>
+}
+
+/**
+ * « p. N »: links the `page` of a Block or a Fiche to that page of its
+ * Rulebook, keeping the level. Renders nothing without a page.
+ */
+export function RulebookLink({
+  page,
+  expansion,
+}: Pick<BlockProps, "page" | "expansion">) {
+  const { game } = useRouteContext({ from: "/$gameSlug" })
+  const level = use(LevelContext)
+  const rulebook =
+    page === undefined ? undefined : rulebookFor(game.rulebooks, { expansion })
+  if (!rulebook) return null
+
+  return (
+    <Link
+      to="/$gameSlug/rulebooks/$rulebookId"
+      params={{ gameSlug: game.slug, rulebookId: rulebook.id }}
+      search={level === "full" ? { level, page } : { page }}
+      aria-label={`Livret, page ${page}`}
+      className="-my-2.5 -mr-2 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full px-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
+    >
+      {`p. ${page}`}
+    </Link>
+  )
 }
 
 /**
@@ -50,8 +77,6 @@ export function Block({
   if (!isBlockShown({ expansion, variant }, session)) return null
   const blockExpansion = game.expansions.find(({ id }) => id === expansion)
   const blockVariant = game.variants.find(({ id }) => id === variant)
-  const rulebook =
-    page === undefined ? undefined : rulebookFor(game.rulebooks, { expansion })
   const isSummary = (child: ReactNode) =>
     isValidElement(child) && child.type === Summary
   const parts = Children.toArray(children).filter((child) =>
@@ -68,17 +93,7 @@ export function Block({
         <h2 id={`${id}-title`} className="text-lg font-extrabold">
           {title}
         </h2>
-        {rulebook && (
-          <Link
-            to="/$gameSlug/rulebooks/$rulebookId"
-            params={{ gameSlug: game.slug, rulebookId: rulebook.id }}
-            search={level === "full" ? { level, page } : { page }}
-            aria-label={`Livret, page ${page}`}
-            className="-my-2.5 -mr-2 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full px-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
-          >
-            {`p. ${page}`}
-          </Link>
-        )}
+        <RulebookLink page={page} expansion={expansion} />
       </div>
       {(blockExpansion || blockVariant) && (
         <div className="mb-2 flex flex-wrap gap-1.5">
@@ -127,9 +142,11 @@ export function SymbolIcon({ id }: SymbolProps) {
       params={{ gameSlug }}
       search={level === "full" ? { level } : {}}
       hash={entry.id}
+      // In the Reference Tab, only the anchor of the URL is the current page.
+      activeOptions={{ includeHash: true }}
     >
       <img
-        src={entry.image}
+        src={entry.image.src}
         alt={entry.name}
         className="inline-block h-[1em] w-auto align-baseline"
       />
@@ -153,14 +170,17 @@ const components: MDXComponents = {
   ),
 }
 
-/** Renders a Section's MDX at the given level, its Symbols from `entries`. */
+/**
+ * Renders the MDX of a Section or of Fiches at the given level, its Symbols
+ * from `entries`.
+ */
 export function RulesContent({
   level,
   entries,
   children,
 }: {
   level: Level
-  entries: ReferenceEntry[]
+  entries: LoadedReferenceEntry[]
   children: ReactNode
 }) {
   return (

@@ -1,0 +1,5 @@
+- id: entry-symbol-in-summary
+  image: clay.webp
+  name: Argile
+  summary: Elle coûte <Symbol id="inconnu" />.
+  details: Produite par les cartes marron.
