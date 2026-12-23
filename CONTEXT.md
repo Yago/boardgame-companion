@@ -13,6 +13,11 @@ Un jeu de plateau couvert par l'application, avec son contenu de règles, ses ou
 Code : `Game`
 _Avoid_: Titre, boîte
 
+**Couverture**:
+L'illustration de la boîte d'un jeu, sans son titre ni son cadre, qui représente ce jeu dans l'application. Chaque jeu en a une seule.
+Code : `Cover`
+_Avoid_: Vignette, image de boîte, visuel
+
 **Extension**:
 Module officiel d'un jeu, activable ou non pour une partie, qui ajoute ou modifie des règles et des outils.
 Code : `Expansion`

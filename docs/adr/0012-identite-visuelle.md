@@ -23,3 +23,5 @@ Direction **C « Étagère »**, d'après le langage visuel d'Overboard, avec l'
 - **Mode sombre** : une version sombre de C (même structure et même orange sur fond brun très foncé), au **choix manuel** dans l'app : Clair, Sombre ou Système. Le choix est une préférence de l'appareil, hors Partie.
 
 Prototype (jetable, jamais fusionné) : branche `prototype/identite-visuelle` (8561df6), `apps/web/src/prototype/identity/`, `?variant=C`.
+
+> Précisé le 2026-12-23 (issues #41 et #42) : la Couverture est l'illustration de la boîte sans titre ni cadre, une seule par Jeu, déclarée dans `game.ts` et obligatoire : le repli dégradé + initiales disparaît. Elle est carrée sur l'accueil, et non en portrait. Dans l'en-tête du Jeu, elle passe en fond sous un voile teinté par l'`accent`, sans changer la hauteur, avec un point de cadrage facultatif.

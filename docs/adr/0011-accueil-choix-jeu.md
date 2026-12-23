@@ -29,3 +29,5 @@ Prototype (source primaire) sur la branche jetable `prototype/accueil` (commit 5
   - le manifeste `game.ts` déclare une couverture ou vignette, le nombre de joueurs et la durée ;
   - la Partie enregistre sa date de dernière activité.
   - Le visuel de la couverture (illustration ou dégradé) relève de [Identité visuelle](0012-identite-visuelle.md).
+
+> Précisé le 2026-12-23 (issue #41) : la liste à vignettes de la bibliothèque devient une suite de grandes cartes carrées, une par Jeu, avec la Couverture en fond et le nom, le nombre de joueurs et la durée par-dessus. Le filtre par nom ne change pas.
