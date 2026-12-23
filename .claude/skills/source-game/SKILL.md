@@ -60,7 +60,8 @@ Done when each video has these three values, or you know there is none.
 count, and text layer or scan; for each video, its title, channel and
 duration; and what you couldn't find. For a new Game, add the players, duration
 and age you will declare. For a scan, say that its transcription will need a
-human proofreading.
+human proofreading. Dispatched, also return the path of each downloaded PDF, so
+that the next agent can reuse it.
 
 **Wait for** an explicit confirmation of the edition and of every Rulebook.
 After a correction, go back to the step it touches and present again.

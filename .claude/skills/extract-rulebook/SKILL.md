@@ -26,6 +26,8 @@ be made again.
 
 ### 1. Diagnose
 
+Note the output of `git status --short -uall` first: step 6 compares with it.
+
 ```bash
 pdfinfo "$PDF"             # pages, page size
 pdffonts "$PDF"            # fonts: none in a scan
@@ -129,9 +131,15 @@ The pages at the end of a Rulebook are the ones that get lost, since no common
 Section calls for them: symbol and effect descriptions go to a reference
 category, the card list to a Block of a named Section.
 
+Every pictogram of the glossary needs a category too. If no page describes it,
+name its category in the row of the first page that prints it: `write-reference`
+only follows these rows.
+
 The table replaces a single « Manque » written for the whole Rulebook. Rows
 that already name Blocks or entries stay.
 
-Done when the table has as many rows as the PDF has pages, and
-`git status --short` lists only the transcription, the README and
-`COVERAGE.md`. The checks keep the state they had before the phase.
+Done when the table has as many rows as the PDF has pages, and this phase added
+or changed no file of the repo besides the transcription, the README and
+`COVERAGE.md`: compare `git status --short -uall` with its output from before
+step 1. Files left uncommitted by earlier phases are expected there. The checks
+keep the state they had before the phase.

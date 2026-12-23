@@ -90,6 +90,7 @@ Cover. `PDF` and `WORK` are those of
 1. **Get the pixels.** Render the page:
 
    ```bash
+   mkdir -p "$WORK"
    pdftoppm -r 300 -f <page> -singlefile -png "$PDF" "$WORK/render"
    ```
 
