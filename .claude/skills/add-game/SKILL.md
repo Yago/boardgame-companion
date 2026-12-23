@@ -37,8 +37,8 @@ that isn't finished for the scope.
 | 2   | `extract-rulebook` | every Rulebook of the scope has its `.md`, with one `<!-- page N -->` per PDF page, and `games/<slug>/COVERAGE.md` has one row per page of it, or excludes the whole Rulebook with a reason                                                       |
 | 3   | `write-reference`  | no row of the scope is marked « Manque » for a reference category                                                                                                                                                                                 |
 | 4   | `write-rules`      | no row of the scope is marked « Manque », and every Block of the scope has its `<Summary>`                                                                                                                                                        |
-| 5   | `chapter-video`    | its own `SKILL.md` says                                                                                                                                                                                                                           |
-| 6   | `build-tools`      | its own `SKILL.md` says; it will bring its own human stop, the choice of Tools                                                                                                                                                                    |
+| 5   | `chapter-video`    | every video of the scope in `game.ts` has at least one chapter and its line under `## Vidéos de règles` in `COVERAGE.md`, or that section says the scope has no video                                                                             |
+| 6   | `build-tools`      | `## Validations` in `COVERAGE.md` has the dated choice of Tools for the scope, « aucun » included, every Tool it names is declared in `game.ts` with its tests in `test/`, and nothing there is still « à modifier » or « à valider »             |
 
 - Without a dated confirmation, `source-game` is next, whatever else exists:
   it checks what is there, gets it confirmed, and adds only what is missing.
@@ -61,24 +61,22 @@ Go through the table in order, from the next phase to the last.
   user: it ends and returns what to present. Present it, then wait for an
   explicit answer. Dispatch the rest of the phase with that answer, verbatim:
   its agent starts by recording the validation.
-- **`chapter-video` and `build-tools`**: look for
-  `.claude/skills/<phase>/SKILL.md` when you reach the step. If it exists, run
-  it like any other phase. If it doesn't, tell the user the step is not done,
-  carry it to the final report and move on: its work waits for its skill.
+- **A phase the user leaves unfinished**, such as `chapter-video` for a video
+  whose chapters nobody can give: carry it to the final report and move on.
 
-Done when each of the six phases is finished or announced as not done.
+Done when each of the six phases is finished, or left unfinished by the user.
 
 ### 4. Check and report
 
 Run `bun run test` and `bun run build` from the repo root. The build is green.
 The only red the tests may show is the one `source-game` names for a video
-without chapters, while `chapter-video` is not done.
+without chapters, when the user left `chapter-video` unfinished.
 
 Then report to the user:
 
 - what is covered, and what is missing: the « Manque » rows left;
 - the ambiguities and errors of the Rulebooks, with what was decided;
-- the steps not done, the `game-kit` limits met, and any red left;
+- the phases left unfinished, the `game-kit` limits met, and any red left;
 - the Summary and the Reference to proofread, with their URLs;
 - every fix made outside the skills, by you or by the user. Each one is a
   defect of the skill concerned: name the skill and the correction it needs
@@ -91,10 +89,10 @@ Every phase follows these rules, dispatched from here or launched alone.
 - **Scope**: « jeu entier », one Expansion or one Variant. Launched alone
   without one, ask for it.
 - **Batch**: a session covers at most one Section, one Expansion for one type
-  of content (Blocks or reference entries), or one to two families of
-  reference entries. A bigger scope is a list of batches: do yours, name the
-  others in your report. Batches of one Game run one after the other, because
-  they all edit `game.ts` and `COVERAGE.md`.
+  of content (Blocks or reference entries), one to two families of reference
+  entries, one video or one Tool. A bigger scope is a list of batches: do
+  yours, name the others in your report. Batches of one Game run one after the
+  other, because they all edit `game.ts` and `COVERAGE.md`.
 - **Missing input**: stop and name the phase that produces it.
 - **Re-run**: read what exists and add only what is missing. Text covered by a
   dated validation is settled: propose a change to the user before making it.
