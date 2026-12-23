@@ -20,4 +20,18 @@ describe("rulebookFor", () => {
   it("gives an Expansion Block without Rulebook none", () => {
     expect(rulebookFor(rulebooks, { expansion: "agora" })).toBeUndefined()
   })
+
+  it("gives a Fiche the Rulebook it names, whatever its Expansion", () => {
+    expect(rulebookFor(rulebooks, { rulebook: "helpsheet" })).toBe(helpsheet)
+    expect(
+      rulebookFor(rulebooks, { rulebook: "helpsheet", expansion: "pantheon" })
+    ).toBe(helpsheet)
+  })
+
+  it("gives a Fiche naming an unknown Rulebook none", () => {
+    expect(rulebookFor(rulebooks, { rulebook: "inconnu" })).toBeUndefined()
+    expect(
+      rulebookFor(rulebooks, { rulebook: "inconnu", expansion: "pantheon" })
+    ).toBeUndefined()
+  })
 })

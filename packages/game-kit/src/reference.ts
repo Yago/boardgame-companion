@@ -18,6 +18,8 @@ export const referenceEntrySchema = z.object({
   details: z.string().min(1),
   /** Page index in the Rulebook PDF (1 = first page of the file). */
   page: z.number().int().min(1).optional(),
+  /** Id of the Rulebook `page` points to, instead of the default one. */
+  rulebook: z.string().optional(),
   /** Id of the Expansion it belongs to: shown only while it is active. */
   expansion: z.string().optional(),
 })

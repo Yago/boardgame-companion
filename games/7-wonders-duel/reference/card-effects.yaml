@@ -1,0 +1,128 @@
+- id: single-production
+  image: single-production.webp
+  name: Production simple
+  page: 15
+  summary: >-
+    La carte produit la ressource représentée, à raison d'une unité.
+  details: |-
+    La carte produit la matière première représentée : <Symbol id="clay" /> Argile, <Symbol id="wood" /> Bois ou <Symbol id="stone" /> Pierre.
+
+    Ou bien elle produit le produit manufacturé représenté : <Symbol id="glass" /> Verre ou <Symbol id="papyrus" /> Papyrus.
+- id: double-production
+  image: double-production.webp
+  name: Production double
+  page: 15
+  summary: >-
+    La carte produit deux unités de la matière première représentée.
+  details: |-
+    La carte produit deux unités de la matière première représentée : 2 <Symbol id="clay" /> Argiles, 2 <Symbol id="wood" /> Bois ou 2 <Symbol id="stone" /> Pierres.
+- id: raw-material-choice
+  image: raw-material-choice.webp
+  name: Matière première au choix
+  page: 15
+  summary: >-
+    À chaque tour, vous disposez d'une unité de Bois, d'Argile ou de Pierre,
+    au choix. Sans impact sur le coût du commerce.
+  details: |-
+    La carte produit à chaque tour, pour le joueur, une unité de l'une des 3 matières premières représentées : <Symbol id="wood" /> Bois, <Symbol id="clay" /> Argile ou <Symbol id="stone" /> Pierre.
+
+    Précision : cette production n'a pas d'impact sur le coût du commerce.
+- id: manufactured-good-choice
+  image: manufactured-good-choice.webp
+  name: Produit manufacturé au choix
+  page: 15
+  summary: >-
+    À chaque tour, vous disposez d'une unité de Verre ou de Papyrus, au choix.
+    Sans impact sur le coût du commerce.
+  details: |-
+    La carte produit à chaque tour, pour le joueur, une unité de l'un des 2 produits manufacturés représentés : <Symbol id="glass" /> Verre ou <Symbol id="papyrus" /> Papyrus.
+
+    Précision : cette production n'a pas d'impact sur le coût du commerce.
+- id: fixed-price-raw-material
+  image: fixed-price-raw-material.webp
+  name: "Prix fixe : une matière première"
+  page: 15
+  summary: >-
+    À partir du tour suivant, vous achetez la ressource indiquée à la banque
+    pour 1 pièce l'unité.
+  details: |-
+    La carte change la règle de commerce pour la ressource indiquée : <Symbol id="stone" /> Pierre, <Symbol id="clay" /> Argile ou <Symbol id="wood" /> Bois.
+
+    À partir du tour suivant, le joueur achète la ressource indiquée à la banque au **coût fixe de 1 pièce l'unité**.
+- id: fixed-price-manufactured-goods
+  image: fixed-price-manufactured-goods.webp
+  name: "Prix fixe : Verre et Papyrus"
+  page: 15
+  summary: >-
+    À partir du tour suivant, vous achetez le Verre et le Papyrus à la banque
+    pour 1 pièce l'unité.
+  details: |-
+    La carte change la règle de commerce pour les 2 ressources indiquées : <Symbol id="papyrus" /> Papyrus et <Symbol id="glass" /> Verre.
+
+    À partir du tour suivant, le joueur achète les 2 ressources indiquées à la banque au **coût fixe de 1 pièce l'unité**.
+- id: immediate-coins
+  image: immediate-coins.webp
+  name: Pièces immédiates
+  page: 15
+  summary: >-
+    Vous prenez le nombre de pièces indiqué à la banque, une seule fois, quand
+    vous construisez la carte.
+  details: |-
+    La carte rapporte le nombre de pièces indiqué.
+
+    Les pièces sont prises à la banque, une et une seule fois, au moment où la carte est construite.
+- id: coins-per-wonder
+  image: coins-per-wonder.webp
+  name: Pièces par Merveille
+  page: 15
+  summary: >-
+    Au moment où vous construisez la carte, comptez les Merveilles construites
+    dans votre cité : 2 pièces chacune, une seule fois.
+  details: |-
+    La carte rapporte 2 pièces par Merveille construite dans la cité du joueur au moment où elle est construite.
+
+    Le compte se fait au moment où la carte est construite. Les pièces sont prises à la banque, une et une seule fois, à ce moment-là.
+- id: coins-per-grey-card
+  image: coins-per-grey-card.webp
+  name: Pièces par carte grise
+  page: 15
+  summary: >-
+    Au moment où vous construisez la carte, comptez les cartes grises de votre
+    cité : 3 pièces chacune, une seule fois.
+  details: |-
+    La carte rapporte 3 pièces par carte grise construite dans la cité du joueur au moment où elle est construite.
+
+    Le compte se fait au moment où la carte est construite. Les pièces sont prises à la banque, une et une seule fois, à ce moment-là.
+- id: coins-per-brown-card
+  image: coins-per-brown-card.webp
+  name: Pièces par carte marron
+  page: 15
+  summary: >-
+    Au moment où vous construisez la carte, comptez les cartes marron de votre
+    cité : 2 pièces chacune, une seule fois.
+  details: |-
+    La carte rapporte 2 pièces par carte marron dans la cité du joueur au moment où elle est construite.
+
+    Le compte se fait au moment où la carte est construite. Les pièces sont prises à la banque, une et une seule fois, à ce moment-là.
+- id: coins-per-yellow-card
+  image: coins-per-yellow-card.webp
+  name: Pièces par carte jaune
+  page: 15
+  summary: >-
+    Au moment où vous construisez la carte, comptez les cartes jaunes de votre
+    cité, elle comprise : 1 pièce chacune, une seule fois.
+  details: |-
+    La carte rapporte 1 pièce par carte jaune (elle comprise) dans la cité du joueur au moment où elle est construite.
+
+    Le compte se fait au moment où la carte est construite. Les pièces sont prises à la banque, une et une seule fois, à ce moment-là.
+- id: coins-per-red-card
+  image: coins-per-red-card.webp
+  name: Pièces par carte rouge
+  page: 15
+  summary: >-
+    Au moment où vous construisez la carte, comptez les cartes rouges de votre
+    cité : 1 pièce chacune, une seule fois.
+  details: |-
+    La carte rapporte 1 pièce par carte rouge dans la cité du joueur au moment où elle est construite.
+
+    Le compte se fait au moment où la carte est construite. Les pièces sont prises à la banque, une et une seule fois, à ce moment-là.

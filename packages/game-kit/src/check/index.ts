@@ -12,7 +12,7 @@ import {
   symbols,
 } from "../mdx.ts"
 import type { Cover, Rulebook, RulesVideo } from "../index.ts"
-import { referenceEntrySchema } from "../reference.ts"
+import { referenceEntrySchema, type ReferenceEntry } from "../reference.ts"
 import { rulebookFor } from "../rulebook.ts"
 import { hiddenWithIds } from "../session/filter.ts"
 
@@ -31,6 +31,7 @@ export interface Issue {
     | "missing-cover"
     | "missing-rulebook"
     | "invalid-page"
+    | "unknown-rulebook"
     | "unknown-block"
     | "invalid-chapter-time"
   message: string
@@ -139,16 +140,16 @@ function checkDeclared(
 function pageError(
   page: number,
   source: string,
-  expansion: string | undefined,
+  target: Pick<ReferenceEntry, "expansion" | "rulebook">,
   rulebooks: RulebookPages[]
 ): string | undefined {
   if (!Number.isInteger(page) || page < 1)
     return `la page « ${source} » n'est pas un entier supérieur ou égal à 1.`
-  const rulebook = rulebookFor(rulebooks, { expansion })
+  const rulebook = rulebookFor(rulebooks, target)
   if (!rulebook)
-    return expansion === undefined
+    return target.expansion === undefined
       ? "aucun Livret de base n'est déclaré dans game.ts pour sa page."
-      : `aucun Livret de l'Extension « ${expansion} » n'est déclaré dans game.ts pour sa page.`
+      : `aucun Livret de l'Extension « ${target.expansion} » n'est déclaré dans game.ts pour sa page.`
   if (rulebook.pages !== undefined && page > rulebook.pages)
     return `la page ${page} dépasse les ${rulebook.pages} pages du Livret « ${rulebook.id} ».`
   return undefined
@@ -165,7 +166,7 @@ function checkPage(
   const error = pageError(
     Number(source.trim()),
     source,
-    attribute(block, "expansion"),
+    { expansion: attribute(block, "expansion") },
     rulebooks
   )
   if (error === undefined) return []
@@ -423,7 +424,8 @@ const entryFieldsSchema = referenceEntrySchema.omit({ image: true, page: true })
 
 /**
  * Checks one `reference/<category>.yaml` source: rules "invalid-entry",
- * "missing-image", "unknown-expansion", "invalid-page" and "unknown-symbol".
+ * "missing-image", "unknown-expansion", "unknown-rulebook", "invalid-page"
+ * and "unknown-symbol".
  * `assets` lists the file names in the Game's `assets/`, `entryIds` the ids
  * of all its Fiches; `file` only labels the issues.
  */
@@ -496,7 +498,7 @@ export function checkReference(
       for (const { rule, message } of checkText(field, text, entryIds))
         issues.push(issue(rule, message))
     }
-    const { image, expansion, page } = fields
+    const { image, expansion, page, rulebook } = fields
     if (typeof image !== "string" || image === "")
       issues.push(issue("missing-image", "il manque `image`."))
     else if (!assets.includes(image))
@@ -516,15 +518,28 @@ export function checkReference(
           `l'Extension « ${expansion} » n'est pas déclarée dans game.ts.`
         )
       )
-    // An `expansion` that is no string is already an "invalid-entry".
+    const isUnknownRulebook =
+      typeof rulebook === "string" &&
+      !rulebooks.some(({ id }) => id === rulebook)
+    if (isUnknownRulebook)
+      issues.push(
+        issue(
+          "unknown-rulebook",
+          `le Livret « ${rulebook} » n'est pas déclaré dans game.ts.`
+        )
+      )
+    // An `expansion` or a `rulebook` that is no string is already an
+    // "invalid-entry".
     if (
       page !== undefined &&
-      (expansion === undefined || typeof expansion === "string")
+      !isUnknownRulebook &&
+      (expansion === undefined || typeof expansion === "string") &&
+      (rulebook === undefined || typeof rulebook === "string")
     ) {
       const error = pageError(
         typeof page === "number" ? page : NaN,
         typeof page === "number" ? String(page) : JSON.stringify(page),
-        expansion,
+        { expansion, rulebook },
         rulebooks
       )
       if (error !== undefined) issues.push(issue("invalid-page", error))

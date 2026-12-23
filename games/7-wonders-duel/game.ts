@@ -45,9 +45,29 @@ export const game: Game = {
       entries: () => import("./reference/resources.yaml"),
     },
     {
+      id: "common-symbols",
+      name: "Pictogrammes courants",
+      entries: () => import("./reference/common-symbols.yaml"),
+    },
+    {
+      id: "card-effects",
+      name: "Effets des cartes",
+      entries: () => import("./reference/card-effects.yaml"),
+    },
+    {
+      id: "guilds",
+      name: "Guildes",
+      entries: () => import("./reference/guilds.yaml"),
+    },
+    {
       id: "wonders",
       name: "Merveilles",
       entries: () => import("./reference/wonders.yaml"),
+    },
+    {
+      id: "military",
+      name: "Jetons Militaire",
+      entries: () => import("./reference/military.yaml"),
     },
     {
       id: "progress-tokens",
@@ -55,9 +75,14 @@ export const game: Game = {
       entries: () => import("./reference/progress-tokens.yaml"),
     },
     {
-      id: "guilds",
-      name: "Guildes",
-      entries: () => import("./reference/guilds.yaml"),
+      id: "science",
+      name: "Symboles scientifiques",
+      entries: () => import("./reference/science.yaml"),
+    },
+    {
+      id: "chaining",
+      name: "Symboles de chaînage",
+      entries: () => import("./reference/chaining.yaml"),
     },
     {
       id: "divinities",
@@ -127,6 +152,16 @@ export const game: Game = {
       source:
         "https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/7wonders-duel/fr/7du-helpsheet-fr-modif-15992106210hddA.pdf",
       retrieved: "2026-12-14",
+    },
+    {
+      id: "messe-essen",
+      name: "Merveille promo La Messe d'Essen",
+      file: "messe-essen.pdf",
+      url: () => import("./rulebooks/messe-essen.pdf?url"),
+      language: "fr",
+      source:
+        "https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/7wonders-duel/fr/7wd-messe-rules-fr-1614250167shEOu.pdf",
+      retrieved: "2026-12-23",
     },
   ],
   videos: [

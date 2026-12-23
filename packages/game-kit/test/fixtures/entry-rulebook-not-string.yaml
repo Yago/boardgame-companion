@@ -1,0 +1,7 @@
+- id: entry-rulebook-not-string
+  image: clay.webp
+  name: Argile
+  page: 99
+  rulebook: 12
+  summary: Une ressource brute.
+  details: Produite par les cartes marron.
