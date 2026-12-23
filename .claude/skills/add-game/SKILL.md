@@ -31,14 +31,14 @@ Done when the scope fits in one line.
 Read the files the table names, from the top. The next phase is the first one
 that isn't finished for the scope.
 
-| #   | Phase              | Finished for the scope when                                                                                                                                                                 |
-| --- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | `source-game`      | `games/<slug>/rulebooks/README.md` has a dated confirmation that names the scope, `game.ts` declares every confirmed Rulebook, and `apps/web/src/games.ts` lists the Game                   |
-| 2   | `extract-rulebook` | every Rulebook of the scope has its `.md`, with one `<!-- page N -->` per PDF page, and `games/<slug>/COVERAGE.md` has one row per page of it, or excludes the whole Rulebook with a reason |
-| 3   | `write-reference`  | no row of the scope is marked « Manque » for a reference category                                                                                                                           |
-| 4   | `write-rules`      | no row of the scope is marked « Manque », and every Block of the scope has its `<Summary>`                                                                                                  |
-| 5   | `chapter-video`    | its own `SKILL.md` says                                                                                                                                                                     |
-| 6   | `build-tools`      | its own `SKILL.md` says; it will bring its own human stop, the choice of Tools                                                                                                              |
+| #   | Phase              | Finished for the scope when                                                                                                                                                                                                                       |
+| --- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `source-game`      | `games/<slug>/rulebooks/README.md` has a dated confirmation that names the scope, `game.ts` declares every confirmed Rulebook and every Expansion and Variant of the scope (`expansions`, `variants`), and `apps/web/src/games.ts` lists the Game |
+| 2   | `extract-rulebook` | every Rulebook of the scope has its `.md`, with one `<!-- page N -->` per PDF page, and `games/<slug>/COVERAGE.md` has one row per page of it, or excludes the whole Rulebook with a reason                                                       |
+| 3   | `write-reference`  | no row of the scope is marked « Manque » for a reference category                                                                                                                                                                                 |
+| 4   | `write-rules`      | no row of the scope is marked « Manque », and every Block of the scope has its `<Summary>`                                                                                                                                                        |
+| 5   | `chapter-video`    | its own `SKILL.md` says                                                                                                                                                                                                                           |
+| 6   | `build-tools`      | its own `SKILL.md` says; it will bring its own human stop, the choice of Tools                                                                                                                                                                    |
 
 - Without a dated confirmation, `source-game` is next, whatever else exists:
   it checks what is there, gets it confirmed, and adds only what is missing.

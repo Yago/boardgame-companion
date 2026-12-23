@@ -103,6 +103,7 @@ Cover. `PDF` and `WORK` are those of
 
    ```bash
    magick "$WORK/render.png" -crop <width>x<height>+<x>+<y> +repage -resize '1200x>' "$WORK/visual.png"
+   mkdir -p games/<slug>/assets
    cwebp -quiet -q 80 "$WORK/visual.png" -o games/<slug>/assets/<id>.webp
    ```
 

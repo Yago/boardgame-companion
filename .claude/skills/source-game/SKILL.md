@@ -104,5 +104,7 @@ tests of `apps/web/e2e/smoke.spec.ts` under its name:
 Any other red is an error to fix. Tell the user that the branch of a new Game
 can't be merged before these are green.
 
-The phase is finished when the validation is dated, every confirmed Rulebook is
-declared, and only the reds above remain.
+The phase is finished when the validation is dated, `game.ts` declares every
+confirmed Rulebook and every Expansion and Variant of the scope (`expansions`,
+`variants`), `apps/web/src/games.ts` lists the Game, and only the reds above
+remain.
