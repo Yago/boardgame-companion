@@ -11,7 +11,7 @@ import {
   parser,
   symbols,
 } from "../mdx.ts"
-import type { Rulebook } from "../index.ts"
+import type { Cover, Rulebook } from "../index.ts"
 import { referenceEntrySchema } from "../reference.ts"
 import { rulebookFor } from "../rulebook.ts"
 import { hiddenWithIds } from "../session/filter.ts"
@@ -28,6 +28,7 @@ export interface Issue {
     | "missing-image"
     | "duplicate-id"
     | "invalid-entry"
+    | "missing-cover"
     | "missing-rulebook"
     | "invalid-page"
   message: string
@@ -232,6 +233,31 @@ export function checkSection(
       checkFigure(figure, file, declared)
     ),
   ].sort((a, b) => a.line - b.line)
+}
+
+/**
+ * Rule "missing-cover": the `file` of the Cover exists in the Game's
+ * `assets/`, whose file names `assets` lists. `source` is the Game's
+ * `game.ts`, to locate the issue; `file` only labels it.
+ */
+export function checkCover(
+  cover: Pick<Cover, "file">,
+  assets: string[],
+  source: string,
+  file: string
+): Issue[] {
+  if (assets.includes(cover.file)) return []
+  const lines = source.split("\n")
+  return [
+    {
+      file,
+      line:
+        lines.findIndex((line) => line.includes(JSON.stringify(cover.file))) +
+        1,
+      rule: "missing-cover",
+      message: `Couverture : le fichier « ${cover.file} » n'existe pas dans assets/.`,
+    },
+  ]
 }
 
 /**

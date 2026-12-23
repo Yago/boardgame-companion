@@ -10,6 +10,7 @@ import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs"
 
 import type { Game } from "./index.ts"
 import {
+  checkCover,
   checkDuplicateIds,
   checkReference,
   checkRulebooks,
@@ -34,10 +35,13 @@ const declared = {
 }
 const label = (path: string) => relative(process.cwd(), join(root, path))
 const issues: Issue[] = []
+const manifest = await readFile(join(root, "game.ts"), "utf8")
 
 const assets: string[] = []
 for await (const path of new Glob("assets/**/*").scan(root))
   assets.push(relative("assets", path))
+issues.push(...checkCover(game.cover, assets, manifest, label("game.ts")))
+
 const ids: EntryId[] = []
 for await (const path of new Glob("reference/*.yaml").scan(root)) {
   const source = await readFile(join(root, path), "utf8")
@@ -52,12 +56,7 @@ const rulebookFiles: string[] = []
 for await (const path of new Glob("rulebooks/*").scan(root))
   rulebookFiles.push(relative("rulebooks", path))
 issues.push(
-  ...checkRulebooks(
-    game.rulebooks,
-    rulebookFiles,
-    await readFile(join(root, "game.ts"), "utf8"),
-    label("game.ts")
-  )
+  ...checkRulebooks(game.rulebooks, rulebookFiles, manifest, label("game.ts"))
 )
 const rulebooks: RulebookPages[] = []
 for (const rulebook of game.rulebooks) {

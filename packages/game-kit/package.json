@@ -21,6 +21,9 @@
     "./pdf": {
       "types": "./src/pdf.d.ts"
     },
+    "./webp": {
+      "types": "./src/webp.d.ts"
+    },
     "./yaml": {
       "types": "./src/yaml.d.ts"
     }
