@@ -60,6 +60,11 @@ export const game: Game = {
       entries: () => import("./reference/guilds.yaml"),
     },
     {
+      id: "wonders",
+      name: "Merveilles",
+      entries: () => import("./reference/wonders.yaml"),
+    },
+    {
       id: "military",
       name: "Jetons Militaire",
       entries: () => import("./reference/military.yaml"),
