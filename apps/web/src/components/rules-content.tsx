@@ -44,11 +44,14 @@ export function Summary({ children }: { children?: ReactNode }) {
 export function RulebookLink({
   page,
   expansion,
-}: Pick<BlockProps, "page" | "expansion">) {
+  rulebook: rulebookId,
+}: Pick<LoadedReferenceEntry, "page" | "expansion" | "rulebook">) {
   const { game } = useRouteContext({ from: "/$gameSlug" })
   const level = use(LevelContext)
   const rulebook =
-    page === undefined ? undefined : rulebookFor(game.rulebooks, { expansion })
+    page === undefined
+      ? undefined
+      : rulebookFor(game.rulebooks, { expansion, rulebook: rulebookId })
   if (!rulebook) return null
 
   return (

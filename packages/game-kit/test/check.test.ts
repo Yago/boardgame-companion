@@ -302,6 +302,10 @@ describe("Fiches", () => {
     expect(checkEntries("valid-markdown")).toEqual([])
   })
 
+  it("accepts a page of the Rulebook the Fiche names", () => {
+    expect(checkEntries("entry-rulebook")).toEqual([])
+  })
+
   it.each([
     [
       "entry-invalid-page",
@@ -328,6 +332,22 @@ describe("Fiches", () => {
       "invalid-page",
       "aucun Livret de l'Extension « pantheon » n'est déclaré",
     ],
+    [
+      "entry-unknown-rulebook",
+      "unknown-rulebook",
+      "le Livret « inconnu » n'est pas déclaré dans game.ts",
+    ],
+    [
+      "entry-unknown-rulebook-without-page",
+      "unknown-rulebook",
+      "le Livret « inconnu » n'est pas déclaré dans game.ts",
+    ],
+    [
+      "entry-rulebook-invalid-page",
+      "invalid-page",
+      "la page 3 dépasse les 2 pages du Livret « helpsheet »",
+    ],
+    ["entry-rulebook-not-string", "invalid-entry", "rulebook"],
     [
       "entry-symbol-in-summary",
       "unknown-symbol",
