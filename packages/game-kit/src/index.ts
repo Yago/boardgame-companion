@@ -47,6 +47,11 @@ export interface Cover {
   file: string
   /** Loads the URL of `./assets/<file>`. */
   url: () => Promise<{ default: string }>
+  /**
+   * CSS `object-position` of the Cover in the Game header, which crops it,
+   * e.g. "50% 65%"; centered by default.
+   */
+  position?: string
 }
 
 /** A Rulebook of a Game: the PDF of one box, with its provenance. */

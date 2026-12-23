@@ -63,7 +63,7 @@ export function SessionDialog({ game }: { game: Game }) {
         render={
           <Button
             variant="ghost"
-            className="-mr-2 h-11 rounded-full px-4 text-sm font-semibold text-white hover:bg-white/15 hover:text-white"
+            className="-mr-2 h-11 rounded-full bg-black/40 px-4 text-sm font-semibold text-white hover:bg-black/55 hover:text-white focus-visible:ring-white dark:hover:bg-black/55"
           />
         }
       >

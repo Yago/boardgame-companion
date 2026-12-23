@@ -11,6 +11,7 @@ export const game: Game = {
   cover: {
     file: "cover.webp",
     url: () => import("./assets/cover.webp?url"),
+    position: "50% 65%",
   },
   players: { min: 2, max: 2 },
   duration: 30,
