@@ -55,9 +55,19 @@ export const game: Game = {
       entries: () => import("./reference/card-effects.yaml"),
     },
     {
+      id: "guilds",
+      name: "Guildes",
+      entries: () => import("./reference/guilds.yaml"),
+    },
+    {
       id: "military",
       name: "Jetons Militaire",
       entries: () => import("./reference/military.yaml"),
+    },
+    {
+      id: "progress-tokens",
+      name: "Jetons Progrès",
+      entries: () => import("./reference/progress-tokens.yaml"),
     },
     {
       id: "science",
