@@ -16,6 +16,7 @@ import {
   checkReference,
   checkRulebooks,
   checkSection,
+  checkToolTests,
   checkVideos,
   formatIssue,
   referenceIds,
@@ -93,6 +94,21 @@ for await (const path of new Glob("rules/**/*.mdx").scan(root)) {
 }
 issues.push(
   ...checkVideos(game.videos, sectionBlockIds, manifest, label("game.ts"))
+)
+
+const testFiles = await Array.fromAsync(
+  new Glob("test/**/*.test.ts").scan(root)
+)
+issues.push(
+  ...checkToolTests(
+    game.tools,
+    testFiles,
+    { file: label("game.ts"), source: manifest },
+    {
+      file: label("package.json"),
+      source: await readFile(join(root, "package.json"), "utf8"),
+    }
+  )
 )
 
 for (const issue of issues) console.error(formatIssue(issue))
