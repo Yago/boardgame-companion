@@ -115,8 +115,9 @@ run `bun install`.
 
 Done when each case recorded for the Tool in `COVERAGE.md` is a test with the
 same name and the same expected result, and `bun run test:unit` is green in
-`games/<slug>/`. A constructed case that isn't recorded there goes through
-step 6.
+`games/<slug>/`. A constructed case that you add during this phase and that isn't
+recorded there goes through step 6. Constructed tests that were already in the
+repo don't: leave them as they are, unless the scope changes their result.
 
 ### 4. Write the interface
 
