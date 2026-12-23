@@ -31,7 +31,8 @@ one.
 - **No video in the scope**: go to step 6 and write that line.
 - **A video with chapters and its line in `COVERAGE.md`** is done.
 - **A video with chapters but no line**: keep its chapters, check their links
-  (steps 2 and 4), then write its line.
+  (steps 2 and 4), then write its line. Its source is YouTube when the times are
+  those of the YouTube chapters; otherwise ask the user, never guess it.
 
 Done when you know which videos still need chapters, a line, or both.
 

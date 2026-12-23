@@ -59,8 +59,9 @@ Go through the table in order, from the next phase to the last.
   holds, not when its agent says so.
 - **You hold the questions and the human stops.** A subagent can't reach the
   user: it ends and returns what to present. Present it, then wait for an
-  explicit answer. Dispatch the rest of the phase with that answer, verbatim:
-  its agent starts by recording the validation.
+  explicit answer. Dispatch the rest of the phase with what you presented and
+  that answer, both verbatim: its agent starts by recording the validation, and
+  « oui » alone doesn't say what was approved.
 - **A phase the user leaves unfinished**, such as `chapter-video` for a video
   whose chapters nobody can give: carry it to the final report and move on.
 

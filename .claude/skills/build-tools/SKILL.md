@@ -62,6 +62,9 @@ Reached before any code: no file of the Game has changed.
 
 If you propose none, say why.
 
+Dispatched, end there and return this proposal in full: the agent that records
+the choice receives it together with the answer, and has nothing else to go by.
+
 **Wait for** an explicit choice: the Tools kept, possibly none, and the approval
 of their constructed cases. After a correction, present again what changed.
 
@@ -70,7 +73,14 @@ of their constructed cases. After a correction, present again what changed.
 
 ```markdown
 - Outils choisis le AAAA-MM-JJ : <périmètre>, <Nom> (`<id>`), <Nom> (`<id>`, à modifier) ; cas construits validés.
+  - `<id>`, « Livret, p. N : <cas> » → <résultat attendu>.
+  - `<id>`, « construit : <cas> » → <résultat attendu> ; règle : <règle>, p. N.
 ```
+
+One line per case of each Tool kept, as approved, with the name its test will
+have. Each Tool is then written in a fresh context, from these lines alone: a
+case names everything players enter that changes its result. Without the
+proposal in hand, don't rebuild the cases from memory: go back to step 1.
 
 Or, when the user keeps none:
 
@@ -81,6 +91,9 @@ Or, when the user keeps none:
 With « aucun », run `bun run check` in `games/<slug>/`: the phase ends here.
 
 ### 3. Write the calculations and their tests
+
+Start from the cases recorded for the Tool in `COVERAGE.md`. Their expected
+results are settled: if one looks wrong, ask the user before changing it.
 
 **First Tool of the Game**: add to its `package.json` what
 `.claude/skills/source-game/NEW-GAME.md` left out, as in the model: the scripts
@@ -98,8 +111,10 @@ run `bun install`.
   the code returns. When a test is red, reread the rule before touching the
   expected result.
 
-Done when every case presented at step 2 is a test and `bun run test:unit` is
-green in `games/<slug>/`. A case you add on the way goes through step 6.
+Done when each case recorded for the Tool in `COVERAGE.md` is a test with the
+same name and the same expected result, and `bun run test:unit` is green in
+`games/<slug>/`. A constructed case that isn't recorded there goes through
+step 6.
 
 ### 4. Write the interface
 
@@ -145,15 +160,17 @@ A constructed case the user hasn't seen is not validated, even when its test is
 green. Write it down as soon as you add it, under `## Validations`:
 
 ```markdown
-- Cas construits à valider : <Nom> (`<id>`), « <nom du test> », « <nom du test> ».
+- Cas construits à valider :
+  - `<id>`, « construit : <cas> » → <résultat attendu> ; règle : <règle>, p. N.
 ```
 
 Your report says they are not validated. Before the phase ends, present each one
 with its expected result and the rule it comes from, like at step 2, and wait
-for an explicit answer. Then replace the line:
+for an explicit answer. Then date the first line and keep the cases under it:
 
 ```markdown
-- Cas construits validés le AAAA-MM-JJ : <Nom> (`<id>`), « <nom du test> », « <nom du test> ».
+- Cas construits validés le AAAA-MM-JJ :
+  - `<id>`, « construit : <cas> » → <résultat attendu> ; règle : <règle>, p. N.
 ```
 
 ### 7. Check
