@@ -6,6 +6,7 @@ import { foldTerm, searchDocuments } from "@workspace/game-kit/search"
 import { parse } from "yaml"
 
 import { games } from "../src/games"
+import { formatDuration, formatPlayers } from "../src/lib/game-meta"
 
 /** The Fiches of a category, read from its YAML: the app bundles them. */
 function readEntries(game: Game, category: string): ReferenceEntry[] {
@@ -51,6 +52,19 @@ async function waitForServiceWorker(page: Page) {
     .toBe(true)
 }
 
+/** The Game's card on the accueil shows its Cover, loaded. */
+async function expectCover(page: Page, game: Game) {
+  const image = page.getByRole("link", { name: game.name }).locator("img")
+  await expect(image).toBeVisible()
+  await expect
+    .poll(() =>
+      image.evaluate(
+        (image: HTMLImageElement) => image.complete && image.naturalWidth > 0
+      )
+    )
+    .toBe(true)
+}
+
 /** The Rulebook shows its first page, painted opaque by pdf.js. */
 async function expectFirstPage(page: Page, rulebook: Rulebook) {
   await expect(page.getByText(/^Page 1 \/ \d+$/)).toBeVisible()
@@ -87,6 +101,24 @@ for (const game of games) {
       await filter.fill("zzz")
       await expect(page.getByText("Aucun jeu ne correspond")).toBeVisible()
       await expect(page.getByRole("link", { name: game.name })).toHaveCount(0)
+    })
+
+    test("la carte de l'accueil est carrée et montre la Couverture", async ({
+      page,
+    }) => {
+      await page.goto("/")
+      const card = page.getByRole("link", { name: game.name })
+      await expectCover(page, game)
+      await expect(card.locator("img")).toHaveAttribute("alt", "")
+      // The exact name: the Game's own name is in it only once.
+      await expect(card).toHaveAccessibleName(
+        `${game.name} ${formatPlayers(game)} · ${formatDuration(game)}`
+      )
+      const box = await card.boundingBox()
+      expect(box?.width).toBeGreaterThan(0)
+      expect(
+        Math.abs((box?.width ?? 0) - (box?.height ?? 0))
+      ).toBeLessThanOrEqual(1)
     })
 
     test("la page d'accueil mène à sa première Section", async ({ page }) => {
@@ -443,6 +475,17 @@ for (const game of games) {
           `a[href="/${game.slug}/rules/${block.sectionId}#${block.blockId}"]`
         )
       ).toBeVisible()
+    })
+
+    test("la Couverture s'affiche hors-ligne sur l'accueil jamais visité", async ({
+      page,
+      context,
+    }) => {
+      await page.goto(rulesPath)
+      await waitForServiceWorker(page)
+      await context.setOffline(true)
+      await page.goto("/")
+      await expectCover(page, game)
     })
 
     if (game.rulebooks.length > 0) {

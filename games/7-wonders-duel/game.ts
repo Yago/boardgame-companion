@@ -1,5 +1,6 @@
 /// <reference types="@workspace/game-kit/yaml" />
 /// <reference types="@workspace/game-kit/pdf" />
+/// <reference types="@workspace/game-kit/webp" />
 import type { Game } from "@workspace/game-kit"
 import { lazy } from "react"
 
@@ -7,6 +8,10 @@ export const game: Game = {
   slug: "7-wonders-duel",
   name: "7 Wonders Duel",
   accent: "#b45309",
+  cover: {
+    file: "cover.webp",
+    url: () => import("./assets/cover.webp?url"),
+  },
   players: { min: 2, max: 2 },
   duration: 30,
   age: 10,

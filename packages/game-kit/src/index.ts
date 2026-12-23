@@ -41,6 +41,14 @@ export interface Variant {
   name: string
 }
 
+/** The Cover of a Game: its box illustration, without title or frame. */
+export interface Cover {
+  /** File name in the Game's `assets/`, e.g. "cover.webp". */
+  file: string
+  /** Loads the URL of `./assets/<file>`. */
+  url: () => Promise<{ default: string }>
+}
+
 /** A Rulebook of a Game: the PDF of one box, with its provenance. */
 export interface Rulebook {
   /** URL segment, e.g. "base". */
@@ -87,6 +95,8 @@ export interface Game {
   name: string
   /** CSS hex color of the Game, e.g. "#b45309": tints its header only. */
   accent: string
+  /** Illustration that stands for the Game in the app. */
+  cover: Cover
   /** Player count range, e.g. { min: 2, max: 2 }. */
   players: { min: number; max: number }
   /** Typical play time, in minutes. */

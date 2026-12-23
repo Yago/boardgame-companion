@@ -3,6 +3,7 @@ import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 
 import {
+  checkCover,
   checkDuplicateIds,
   checkReference,
   checkRulebooks,
@@ -154,6 +155,35 @@ describe("missing-rulebook", () => {
         rule: "missing-rulebook",
         message:
           "Livret « agora » : le fichier « agora.pdf » n'existe pas dans rulebooks/.",
+      },
+    ])
+  })
+})
+
+describe("missing-cover", () => {
+  const source = ["cover: {", '  file: "cover.webp",', "}"].join("\n")
+
+  it("accepts a Cover whose file exists", () => {
+    expect(
+      checkCover(
+        { file: "cover.webp" },
+        ["clay.webp", "cover.webp"],
+        source,
+        "game.ts"
+      )
+    ).toEqual([])
+  })
+
+  it("rejects a Cover whose file is missing", () => {
+    expect(
+      checkCover({ file: "cover.webp" }, assets, source, "game.ts")
+    ).toEqual([
+      {
+        file: "game.ts",
+        line: 2,
+        rule: "missing-cover",
+        message:
+          "Couverture : le fichier « cover.webp » n'existe pas dans assets/.",
       },
     ])
   })
