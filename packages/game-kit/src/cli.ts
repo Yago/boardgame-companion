@@ -10,11 +10,13 @@ import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs"
 
 import type { Game } from "./index.ts"
 import {
+  blockIds,
   checkCover,
   checkDuplicateIds,
   checkReference,
   checkRulebooks,
   checkSection,
+  checkVideos,
   formatIssue,
   type EntryId,
   type Issue,
@@ -71,13 +73,18 @@ for (const rulebook of game.rulebooks) {
 }
 
 let files = 0
+const sectionBlockIds: string[] = []
 for await (const path of new Glob("rules/**/*.mdx").scan(root)) {
   files++
   const source = await readFile(join(root, path), "utf8")
   issues.push(
     ...checkSection(source, label(path), declared, entryIds, rulebooks)
   )
+  sectionBlockIds.push(...blockIds(source))
 }
+issues.push(
+  ...checkVideos(game.videos, sectionBlockIds, manifest, label("game.ts"))
+)
 
 for (const issue of issues) console.error(formatIssue(issue))
 if (issues.length > 0) {
@@ -85,5 +92,5 @@ if (issues.length > 0) {
   process.exit(1)
 }
 console.log(
-  `Contenu cohérent (${files} Section(s), ${ids.length} Fiche(s), ${rulebooks.length} Livret(s)).`
+  `Contenu cohérent (${files} Section(s), ${ids.length} Fiche(s), ${rulebooks.length} Livret(s), ${game.videos.length} Vidéo(s)).`
 )

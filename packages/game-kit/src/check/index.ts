@@ -11,7 +11,7 @@ import {
   parser,
   symbols,
 } from "../mdx.ts"
-import type { Cover, Rulebook } from "../index.ts"
+import type { Cover, Rulebook, RulesVideo } from "../index.ts"
 import { referenceEntrySchema } from "../reference.ts"
 import { rulebookFor } from "../rulebook.ts"
 import { hiddenWithIds } from "../session/filter.ts"
@@ -31,6 +31,8 @@ export interface Issue {
     | "missing-cover"
     | "missing-rulebook"
     | "invalid-page"
+    | "unknown-block"
+    | "invalid-chapter-time"
   message: string
 }
 
@@ -283,6 +285,63 @@ export function checkRulebooks(
       rule: "missing-rulebook",
       message: `Livret « ${rulebook.id} » : le fichier « ${rulebook.file} » n'existe pas dans rulebooks/.`,
     }))
+}
+
+/** The ids of the Blocks of one Section's MDX source, for `checkVideos`. */
+export function blockIds(source: string): string[] {
+  const tree = parser.parse(source) as Root
+  return [...blocks(tree.children)].flatMap(
+    (block) => attribute(block, "id") ?? []
+  )
+}
+
+/**
+ * The line of a rules video's nth chapter in `game.ts`: the nth `time:` after
+ * the video's id. A chapter's name would be ambiguous, since a Section or
+ * another chapter may share it.
+ */
+function chapterLine(source: string, youtubeId: string, index: number): number {
+  const start = source.indexOf(JSON.stringify(youtubeId))
+  const times = [...source.slice(start).matchAll(/\btime:/g)]
+  const offset = start + (times[index]?.index ?? 0)
+  return source.slice(0, offset).split("\n").length
+}
+
+/**
+ * Rules "unknown-block" and "invalid-chapter-time": the `block` of every
+ * chapter is the id of a Block of the Game, which `blockIds` lists, and its
+ * `time` is an integer from 0 to before the end of its video. `source` is the
+ * Game's `game.ts`, to locate the issues; `file` only labels them.
+ */
+export function checkVideos(
+  videos: RulesVideo[],
+  blockIds: string[],
+  source: string,
+  file: string
+): Issue[] {
+  return videos.flatMap((video) =>
+    video.chapters.flatMap(({ time, name, block }, index) => {
+      const issue = (rule: Issue["rule"], message: string): Issue => ({
+        file,
+        line: chapterLine(source, video.youtubeId, index),
+        rule,
+        message: `Vidéo « ${video.name} », chapitre « ${name} » : ${message}`,
+      })
+      const issues: Issue[] = []
+      if (block !== undefined && !blockIds.includes(block))
+        issues.push(
+          issue("unknown-block", `aucun Bloc ne porte l'id « ${block} ».`)
+        )
+      if (!Number.isInteger(time) || time < 0 || time >= video.duration)
+        issues.push(
+          issue(
+            "invalid-chapter-time",
+            `l'horodatage « ${time} » n'est pas un entier compris entre 0 inclus et la durée de la Vidéo (${video.duration} s) exclue.`
+          )
+        )
+      return issues
+    })
+  )
 }
 
 /** A Fiche's id and where it is, for the rule "duplicate-id". */

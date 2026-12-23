@@ -74,6 +74,30 @@ export interface Rulebook {
   expansion?: string
 }
 
+/** A chapter of a rules video. */
+export interface VideoChapter {
+  /** Start, in whole seconds from the start of the video. */
+  time: number
+  /** French label, e.g. "Mise en place". */
+  name: string
+  /** Id of the Block it explains, which links to it. */
+  block?: string
+}
+
+/** A rules video of a Game: an external YouTube video, split into chapters. */
+export interface RulesVideo {
+  /** YouTube id, e.g. "VjTToH-E8MQ". */
+  youtubeId: string
+  /** Its title on YouTube. */
+  name: string
+  /** YouTube channel that publishes it, e.g. "Repos Production". */
+  channel: string
+  /** Length, in seconds. */
+  duration: number
+  /** Chapters, in playing order. */
+  chapters: VideoChapter[]
+}
+
 /** A per-game Tool of the Tools Tab. */
 export interface Tool {
   id: string
@@ -117,6 +141,8 @@ export interface Game {
   tools: Tool[]
   /** Rulebooks, one per box: the base one first. */
   rulebooks: Rulebook[]
+  /** Rules videos of the Video Tab: the first one shows by default. */
+  videos: RulesVideo[]
 }
 
 /** The reading level of a Block: Synthèse or Règles complètes. */
@@ -159,6 +185,7 @@ export interface SymbolProps {
 export type { ReferenceEntry } from "./reference.ts"
 export type { Session, ToolState } from "./session/store.ts"
 export { rulebookFor } from "./rulebook.ts"
+export { chapterFor } from "./video.ts"
 export { isBlockShown, isFigureShown } from "./session/filter.ts"
 export {
   SessionProvider,
