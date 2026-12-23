@@ -54,6 +54,11 @@ export const game: Game = {
       name: "Guildes",
       entries: () => import("./reference/guilds.yaml"),
     },
+    {
+      id: "wonders",
+      name: "Merveilles",
+      entries: () => import("./reference/wonders.yaml"),
+    },
   ],
   expansions: [
     { id: "pantheon", name: "Pantheon", color: "#1d4ed8" },

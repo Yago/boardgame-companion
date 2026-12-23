@@ -1,0 +1,143 @@
+- id: circus-maximus
+  image: circus-maximus.webp
+  name: Circus Maximus
+  page: 17
+  summary: >-
+    Défaussez une carte grise de votre choix construite par l'adversaire. 1
+    bouclier et 3 points de victoire.
+  details: |-
+    Le joueur place dans la défausse une carte grise (produit manufacturé) de son choix construite par son adversaire.
+
+    Cette Merveille rapporte 1 bouclier.
+
+    Cette Merveille rapporte 3 points de victoire.
+- id: colossus
+  image: colossus.webp
+  name: Colosse
+  page: 17
+  summary: >-
+    2 boucliers et 3 points de victoire.
+  details: |-
+    Cette Merveille rapporte 2 boucliers.
+
+    Cette Merveille rapporte 3 points de victoire.
+- id: great-lighthouse
+  image: great-lighthouse.webp
+  name: Grand Phare
+  page: 17
+  summary: >-
+    Produit à chaque tour 1 Pierre, 1 Argile ou 1 Bois, au choix. 4 points de
+    victoire.
+  details: |-
+    Cette Merveille produit à chaque tour, pour le joueur, une unité d'une des ressources présentées (Pierre, Argile ou Bois).
+
+    _Précision : Cette production n'a pas d'impact sur le coût du commerce._
+
+    Cette Merveille rapporte 4 points de victoire.
+- id: hanging-gardens
+  image: hanging-gardens.webp
+  name: Jardins Suspendus
+  page: 17
+  summary: >-
+    Prenez 6 pièces à la banque et rejouez. 3 points de victoire.
+  details: |-
+    Le joueur prend immédiatement 6 pièces à la banque.
+
+    Le joueur rejoue immédiatement un tour.
+
+    Cette Merveille rapporte 3 points de victoire.
+- id: great-library
+  image: great-library.webp
+  name: Grande Bibliothèque
+  page: 17
+  summary: >-
+    Tirez au hasard 3 jetons Progrès parmi ceux écartés au début de la partie et
+    gardez-en 1. 4 points de victoire.
+  details: |-
+    Le joueur tire aléatoirement 3 jetons Progrès parmi ceux écartés au début de partie. Il en choisit un et remet les 2 autres dans la boîte.
+
+    Cette Merveille rapporte 4 points de victoire.
+- id: mausoleum
+  image: mausoleum.webp
+  name: Mausolée
+  page: 17
+  summary: >-
+    Construisez gratuitement une carte de votre choix prise dans la défausse. 2
+    points de victoire.
+  details: |-
+    Le joueur prend toutes les cartes défaussées depuis le début de la partie et en construit gratuitement une au choix.
+
+    Cette Merveille rapporte 2 points de victoire.
+
+    _Précision : Les cartes écartées lors de la préparation ne font pas partie de la défausse._
+- id: piraeus
+  image: piraeus.webp
+  name: Pirée
+  page: 17
+  summary: >-
+    Rejouez immédiatement. Produit à chaque tour 1 Verre ou 1 Papyrus, au choix.
+    2 points de victoire.
+  details: |-
+    Cette Merveille produit à chaque tour, pour le joueur, une unité de l'une des ressources présentées (Verre ou Papyrus).
+
+    _Précision : Cette production n'a pas d'impact sur le coût du commerce._
+
+    Le joueur rejoue immédiatement un tour.
+
+    Cette Merveille rapporte 2 points de victoire.
+- id: pyramids
+  image: pyramids.webp
+  name: Pyramides
+  page: 17
+  summary: >-
+    9 points de victoire.
+  details: |-
+    Cette Merveille rapporte 9 points de victoire.
+- id: sphinx
+  image: sphinx.webp
+  name: Sphinx
+  page: 17
+  summary: >-
+    Rejouez. 6 points de victoire.
+  details: |-
+    Le joueur rejoue immédiatement un tour.
+
+    Cette Merveille rapporte 6 points de victoire.
+- id: statue-of-zeus
+  image: statue-of-zeus.webp
+  name: Statue de Zeus
+  page: 17
+  summary: >-
+    Défaussez une carte marron de votre choix construite par l'adversaire. 1
+    bouclier et 3 points de victoire.
+  details: |-
+    Le joueur place dans la défausse une carte marron (matière première) de son choix construite par son adversaire.
+
+    Cette Merveille rapporte 1 bouclier.
+
+    Cette Merveille rapporte 3 points de victoire.
+- id: temple-of-artemis
+  image: temple-of-artemis.webp
+  name: Temple d'Artémis
+  page: 17
+  summary: >-
+    Prenez 12 pièces à la banque et rejouez.
+  details: |-
+    Le joueur prend immédiatement 12 pièces à la banque.
+
+    Le joueur rejoue immédiatement un tour.
+- id: via-appia
+  image: via-appia.webp
+  name: Via Appia
+  page: 17
+  summary: >-
+    Prenez 3 pièces à la banque, l'adversaire en perd 3, et rejouez. 3 points de
+    victoire.
+  details: |-
+    Le joueur prend 3 pièces de la banque.
+
+    L'adversaire perd 3 pièces qui sont remises à la banque.
+
+    Le joueur rejoue immédiatement un tour.
+
+    Cette Merveille rapporte 3 points de victoire.
