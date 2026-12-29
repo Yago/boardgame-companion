@@ -1,4 +1,7 @@
 import ageDecks from "../assets/age-decks.webp"
+import agoraSetupAge1 from "../assets/agora-setup-age-1.webp"
+import agoraSetupBoard from "../assets/agora-setup-board.webp"
+import agoraSetupDecrees from "../assets/agora-setup-decrees.webp"
 import boardSetup from "../assets/board-setup.webp"
 import pantheonSetupAge1 from "../assets/pantheon-setup-age-1.webp"
 import pantheonSetupAge2 from "../assets/pantheon-setup-age-2.webp"
@@ -11,6 +14,7 @@ Plateau entre les joueurs, pion Conflit sur la case neutre du milieu, les 4 jeto
 
 <Figure
   src={boardSetup}
+  hiddenWith="agora"
   alt="La mise en place numérotée : 1. le plateau ; 2. le pion Conflit sur la case centrale ; 3. les 4 jetons Militaire, deux de chaque côté ; 4. cinq jetons Progrès ; 5. les 7 pièces de chaque joueur. En bas, les 4 Merveilles de chaque joueur."
 />
 
@@ -24,6 +28,7 @@ Plateau entre les joueurs, pion Conflit sur la case neutre du milieu, les 4 jeto
 
 <Figure
   src={boardSetup}
+  hiddenWith="agora"
   alt="La mise en place numérotée : 1. le plateau ; 2. le pion Conflit sur la case centrale ; 3. les 4 jetons Militaire, deux de chaque côté ; 4. cinq jetons Progrès ; 5. les 7 pièces de chaque joueur. En bas, les 4 Merveilles de chaque joueur."
 />
 
@@ -89,6 +94,70 @@ Joueur 2 :
 
 </Block>
 
+<Block id="agora-setup" title="Agora : mise en place" page={6} expansion="agora">
+<Summary>
+
+Comme le jeu de base, avec ces changements :
+
+1. Plateau Sénat sous le plateau du jeu de base.
+2. Paquets d’Âge préparés comme d’habitude (3 cartes retirées de chacun), **puis** Sénateurs ajoutés au hasard : 5 à l’Âge I, 5 à l’Âge II, 3 à l’Âge III. Mélanger chaque paquet. _Avec Pantheon, suivre d’abord ses règles pour le paquet d’Âge III, puis ajouter les 3 Sénateurs (notre lecture)._
+3. Structure de l’Âge I d’Agora ; avec Pantheon, celle de la carte Aide de jeu.
+4. 6 jetons Décret au hasard sur le Sénat, de gauche à droite : visible, caché, visible, caché, visible, caché. Les autres retournent dans la boîte sans être vus.
+5. Pioche de cartes Complot, mélangée, face cachée.
+6. Jetons Militaire d’Agora à la place des autres : <Symbol id="placement-token" /> Placement près du centre, <Symbol id="removal-token" /> Retrait et Déplacement près de la capitale.
+7. 12 cubes Influence par joueur.
+8. Jetons Progrès d’Agora mélangés aux autres.
+9. Merveilles d’Agora mélangées aux autres.
+
+<Figure
+  src={agoraSetupBoard}
+  alt="1. le plateau Sénat emboîté sous le plateau du jeu de base ; 2. les paquets des Âges II et III ; 4. les 6 jetons Décret, face visible et face cachée en alternance ; 5. la pioche de cartes Complot ; 6. les jetons Militaire, de chaque côté Placement près du centre, Retrait et Déplacement près de la capitale ; 8. les 5 jetons Progrès."
+/>
+
+</Summary>
+
+La mise en place se déroule selon les règles habituelles de 7 Wonders Duel, à l’exception des adaptations suivantes :
+
+1. Emboîtez le **plateau Sénat** sous le plateau du jeu de base.
+2. Préparez les **cartes Âge** :
+   - Prenez toutes les cartes Sénateur et mélangez-les.
+   - Préparez chaque paquet Âge comme pour le jeu de base (sans oublier de retirer 3 cartes de chaque paquet).
+   - Ajoutez ensuite aléatoirement :
+     - Âge I : 5 cartes **Sénateur** ;
+     - Âge II : 5 cartes **Sénateur** ;
+     - Âge III : 3 cartes **Sénateur**.
+   - _Notre lecture (ni le Livret ni la FAQ de l’éditeur ne le précisent) : avec Pantheon, préparez d’abord le paquet Âge III selon les règles de Pantheon, puis ajoutez-y les 3 cartes Sénateur._
+   - Mélangez, face cachée, chaque paquet de cartes Âge.
+3. Préparez la **structure de cartes de l’Âge I** (voir la Section « Tour de jeu »). _Avec Pantheon, la carte Aide de jeu donne la disposition à suivre._
+4. Mélangez, face cachée, les **jetons Décret**. Prenez-en 6 aléatoirement et placez-en 1 sur chaque zone Décret du plateau Sénat selon le symbole indiqué : <Symbol id="decree-face-up" /> face visible ou <Symbol id="decree-face-down" /> face cachée. _De gauche à droite : visible, cachée, visible, cachée, visible, cachée._ Placez les jetons Décret restants dans la boîte sans les regarder, ils ne seront pas utilisés pour la partie.
+5. Mélangez les **cartes Complot** pour former une pioche, face cachée.
+6. Placez les nouveaux **jetons Militaire** sur les zones correspondantes du plateau du jeu de base, à la place des jetons de 2 et de 5 pièces. _De chaque côté, le <Symbol id="placement-token" /> jeton Placement est le plus près du centre et le <Symbol id="removal-token" /> jeton Retrait et Déplacement le plus près de la capitale._
+7. Prenez chacun les 12 <Symbol id="influence-cube" /> **cubes Influence** d’une même couleur.
+8. Mélangez tous les **jetons Progrès** et suivez les règles du jeu de base.
+9. Mélangez toutes les **cartes Merveille** et suivez les règles du jeu de base.
+
+Étape 4, deux zones Décret en image :
+
+<Figure
+  src={agoraSetupDecrees}
+  alt="Deux zones Décret du plateau Sénat. Celle marquée d’un parchemin déroulé reçoit un jeton Décret face visible ; celle marquée d’un parchemin roulé reçoit un jeton Décret face cachée."
+/>
+
+La mise en place, numérotée comme les étapes :
+
+<Figure
+  src={agoraSetupBoard}
+  alt="1. le plateau Sénat emboîté sous le plateau du jeu de base ; 2. les paquets des Âges II et III ; 4. les 6 jetons Décret, face visible et face cachée en alternance ; 5. la pioche de cartes Complot ; 6. les jetons Militaire, de chaque côté Placement près du centre, Retrait et Déplacement près de la capitale ; 8. les 5 jetons Progrès."
+/>
+
+<Figure
+  src={agoraSetupAge1}
+  hiddenWith="pantheon"
+  alt="3. la structure de l’Âge I, 25 cartes dont des Sénateurs : de haut en bas, 3 cartes face visible, 4 face cachée, 5 face visible, 6 face cachée et 7 face visible ; 7. les 12 cubes Influence bronze et les 12 argent ; 9. le paquet de cartes Merveille. En bas, les 7 pièces de chaque joueur."
+/>
+
+</Block>
+
 <Block id="pantheon-setup-age-1" title="Pantheon : préparation de l’Âge I" page={6} expansion="pantheon">
 <Summary>
 
@@ -96,6 +165,7 @@ Jeu de base et structure de l’Âge I en place, poser 5 jetons Mythologie au ha
 
 <Figure
   src={pantheonSetupAge1}
+  hiddenWith="agora"
   alt="La mise en place de l’Âge I avec Pantheon : les 5 pioches Mythologie, le plateau Panthéon posé au-dessus du plateau de base, et la structure de l’Âge I dont 5 cartes face cachée portent un emplacement de jeton Mythologie."
 />
 
@@ -112,6 +182,7 @@ _Dans la structure de l’Âge I, les emplacements des jetons Mythologie sont 5 
 
 <Figure
   src={pantheonSetupAge1}
+  hiddenWith="agora"
   alt="La mise en place de l’Âge I avec Pantheon : les 5 pioches Mythologie, le plateau Panthéon posé au-dessus du plateau de base, et la structure de l’Âge I dont 5 cartes face cachée portent un emplacement de jeton Mythologie."
 />
 
@@ -124,6 +195,7 @@ Porte face visible dans l’emplacement vide du Panthéon, Divinités révélée
 
 <Figure
   src={pantheonSetupAge2}
+  hiddenWith="agora"
   alt="Le Panthéon garni de 5 Divinités révélées et de la Porte au centre, au-dessus du plateau de base ; en dessous, la structure de l’Âge II dont 3 cartes face cachée portent un emplacement de jeton Offrande."
 />
 
@@ -137,6 +209,7 @@ _Dans la structure de l’Âge II, les emplacements des jetons Offrande sont 3 c
 
 <Figure
   src={pantheonSetupAge2}
+  hiddenWith="agora"
   alt="Le Panthéon garni de 5 Divinités révélées et de la Porte au centre, au-dessus du plateau de base ; en dessous, la structure de l’Âge II dont 3 cartes face cachée portent un emplacement de jeton Offrande."
 />
 

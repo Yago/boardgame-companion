@@ -31,6 +31,8 @@
     La carte rapporte le nombre de boucliers indiqué.
 
     Chaque bouclier représenté sur les Bâtiments militaires (cartes rouges) ou les Merveilles permet à son propriétaire d'avancer immédiatement le pion Conflit d'une case dans la direction de la capitale adverse.
+
+    Avec Agora, un Décret rapporte aussi 1 bouclier au joueur qui contrôle sa Chambre. Il le perd avec ce contrôle.
 - id: play-again
   image: play-again.webp
   name: Rejouer
@@ -39,7 +41,7 @@
     Vous rejouez immédiatement un tour, après avoir révélé les cartes devenues
     accessibles. L'effet est perdu si l'Âge est terminé.
   details: |-
-    Effet de certaines Merveilles : le joueur rejoue immédiatement un tour.
+    Effet de certaines Merveilles et, avec Agora, d'un Décret : le joueur rejoue immédiatement un tour.
 
     Il commence son nouveau tour après avoir révélé les cartes devenues accessibles.
 

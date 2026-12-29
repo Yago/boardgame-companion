@@ -4,6 +4,7 @@ import {
   EMPTY_COSTS,
   tradeCost,
   type City,
+  type CostDecree,
   type CostsState,
   type ResourceId,
 } from "../tools/cost.ts"
@@ -152,5 +153,157 @@ describe("coûts", () => {
     const { purchases, total } = tradeCost(state, [])
     expect(purchases[0]).toMatchObject({ missing: 0, subtotal: 0 })
     expect(total).toBe(4)
+  })
+
+  /** What Bruno pays without, then with, the « Coût réduit » Decree. */
+  function withDecree(state: CostsState, costDecree: CostDecree) {
+    const { total, ignored } = tradeCost({ ...state, costDecree }, ["agora"])
+    return {
+      without: tradeCost(state, ["agora"]).total,
+      with: total,
+      ignored: ignored && [ignored.resource?.id ?? "coins", ignored.saving],
+    }
+  }
+
+  const fortifications = costs({
+    cities: [city({ stone: 2 }), city({ clay: 1 })],
+    wanted: { stone: 2, clay: 1, papyrus: 1 },
+  })
+  const siegeWorkshop = costs({
+    cities: [city({}), city({ wood: 2 })],
+    wanted: { wood: 3, glass: 1 },
+  })
+  const forum = costs({ wanted: { clay: 1 }, coins: 3 })
+
+  test("construit : Fortifications (2 Pierres, 1 Argile, 1 Papyrus), Bruno produit 2 Pierres et Antoine 1 Argile", () => {
+    expect(withDecree(fortifications, "card")).toEqual({
+      without: 5,
+      with: 2,
+      ignored: ["clay", 3],
+    })
+  })
+
+  test("construit : Atelier de siège (3 Bois, 1 Verre), Antoine produit 2 Bois", () => {
+    expect(withDecree(siegeWorkshop, "card")).toEqual({
+      without: 14,
+      with: 10,
+      ignored: ["wood", 4],
+    })
+  })
+
+  test("construit : Prétoire (8 pièces)", () => {
+    expect(withDecree(costs({ wanted: {}, coins: 8 }), "card")).toEqual({
+      without: 8,
+      with: 0,
+      ignored: ["coins", 8],
+    })
+  })
+
+  test("construit : Caravansérail (2 pièces, 1 Verre, 1 Papyrus), Antoine produit 1 Verre", () => {
+    const state = costs({
+      cities: [city({}), city({ glass: 1 })],
+      wanted: { glass: 1, papyrus: 1 },
+      coins: 2,
+    })
+    expect(withDecree(state, "card")).toEqual({
+      without: 7,
+      with: 4,
+      ignored: ["glass", 3],
+    })
+  })
+
+  test("construit : Forum (3 pièces, 1 Argile)", () => {
+    expect(withDecree(forum, "card")).toEqual({
+      without: 5,
+      with: 2,
+      ignored: ["coins", 3],
+    })
+  })
+
+  test("construit : Forum (3 pièces, 1 Argile), Antoine produit 1 Argile", () => {
+    const state: CostsState = {
+      ...forum,
+      cities: [city({}), city({ clay: 1 })],
+    }
+    expect(withDecree(state, "card")).toEqual({
+      without: 6,
+      with: 3,
+      ignored: ["clay", 3],
+    })
+  })
+
+  test("construit : Bibliothèque (1 Pierre, 1 Bois, 1 Verre), Bruno produit 1 Pierre et 1 Verre, Antoine 2 Pierres", () => {
+    const state = costs({
+      cities: [city({ stone: 1, glass: 1 }), city({ stone: 2 })],
+      wanted: { stone: 1, wood: 1, glass: 1 },
+    })
+    expect(withDecree(state, "card")).toEqual({
+      without: 2,
+      with: 0,
+      ignored: ["wood", 2],
+    })
+  })
+
+  test("construit : Curia Julia (1 ressource de chaque), Antoine produit 1 Verre", () => {
+    const state = costs({
+      cities: [city({}), city({ glass: 1 })],
+      wanted: { clay: 1, wood: 1, stone: 1, glass: 1, papyrus: 1 },
+    })
+    expect(withDecree(state, "wonder")).toEqual({
+      without: 11,
+      with: 8,
+      ignored: ["glass", 3],
+    })
+  })
+
+  test("construit : Merveille fictive (1 Argile, 3 pièces)", () => {
+    expect(withDecree(forum, "wonder")).toEqual({
+      without: 5,
+      with: 3,
+      ignored: ["clay", 2],
+    })
+  })
+
+  test("construit : Fortifications (2 Pierres, 1 Argile, 1 Papyrus), Bruno produit 2 Pierres et a le Décret −1 marron, Antoine produit 1 Argile et 1 Papyrus", () => {
+    const state: CostsState = {
+      ...fortifications,
+      cities: [city({ stone: 2 }), city({ clay: 1, papyrus: 1 })],
+      decrees: { brown: 0, gray: null },
+    }
+    expect(withDecree(state, "card")).toEqual({
+      without: 5,
+      with: 2,
+      ignored: ["papyrus", 3],
+    })
+  })
+
+  test("construit : Atelier de siège (3 Bois, 1 Verre), Bruno a le Bois à prix fixe, Antoine produit 2 Bois", () => {
+    const state: CostsState = {
+      ...siegeWorkshop,
+      cities: [city({}, ["wood"]), city({ wood: 2 })],
+    }
+    expect(withDecree(state, "card")).toEqual({
+      without: 5,
+      with: 3,
+      ignored: ["glass", 2],
+    })
+  })
+
+  test("construit : Haras (1 Argile, 1 Bois), Bruno produit tout", () => {
+    const state = costs({
+      cities: [city({ clay: 1, wood: 1 }), city({})],
+      wanted: { clay: 1, wood: 1 },
+    })
+    expect(withDecree(state, "card")).toEqual({
+      without: 0,
+      with: 0,
+      ignored: null,
+    })
+  })
+
+  test("construit : Fortifications avec le Décret des cartes, puis Agora désactivée", () => {
+    const state: CostsState = { ...fortifications, costDecree: "card" }
+    expect(tradeCost(state, ["agora"]).total).toBe(2)
+    expect(tradeCost(state, [])).toMatchObject({ total: 5, ignored: null })
   })
 })

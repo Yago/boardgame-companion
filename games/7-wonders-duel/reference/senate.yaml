@@ -1,0 +1,233 @@
+- id: senator-cost
+  image: senator-cost.webp
+  name: Coût Sénateur
+  page: 9
+  expansion: agora
+  summary: >-
+    Recruter ce Sénateur coûte autant de pièces que vous avez **déjà** de cartes
+    Sénateur dans votre Cité : 0 pour le premier, 1 pour le deuxième, 2 pour le
+    troisième…
+  details: |-
+    Le coût en pièces d'une carte Sénateur, Politicien ou Comploteur, est égal au **nombre de cartes Sénateur que vous possédez déjà** dans votre Cité. Le premier Sénateur que vous recrutez coûte donc 0 pièce, le deuxième 1 pièce, le troisième 2 pièces…
+
+    Avec le jeton Progrès <Symbol id="corruption" /> Corruption, tous les Sénateurs que vous recrutez sont gratuits.
+- id: left-section
+  image: left-section.webp
+  name: Section de gauche
+  page: 14
+  expansion: agora
+  summary: |-
+    Quand vous recrutez ce Politicien, faites 1 action au Sénat, 2 si vous avez 2 ou 3 cartes bleues, 3 à partir de 4. Si vous contrôlez le Décret <Symbol id="decree-blue-cards" />, comptez 2 cartes bleues de plus. Pour chaque action, au choix :
+
+    - <Symbol id="place-influence" /> Placement : 1 cube dans une Chambre **de la section de gauche** ;
+    - <Symbol id="move-influence" /> Déplacement : 1 de vos cubes, de n'importe quelle Chambre vers une Chambre voisine.
+  details: |-
+    Effet d'un Sénateur **Politicien** (carte blanche). Lorsque vous le recrutez, vous effectuez un certain nombre d'actions au Sénat : <Symbol id="place-influence" /> **Placement** en fonction de la section indiquée, ici la section de gauche, et/ou <Symbol id="move-influence" /> **Déplacement**.
+
+    Le nombre d'actions dépend des cartes bleues présentes dans votre Cité :
+
+    - 0 ou 1 carte bleue : 1 action ;
+    - 2 ou 3 cartes bleues : 2 actions ;
+    - 4 cartes bleues ou plus : 3 actions.
+
+    Si vous contrôlez le Décret <Symbol id="decree-blue-cards" />, ajoutez 2 à votre nombre de cartes bleues.
+
+    Pour chacune de vos actions, vous choisissez librement entre Placement et Déplacement. La section ne limite que le Placement. Si vous effectuez plusieurs Placements durant le même tour, vous répartissez librement vos cubes Influence entre les 2 Chambres de la section.
+- id: center-section
+  image: center-section.webp
+  name: Section centrale
+  page: 14
+  expansion: agora
+  summary: |-
+    Quand vous recrutez ce Politicien, faites 1 action au Sénat, 2 si vous avez 2 ou 3 cartes bleues, 3 à partir de 4. Si vous contrôlez le Décret <Symbol id="decree-blue-cards" />, comptez 2 cartes bleues de plus. Pour chaque action, au choix :
+
+    - <Symbol id="place-influence" /> Placement : 1 cube dans une Chambre **de la section centrale** ;
+    - <Symbol id="move-influence" /> Déplacement : 1 de vos cubes, de n'importe quelle Chambre vers une Chambre voisine.
+  details: |-
+    Effet d'un Sénateur **Politicien** (carte blanche). Lorsque vous le recrutez, vous effectuez un certain nombre d'actions au Sénat : <Symbol id="place-influence" /> **Placement** en fonction de la section indiquée, ici la section centrale, et/ou <Symbol id="move-influence" /> **Déplacement**.
+
+    Le nombre d'actions dépend des cartes bleues présentes dans votre Cité :
+
+    - 0 ou 1 carte bleue : 1 action ;
+    - 2 ou 3 cartes bleues : 2 actions ;
+    - 4 cartes bleues ou plus : 3 actions.
+
+    Si vous contrôlez le Décret <Symbol id="decree-blue-cards" />, ajoutez 2 à votre nombre de cartes bleues.
+
+    Pour chacune de vos actions, vous choisissez librement entre Placement et Déplacement. La section ne limite que le Placement. Si vous effectuez plusieurs Placements durant le même tour, vous répartissez librement vos cubes Influence entre les 2 Chambres de la section.
+- id: right-section
+  image: right-section.webp
+  name: Section de droite
+  page: 14
+  expansion: agora
+  summary: |-
+    Quand vous recrutez ce Politicien, faites 1 action au Sénat, 2 si vous avez 2 ou 3 cartes bleues, 3 à partir de 4. Si vous contrôlez le Décret <Symbol id="decree-blue-cards" />, comptez 2 cartes bleues de plus. Pour chaque action, au choix :
+
+    - <Symbol id="place-influence" /> Placement : 1 cube dans une Chambre **de la section de droite** ;
+    - <Symbol id="move-influence" /> Déplacement : 1 de vos cubes, de n'importe quelle Chambre vers une Chambre voisine.
+  details: |-
+    Effet d'un Sénateur **Politicien** (carte blanche). Lorsque vous le recrutez, vous effectuez un certain nombre d'actions au Sénat : <Symbol id="place-influence" /> **Placement** en fonction de la section indiquée, ici la section de droite, et/ou <Symbol id="move-influence" /> **Déplacement**.
+
+    Le nombre d'actions dépend des cartes bleues présentes dans votre Cité :
+
+    - 0 ou 1 carte bleue : 1 action ;
+    - 2 ou 3 cartes bleues : 2 actions ;
+    - 4 cartes bleues ou plus : 3 actions.
+
+    Si vous contrôlez le Décret <Symbol id="decree-blue-cards" />, ajoutez 2 à votre nombre de cartes bleues.
+
+    Pour chacune de vos actions, vous choisissez librement entre Placement et Déplacement. La section ne limite que le Placement. Si vous effectuez plusieurs Placements durant le même tour, vous répartissez librement vos cubes Influence entre les 2 Chambres de la section.
+- id: conspirator-effect
+  image: conspirator-effect.webp
+  name: Comploteur
+  page: 14
+  expansion: agora
+  summary: |-
+    Quand vous recrutez ce Comploteur, faites **une seule** de ces actions :
+
+    - <Symbol id="place-influence" /> placer 1 cube Influence dans la Chambre de votre choix ;
+    - <Symbol id="plot" /> piocher 2 cartes Complot et en garder 1.
+  details: |-
+    Effet d'un Sénateur **Comploteur** (carte noire). Lorsque vous le recrutez, vous pouvez effectuer **une seule** action parmi celles qui suivent :
+
+    - <Symbol id="place-influence" /> **Placement d'Influence** : placez **1 seul** de vos cubes Influence dans la Chambre **de votre choix** ;
+    - <Symbol id="plot" /> **Comploter** : piochez 2 cartes Complot, choisissez-en 1 que vous placez devant vous, face cachée, et replacez la deuxième au-dessus ou en dessous de la pioche.
+- id: place-influence
+  image: place-influence.webp
+  name: Placement d'Influence
+  page: 17
+  expansion: agora
+  summary: >-
+    Placez 1 de vos cubes Influence dans une Chambre de votre choix. Avec un
+    Politicien, elle doit être dans la section indiquée par sa carte. Si le
+    Décret de la Chambre est face cachée, retournez-le face visible. Vous pouvez
+    renoncer à cette action (FAQ de l'éditeur).
+  details: |-
+    Placez 1 de vos cubes Influence dans une Chambre de votre choix.
+
+    Quand l'action vient d'un **Politicien**, la Chambre est au choix au sein de la section indiquée par la carte (gauche, centrale ou droite).
+
+    Dès que vous placez un cube Influence dans une Chambre contenant un Décret face cachée, retournez ce jeton face visible.
+
+    - _Il n'y a pas de limite au nombre de cubes Influence dans une même Chambre._
+    - _Vous disposez chacun en tout et pour tout de 12 cubes Influence. Si vous n'avez plus de cubes Influence devant vous, vous ne pouvez plus effectuer l'action Placement d'Influence._
+
+    _FAQ de l'éditeur (absent du Livret) : vous pouvez toujours choisir d'effectuer ou non l'action Placement._
+- id: move-influence
+  image: move-influence.webp
+  name: Déplacement d'Influence
+  page: 17
+  expansion: agora
+  summary: >-
+    Vous pouvez déplacer 1 de vos cubes Influence, de n'importe quelle Chambre
+    vers une Chambre voisine. Si le Décret de cette Chambre est face cachée,
+    retournez-le face visible (notre lecture). Vous pouvez renoncer à cette
+    action (FAQ de l'éditeur).
+  details: |-
+    Vous pouvez déplacer 1 de vos cubes Influence de n'importe quelle Chambre vers une Chambre voisine.
+
+    Quand un Politicien vous donne plusieurs actions au Sénat :
+
+    - _vous pouvez déplacer un cube Influence que vous venez de placer ;_
+    - _vous pouvez déplacer plusieurs fois le même cube Influence._
+
+    _FAQ de l'éditeur (absent du Livret) : vous pouvez toujours choisir d'effectuer ou non l'action Déplacement._
+
+    _Notre lecture (ni le Livret ni la FAQ de l'éditeur ne le précisent) : un cube Influence déplacé vers une Chambre dont le Décret est face cachée le révèle, comme un cube placé._
+- id: remove-influence
+  image: remove-influence.webp
+  name: Retrait d'Influence
+  page: 17
+  expansion: agora
+  summary: >-
+    Retirez du Sénat 1 cube Influence **adverse** de votre choix. Il retourne dans
+    la réserve de votre adversaire (FAQ de l'éditeur).
+  details: |-
+    Retirez 1 cube Influence adverse de votre choix du Sénat.
+
+    _FAQ de l'éditeur (absent du Livret) : le cube Influence que vous retirez retourne dans la réserve de cubes de votre adversaire._
+- id: plot
+  image: plot.webp
+  name: Comploter
+  page: 11
+  expansion: agora
+  summary: >-
+    Piochez 2 cartes Complot et regardez-les. Gardez-en 1 devant vous, face
+    cachée, et replacez l'autre au-dessus ou en dessous de la pioche.
+  details: |-
+    Piochez 2 cartes Complot. Après en avoir pris connaissance, choisissez-en 1 que vous placez devant vous, face cachée, et replacez la deuxième au-dessus ou en dessous de la pioche, selon votre choix.
+
+    Avec le jeton Progrès <Symbol id="organized-crime" /> Crime Organisé, vous conservez les 2 cartes Complot piochées et les placez, face cachée, devant vous.
+- id: influence-cube
+  image: influence-cube.webp
+  name: Cube Influence
+  page: 4
+  expansion: agora
+  summary: >-
+    Votre Influence dans une Chambre du Sénat. Vous avez 12 cubes. Avec
+    **strictement** plus de cubes que votre adversaire dans une Chambre, vous la
+    contrôlez.
+  details: |-
+    Les cubes Influence matérialisent l'Influence que vous possédez dans chaque Chambre du Sénat. Ils existent en deux couleurs, bronze et argent, et chaque joueur dispose des 12 cubes d'une même couleur.
+
+    Dès que vous possédez **strictement** plus de cubes Influence que votre adversaire dans une Chambre, vous contrôlez cette Chambre et bénéficiez de l'effet de son Décret. Le cube que vous déplacez alors vers la zone de Contrôle compte toujours pour le calcul de votre majorité.
+- id: senate-control
+  image: senate-control.webp
+  name: Sénat
+  page: 13
+  expansion: agora
+  summary: >-
+    Sur le carnet de score, la ligne du Sénat : en fin de partie, chaque Chambre
+    que vous contrôlez rapporte 1, 2 ou 3 points.
+  details: |-
+    Sur la ligne du carnet de score qui porte ce symbole, indiquez le total des points de victoire rapportés par les Chambres que vous contrôlez.
+
+    À la fin de la partie, chaque Chambre que vous contrôlez vous rapporte 1, 2 ou 3 points de victoire selon les Chambres.
+- id: decree-face-up
+  image: decree-face-up.webp
+  name: Décret face visible
+  page: 6
+  expansion: agora
+  summary: >-
+    À la mise en place, posez face visible le jeton Décret de cette Chambre.
+  details: |-
+    Symbole imprimé dans certaines Chambres du plateau Sénat. Lors de la mise en place, le jeton Décret pris au hasard pour cette Chambre est placé **face visible** sur sa zone Décret.
+- id: decree-face-down
+  image: decree-face-down.webp
+  name: Décret face cachée
+  page: 6
+  expansion: agora
+  summary: >-
+    À la mise en place, posez face cachée le jeton Décret de cette Chambre. Il
+    est retourné dès qu'un cube Influence est placé dans la Chambre.
+  details: |-
+    Symbole imprimé dans certaines Chambres du plateau Sénat, et au dos des jetons Décret. Lors de la mise en place, le jeton Décret pris au hasard pour cette Chambre est placé **face cachée** sur sa zone Décret.
+
+    Dès que vous placez un cube Influence dans une Chambre contenant un Décret face cachée, retournez ce jeton face visible.
+- id: current-age
+  image: current-age.webp
+  name: Âge en cours
+  page: 14
+  expansion: agora
+  summary: >-
+    Sur un Décret : autant de pièces que l'Âge en cours, soit 1 pièce à l'Âge I,
+    2 à l'Âge II et 3 à l'Âge III.
+  details: |-
+    Sur certains Décrets, le « A » remplace un nombre de pièces : vous prenez autant de pièces à la banque que l'Âge en cours (1, 2 ou 3 pièces).
+
+    Le Décret indique ce qui déclenche ce gain : la construction d'une carte d'une couleur donnée ou d'une Merveille.
+- id: either-player
+  image: either-player.webp
+  name: Vous ou votre adversaire
+  page: 15
+  expansion: agora
+  summary: |-
+    Sur un Décret que vous contrôlez, tient compte des deux joueurs :
+
+    - avec <Symbol id="current-age" /> : vous prenez les pièces que ce soit vous **ou** votre adversaire qui construise ;
+    - avec un chaînage : vous profitez aussi des chaînages des cartes de votre adversaire.
+  details: |-
+    Ce symbole figure sur certains Décrets. Ils tiennent compte des deux joueurs, mais seul celui qui contrôle la Chambre en bénéficie.
+
+    - Avec <Symbol id="current-age" /> Âge en cours : à chaque fois que vous **ou** votre adversaire construisez une carte de la couleur indiquée, ou une Merveille, vous prenez les pièces.
+    - Avec le symbole de chaînage : lorsque vous construisez un Bâtiment, vous bénéficiez des chaînages présents sur les cartes construites par votre adversaire comme si vous les possédiez vous-même.

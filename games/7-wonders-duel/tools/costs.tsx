@@ -7,8 +7,11 @@ import {
   RESOURCES,
   tradeCost,
   type City,
+  type CostDecree,
+  type Ignored,
   type Purchase,
   type ResourceGroup,
+  type ResourceId,
 } from "./cost.ts"
 import { Card, CountField, SelectField } from "./fields.tsx"
 import {
@@ -29,12 +32,26 @@ const DECREE_RESOURCES: Record<ResourceGroup, string> = {
   gray: "Verre, Papyrus",
 }
 
+const COST_DECREES: readonly { id: CostDecree; name: string }[] = [
+  { id: "card", name: "Carte jaune, rouge ou verte" },
+  { id: "wonder", name: "Merveille" },
+]
+
+const IGNORED_RESOURCES: Record<ResourceId, string> = {
+  clay: "Argile ignorée",
+  wood: "Bois ignoré",
+  stone: "Pierre ignorée",
+  glass: "Verre ignoré",
+  papyrus: "Papyrus ignoré",
+}
+
 /** The costs Tool: what a card or Wonder costs the buyer, trade included. */
 export default function CostsTool() {
   const { expansions, players } = useSession()
   const [state, setState] = useSessionToolState(EMPTY_COSTS)
   const names = playerNames(players)
-  const { purchases, total } = tradeCost(state, expansions)
+  const agora = expansions.includes("agora")
+  const { purchases, ignored, total } = tradeCost(state, expansions)
 
   const setCity = (side: Side, change: (city: City) => City) =>
     setState((previous) => ({
@@ -75,13 +92,26 @@ export default function CostsTool() {
             }
           />
         </div>
+        {agora && (
+          <CostDecreeChoice
+            costDecree={state.costDecree}
+            onChange={(costDecree) =>
+              setState((previous) => ({ ...previous, costDecree }))
+            }
+          />
+        )}
         <p className="text-sm text-muted-foreground">
           Retirez vous-même des ressources voulues celles que fournit une
           production au choix ou une réduction (Architecture, Maçonnerie…).
         </p>
       </Card>
       <Card title="À payer">
-        <CostDetails purchases={purchases} coins={state.coins} />
+        <CostDetails
+          purchases={purchases}
+          coins={state.coins}
+          ignored={ignored}
+          reduced={agora && state.costDecree !== null}
+        />
         <p className="flex items-baseline justify-between gap-2 font-extrabold">
           Total
           <output
@@ -100,7 +130,7 @@ export default function CostsTool() {
           onChange={(change) => setCity(side, change)}
         />
       ))}
-      {expansions.includes("agora") && (
+      {agora && (
         <Card title="Décrets">
           {DECREES.map(({ group, name }) => (
             <div
@@ -178,13 +208,55 @@ function BuyerChoice({
   )
 }
 
-/** The price of each wanted resource, then the coins of the cost. */
+/** The « Coût réduit » Decree the buyer uses for this purchase. */
+function CostDecreeChoice({
+  costDecree,
+  onChange,
+}: {
+  costDecree: CostDecree | null
+  onChange: (costDecree: CostDecree | null) => void
+}) {
+  return (
+    <div className="flex flex-col gap-1">
+      <span className="text-sm font-semibold">Décret « Coût réduit »</span>
+      <span className="text-xs text-muted-foreground">
+        Si l'acheteur contrôle celui de cet achat
+      </span>
+      <SelectField
+        label="Décret « Coût réduit »"
+        value={costDecree ?? ""}
+        onChange={({ target }) =>
+          onChange(
+            COST_DECREES.find(({ id }) => id === target.value)?.id ?? null
+          )
+        }
+      >
+        <option value="">Aucun</option>
+        {COST_DECREES.map(({ id, name }) => (
+          <option key={id} value={id}>
+            {name}
+          </option>
+        ))}
+      </SelectField>
+    </div>
+  )
+}
+
+/**
+ * The price of each wanted resource, then the coins of the cost and the symbol
+ * a « Coût réduit » Decree ignores.
+ */
 function CostDetails({
   purchases,
   coins,
+  ignored,
+  reduced,
 }: {
   purchases: Purchase[]
   coins: number
+  ignored: Ignored | null
+  /** A « Coût réduit » Decree applies, even when it saves nothing. */
+  reduced: boolean
 }) {
   return (
     <table className="w-full text-sm tabular-nums">
@@ -215,9 +287,24 @@ function CostDetails({
           </th>
           <td>{coins}</td>
         </tr>
+        {reduced && (
+          <tr>
+            <th scope="row" colSpan={3}>
+              {ignoredName(ignored)}
+            </th>
+            <td>{ignored ? `−${ignored.saving}` : 0}</td>
+          </tr>
+        )}
       </tbody>
     </table>
   )
+}
+
+function ignoredName(ignored: Ignored | null): string {
+  if (!ignored) return "Rien à ignorer"
+  return ignored.resource
+    ? IGNORED_RESOURCES[ignored.resource.id]
+    : "Coût en pièces ignoré"
 }
 
 /** What a Player's brown and gray cards produce, and his fixed prices. */
