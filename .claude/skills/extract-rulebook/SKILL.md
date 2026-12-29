@@ -11,8 +11,10 @@ First read "Phase contract" in `.claude/skills/add-game/SKILL.md`.
   Variant. One Rulebook per batch.
 - **Input**: the PDF in `games/<slug>/rulebooks/`, declared in `game.ts` and
   confirmed in the README's `## Validations`. Otherwise: `source-game`.
-- **Output**: `games/<slug>/rulebooks/<name>.md`, the pictogram glossary in
-  that folder's README, and a row per page in `games/<slug>/COVERAGE.md`.
+- **Output**: `games/<slug>/rulebooks/<name>.md`, the pictogram glossary (in
+  that folder's README for the base Game, at the top of the `.md` for the
+  pictograms of an Expansion or a Variant), and a row per page in
+  `games/<slug>/COVERAGE.md`.
 
 Everything the content phases write rests on this text. The tools were compared
 in `docs/research/pipeline-extraction.md`.
@@ -80,9 +82,9 @@ magick "$WORK/dense.png" -crop 1100x1100+0+0 +repage "$WORK/crop.png"
 
 Write the `.md` page by page, looking at each page's image. The conventions
 (page markers, `[Symbole : Nom]`, illustrations, tables) are in
-`games/7-wonders-duel/rulebooks/README.md`: apply them, and note them with this
-Game's own glossary in its README. Name each pictogram there the first time you
-meet it, then always by that name.
+`games/7-wonders-duel/rulebooks/README.md`: apply them, and note them in this
+Game's README. Name each pictogram in the glossary the first time you meet it,
+then always by that name; an Expansion reuses the names of the base Game.
 
 - **Text branch**: the image gives the order and the pictograms, the draft the
   spelling and the numbers.
@@ -90,6 +92,8 @@ meet it, then always by that name.
   print, tables and pictograms. Classic OCR is ruled out (ADR 0010).
 - **Card pages** (costs, effects, links between cards) are pictograms: read
   them from enlarged crops, card by card, in both branches.
+- **What only an illustration says** (a value on a token, a position, an order, a
+  number of cards) is a rule: write it in the `[Illustration : …]`.
 - **Rulebook in another language**: transcribe it in its language. The content
   phases translate.
 
@@ -98,14 +102,19 @@ Save after each page: a re-run starts at the first missing `<!-- page N -->`.
 ### 5. Proofread
 
 Once the whole text is written, go back to page 1 and compare each page with
-its image: every sentence, number and pictogram. Compare card pages item by
-item, against enlarged crops.
+its image: every sentence, number and pictogram, and every `[Illustration : …]`
+against what is drawn. Compare card pages item by item, against enlarged crops.
+
+Compare the elements with the list of components too: list in your report those
+the Rulebook doesn't name, or doesn't show, with the photos that would settle
+them.
 
 For a scan, tell the user in your report that a human proofreading of the `.md`
 is indispensable, and list the passages you were least sure of.
 
-When it is done, note in the README that this transcription was compared with
-its PDF. A re-run that finds a complete `.md` without that note proofreads it;
+When it is done, note in the README, for this Rulebook, « comparée page par page
+aux images de `<name>.pdf` le AAAA-MM-JJ ». A re-run that finds a complete `.md`
+without that note proofreads it;
 with the note, it goes straight to step 6.
 
 Done when every page has been compared, and this prints the page count of

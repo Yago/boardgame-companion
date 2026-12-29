@@ -44,23 +44,33 @@ For each Tool, prepare its test cases:
 `page` is the page index in the PDF, not the printed number.
 
 **For an Expansion or a Variant**, also go through the existing Tools: list those
-the addition makes wrong or incomplete, and prepare their change like a new Tool.
+the addition makes wrong or incomplete, and prepare their change like a new
+Tool, and those it leaves right, with the reason. Tests already in the repo
+aren't up for validation, unless the scope changes their result.
+
+Read the readings the user accepted, under `## Validations` in `COVERAGE.md`: a
+case may rest on one, and names it.
 
 Done when every rule a Tool applies has at least one case.
 
 ### 2. Human stop: the choice of Tools
 
-Reached before any code: no file of the Game has changed.
+Reached before any code: this phase has changed no file.
 
 **Present**, for each Tool, new or to change:
 
 - what it calculates, what players enter, and what it doesn't cover;
-- the Expansion it requires, if any;
+- the Expansion it requires, if any: a base Tool that gains a field for an
+  Expansion requires none;
+- for a changed Tool, whether the entries of a current Partie are lost (its
+  `version` increases, step 5), and the ADR it revises, if any;
+- the labels it adds on screen, with what it says when there is nothing to show;
 - the Rulebook's cases, with their page;
 - the constructed cases, each with its expected result and the rule it comes
   from.
 
-If you propose none, say why.
+Then name the Tools checked and left unchanged, and in one line each the ideas
+you rule out, without cases. If you propose none, say why.
 
 Dispatched, end there and return this proposal in full: the agent that records
 the choice receives it together with the answer, and has nothing else to go by.
@@ -75,15 +85,17 @@ of their constructed cases. After a correction, present again what changed.
 - Outils choisis le AAAA-MM-JJ : <périmètre>, <Nom> (`<id>`), <Nom> (`<id>`, à modifier) ; cas construits validés.
   - `<id>` : calcule <…> ; on saisit <…> ; ne couvre pas <…> ; exige <Extension ou rien>.
   - `<id>`, « Livret, p. N : <cas> » → <résultat attendu>.
-  - `<id>`, « construit : <cas> » → <résultat attendu> ; règle : <règle>, p. N.
+  - `<id>`, « construit : <cas> » → <résultat attendu> ; règle : <règle>, p. N ou lecture <lettre>.
+  - `<id>` : vérifié, inchangé ; <raison>.
 ```
 
-For each Tool kept, as approved: one line that describes it, then one per case,
+A rule shared by several cases is written once, above them. For each Tool
+kept, as approved: one line that describes it, then one per case,
 with the name its test will have. Each Tool is then written in a fresh context, from these lines alone: a
 case names everything players enter that changes its result. Without the
 proposal in hand, don't rebuild the cases from memory: go back to step 1.
 
-Or, when the user keeps none:
+Or, when the user keeps none, « aucun » meaning no new Tool and no change:
 
 ```markdown
 - Outils choisis le AAAA-MM-JJ : <périmètre>, aucun.
@@ -105,6 +117,7 @@ run `bun install`.
 - The calculations are pure functions in `tools/*.ts`, without React. They take
   the state of the Tool, and the active Expansions or Variants when the result
   depends on them.
+- Write the recorded cases as tests first, and see them red.
 - The tests are in `test/*.test.ts`. Every exported calculation has at least one.
 - A test is named « Livret, p. N : … » or « construit : … », as in
   `games/7-wonders-duel/test/cost.test.ts`. For another Rulebook than the base

@@ -26,6 +26,10 @@ From the « Manque » rows and the pictogram glossary of the Rulebooks' README,
 list the families and their elements. The Symbols come first: every other text
 cites them with `<Symbol>`.
 
+For an Expansion or a Variant, also list the existing entries it touches: an
+effect it extends, a word it makes inexact. Each one stays true with the
+addition on and off, or is corrected in this batch.
+
 Done when every element of the assigned pages is in one family.
 
 ### 2. Write a family
@@ -40,6 +44,18 @@ examples.
 - `page` is the page index in the PDF, not the printed number. Every entry has
   one.
 - `image`: see "Visuals". Every entry has its own.
+- `id` in English, different from every other entry's and every Block's.
+  `game-kit check` only sees duplicates between entries: compare with the Blocks
+  yourself, and leave the name of a mechanism to its Block.
+- An element the Rulebook doesn't name gets a descriptive name of ours: say so
+  in `COVERAGE.md`. Elements that differ only by a colour are one entry each
+  when they are separate cards or tokens.
+- A `<Symbol>` cites an entry that exists: write the cited one first, or add the
+  link when it comes.
+- Put a `<Symbol>` in the sentence rather than alone in parentheses, where it
+  wraps badly.
+- What comes from the publisher's FAQ or from the user is marked as "Readings"
+  says in `.claude/skills/add-game/SKILL.md`.
 - An Expansion's entry has `expansion`. `rulebook` names the Rulebook when the
   default one is wrong.
 - For a Rulebook in another language, translate as ADR 0010 says.
@@ -53,7 +69,8 @@ numbers.
 ### 3. Update the coverage
 
 In `COVERAGE.md`, replace each « Manque » you filled with the ids of the
-entries. A page that also waits for Blocks keeps « Manque » for those.
+entries. A page that also waits for Blocks keeps « Manque » for those. A
+pictogram left without an entry on purpose has its reason there.
 
 ### 4. Check
 
@@ -62,10 +79,11 @@ entries. A page that also waits for Blocks keeps « Manque » for those.
 - `bun run test` is green, except, for a new Game, the reds that
   `.claude/skills/source-game/SKILL.md` lists under "Expected red".
 - In the app, the Reference tab shows each new entry in both levels, with a
-  legible visual.
+  legible visual. A `<Symbol>` shows its visual at the height of the text: look
+  at it there too.
 
 The phase is finished when no row of the scope is marked « Manque » for a
-reference category.
+reference category, deferred rows aside.
 
 ## Variants
 
@@ -94,6 +112,8 @@ Cover. `PDF` and `WORK` are those of
    pdftoppm -r 300 -f <page> -singlefile -png "$PDF" "$WORK/render"
    ```
 
+   A vector pictogram, sharp at any zoom in the PDF, is rendered at `-r 600`.
+
    When the visual is one image of the PDF (`pdfimages -list`), you can take it
    directly with `pdfimages -f <page> -l <page> -png "$PDF" "$WORK/image"`.
    Many are CMYK JPEGs: `-png` converts them properly, while ImageMagick
@@ -108,7 +128,11 @@ Cover. `PDF` and `WORK` are those of
    ```
 
    A square file is displayed as an icon next to the name, any other shape below
-   it (ADR 0007): crop pictograms square. Printed tokens and cards are often
+   it (ADR 0007): crop pictograms and round tokens square, on a transparent
+   background when the page's would show. When the crop can't be square without
+   a neighbour, extend it by its edges (`-virtual-pixel edge`); the commands are
+   in `games/7-wonders-duel/assets/README.md`. A `<Figure>` shows at 320 px high
+   at most: split a taller one. Printed tokens and cards are often
    tiny in the PDF, and a higher resolution adds no detail: keep their size.
 
 3. **Look at it enlarged**, each one:

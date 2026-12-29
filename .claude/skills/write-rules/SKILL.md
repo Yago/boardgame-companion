@@ -27,7 +27,8 @@ of the form.
 
 - **Everything is there**: each rule, precision and example of the assigned
   pages is in a Block, or in a reference entry for the effects of a named
-  element. The Block then points to the entries.
+  element. The Block then points to the entries, and doesn't repeat a table that
+  one of them holds.
 - **No `<Summary>` yet**, and no placeholder in its place: a provisional text
   turns the check green and could be published.
 - **`page`** is the page index in the PDF, not the printed number.
@@ -75,17 +76,22 @@ Reached when every Section of the scope has been through steps 1 to 4.
 
 **Present**: the Sections to read, with their URL in `?level=full` (and the
 Expansion or Variant to turn on in the Partie window); the Rulebook pages each
-one covers; the ambiguities, with page and passage; the base entries the
-addition makes false; the expected red.
+one covers; where the text departs from the printed words; the ambiguities, each
+with a letter, its page, its passage and your reading; the base entries and
+visuals the addition makes false; the expected red.
 
 **Wait for** an explicit approval of the Full rules, read against the Rulebook.
 Apply the corrections, repeat steps 2 to 4 on what changed, and present again.
 
-**Record it** in `COVERAGE.md`, under `## Validations`:
+**Record it** in `COVERAGE.md`, under `## Validations` (create the section if
+needed):
 
 ```markdown
 - Règles complètes relues contre le Livret le AAAA-MM-JJ : <périmètre>.
 ```
+
+Then record the answers on the ambiguities, and write them in the content, as
+"Readings" says in `.claude/skills/add-game/SKILL.md`.
 
 ## Part 2: the Summary
 
@@ -93,15 +99,23 @@ Apply the corrections, repeat steps 2 to 4 on what changed, and present again.
 
 Without a dated validation for the scope, go back to step 5. With it, write each
 Block's `<Summary>`, its first child, from the validated text and not from the
-PDF.
+PDF. The validated text is the Block, the other Blocks and the entries it points
+to: a number a player needs may come from there.
 
 - Keep what players look up at the table: the sequence, the numbers, the
   exceptions, the scoring. A Summary that says an element exists but not what it
   is for has missed the point.
+- Name an element with its `<Symbol>` and a few words; its effect stays in its
+  entry.
+- Repeat, unchanged and with its `hiddenWith`, a `<Figure>` that players look
+  up: a setup, a structure, a track. Leave out one that only illustrates an
+  example.
+- Write like the existing Summaries: the infinitive and « on », a list for a
+  sequence, a few lines per Block.
 - Shortening must not change the rule. Reread each Summary alone, as someone who
   has forgotten the game: would they play it as the Full rules say? "Every
   turn", "once" and "if" are the words whose loss changes a rule.
-- The Full rules stay as validated.
+- The Full rules stay as validated, accepted readings aside.
 
 ### 7. Check
 
@@ -112,18 +126,26 @@ PDF.
   still apply.
 - The Summary level is legible at the three widths of step 3.
 
-The phase is finished when no row of the scope is marked « Manque » and every
-Block of the scope has its two levels.
+The phase is finished when no row of the scope is marked « Manque » for a
+Section or a Block, deferred rows aside, and every Block of the scope has its two
+levels.
 
 ## Expansions and Variants
 
 - Their rules are Blocks of their own, with `expansion` or `variant`, placed
   right after the base Block they change. The text of the base Block stays as it
-  is.
+  is. When several Expansions change the same base Block, their Blocks follow
+  the order of `expansions` in `game.ts`.
+- A Block has one `expansion`. A rule for two Expansions together goes in a
+  Block of the one whose Rulebook states it, and its title and first sentence
+  name the other.
 - When an Expansion contradicts a base visual, hide that `<Figure>` with
   `hiddenWith` and put the Expansion's visual in its Block. A visual that is
-  only incomplete stays. `hiddenWith` takes Expansion ids only: report a base
-  visual that a Variant contradicts.
+  only incomplete stays. `hiddenWith` takes one or more Expansion ids, separated
+  by spaces, and works between Expansions too: hide an Expansion's visual that
+  another one contradicts. A visual partly contradicted and needed for the rest
+  stays: tell the user. `hiddenWith` takes no Variant: report a base visual that
+  a Variant contradicts.
 - Reread the base reference entries the addition touches. Report to the user
   those it makes false, with the sentence at fault.
 
