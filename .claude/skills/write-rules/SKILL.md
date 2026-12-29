@@ -139,25 +139,16 @@ levels.
 - A Block has one `expansion`. A rule for two Expansions together goes in a
   Block of the one whose Rulebook states it, and its title and first sentence
   name the other.
-- When an Expansion contradicts a base visual, hide that `<Figure>` with
-  `hiddenWith` and put the Expansion's visual in its Block. A visual that is
-  only incomplete stays. `hiddenWith` takes one or more Expansion ids, separated
-  by spaces, and works between Expansions too: hide an Expansion's visual that
-  another one contradicts. A visual partly contradicted and needed for the rest
-  stays: tell the user. `hiddenWith` takes no Variant: report a base visual that
-  a Variant contradicts.
+- When an Expansion or a Variant contradicts a base visual, hide that `<Figure>`
+  with `hiddenWith` and put the addition's own visual in its Block. A visual that
+  is only incomplete stays. `hiddenWith` takes one or more Expansion and Variant
+  ids, separated by spaces, and works between additions too: hide an Expansion's
+  visual that another one contradicts. A visual partly contradicted and needed
+  for the rest stays: tell the user.
+- A Block's `page` points to its Expansion's Rulebook, otherwise to the base one.
+  When the page is in another Rulebook, such as a Variant's own, give the Block
+  `rulebook`, the id of that Rulebook, along with `page`.
+- A reference entry that belongs to a Variant has `variant`, and `rulebook` with
+  `page` when its page is in the Variant's own Rulebook, as in `write-reference`.
 - Reread the base reference entries the addition touches. Report to the user
   those it makes false, with the sentence at fault.
-
-`game-kit` has two limits for Variants. Check first whether it still does: a
-`rulebook` prop on `BlockProps` in `packages/game-kit/src/index.ts`, a `variant`
-field in `packages/game-kit/src/reference.ts`. If one is lifted, use it.
-
-- **A Block's `page` always points to the base Rulebook, or to its
-  Expansion's.** When a Variant has a Rulebook of its own, its Blocks have no
-  `page`: no link is better than a link to the wrong page.
-- **A reference entry has no `variant`**: it shows even when the Variant is off.
-  Its text names the Variant, and `rulebook` its Rulebook, as in
-  `write-reference`.
-
-Tell the user which limits the content met.
