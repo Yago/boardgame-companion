@@ -112,6 +112,7 @@ function entryDocument(
     summary: text(entry.summary),
     details: text(entry.details),
     ...(entry.expansion !== undefined && { expansion: entry.expansion }),
+    ...(entry.variant !== undefined && { variant: entry.variant }),
   }
 }
 

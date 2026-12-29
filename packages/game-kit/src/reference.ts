@@ -22,6 +22,8 @@ export const referenceEntrySchema = z.object({
   rulebook: z.string().optional(),
   /** Id of the Expansion it belongs to: shown only while it is active. */
   expansion: z.string().optional(),
+  /** Id of the Variant it belongs to: shown only while it is active. */
+  variant: z.string().optional(),
 })
 
 /** A `reference/<category>.yaml` file: a list of Fiches. */

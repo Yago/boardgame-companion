@@ -35,7 +35,7 @@ export interface Expansion {
 
 /** A Variant of a Game's rules, which the Session can turn on. */
 export interface Variant {
-  /** Code name: what a Block's `variant` cites. */
+  /** Code name: what the `variant` of a Block or a Fiche cites. */
   id: string
   /** French label. */
   name: string
@@ -157,6 +157,8 @@ export interface BlockProps {
   title: string
   /** Page index in the Rulebook PDF (1 = first page of the file). */
   page?: number
+  /** Id of the Rulebook `page` points to, instead of the default one. */
+  rulebook?: string
   /** Id of the Expansion it belongs to: shown only while it is active. */
   expansion?: string
   /** Id of the Variant it belongs to: shown only while it is active. */
@@ -170,8 +172,8 @@ export interface FigureProps {
   /** French description of what the visual shows. */
   alt: string
   /**
-   * Space-separated ids of the Expansions that hide it: a base visual that
-   * an active Expansion contradicts, e.g. "pantheon".
+   * Space-separated ids of the Expansions and Variants that hide it: a base
+   * visual that an active one contradicts, e.g. "pantheon".
    */
   hiddenWith?: string
 }

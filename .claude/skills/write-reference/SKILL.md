@@ -87,17 +87,14 @@ reference category, deferred rows aside.
 
 ## Variants
 
-`game-kit` has two limits here. Check first whether it still does: a `variant`
-field in `packages/game-kit/src/reference.ts`, a `rulebook` prop on
-`BlockProps` in `packages/game-kit/src/index.ts`. If one is lifted, use it.
-
-- **An entry has no `variant`**: it shows even when the Variant is off. Name the
-  Variant in its `summary` and `details`, and point to the Variant's Rulebook
-  with `rulebook`.
-- **A Block can't name its Rulebook**: `write-rules` leaves out its `page`. An
-  entry isn't affected, thanks to `rulebook`.
-
-Tell the user which limits the content met.
+- **An entry of a Variant** has `variant`: it shows, with the Variant's badge,
+  only while the Variant is on. With `expansion` too, both must be on.
+- **A page of the Variant's own Rulebook** takes `rulebook` along with `page`:
+  `variant` doesn't choose the Rulebook, so `page` alone points to the base one,
+  or to that of the entry's `expansion`. The same goes for a Block.
+- **A base visual that a Variant contradicts** is hidden with `hiddenWith`, and
+  the Variant's visual goes in its Block: see "Expansions and Variants" in
+  `.claude/skills/write-rules/SKILL.md`.
 
 ## Visuals
 

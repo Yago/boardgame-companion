@@ -2,7 +2,7 @@ import { useRouteContext } from "@tanstack/react-router"
 import type { Level, LoadedReferenceEntry } from "@workspace/game-kit"
 
 import { RulebookLink } from "@/components/rules-content"
-import { ExpansionBadge } from "@/components/session-badge"
+import { ExpansionBadge, VariantBadge } from "@/components/session-badge"
 
 /** Tallest a non-square visual shows, in CSS pixels. */
 const MAX_VISUAL_HEIGHT = 192
@@ -21,6 +21,7 @@ export function EntryCard({
 }) {
   const { game } = useRouteContext({ from: "/$gameSlug" })
   const expansion = game.expansions.find(({ id }) => id === entry.expansion)
+  const variant = game.variants.find(({ id }) => id === entry.variant)
   const { src, width, height } = entry.image
   const isSquare = width === height
   const Text = level === "full" ? entry.details : entry.summary
@@ -48,9 +49,10 @@ export function EntryCard({
           </div>
         )}
       </div>
-      {expansion && (
+      {(expansion || variant) && (
         <div className="mb-2 flex flex-wrap gap-1.5">
-          <ExpansionBadge expansion={expansion} />
+          {expansion && <ExpansionBadge expansion={expansion} />}
+          {variant && <VariantBadge variant={variant} />}
         </div>
       )}
       {!isSquare && (

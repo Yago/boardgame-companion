@@ -138,6 +138,17 @@ describe("<Block> « p. N »", () => {
     )
   })
 
+  it("links its page to the Rulebook it names", async () => {
+    const html = await renderSection(
+      <Block id="goal" title="But" page={1} rulebook="helpsheet">
+        <Summary>Gagner.</Summary>
+      </Block>
+    )
+    expect(html).toContain(
+      'href="/7-wonders-duel/rulebooks/helpsheet?page=1">p. 1</a>'
+    )
+  })
+
   it("shows no link without a page", async () => {
     const html = await renderSection(
       <Block id="goal" title="But">

@@ -89,11 +89,17 @@ describe("declared ids", () => {
 })
 
 describe("hiddenWith", () => {
-  it("rejects a Figure hidden with an undeclared Expansion", () => {
+  it("accepts a Figure hidden with a declared Expansion and Variant", () => {
+    expect(check("hidden-with-declared")).toEqual([])
+  })
+
+  it("rejects a Figure hidden with an undeclared id", () => {
     const issues = check("hidden-with")
     expect(issues).toHaveLength(1)
     expect(issues[0]).toMatchObject({ rule: "unknown-expansion", line: 12 })
-    expect(issues[0]?.message).toContain("l'Extension « cites »")
+    expect(issues[0]?.message).toBe(
+      "<Figure> : l'id « cites » de hiddenWith n'est ni une Extension ni une Variante déclarée dans game.ts."
+    )
   })
 })
 
@@ -129,6 +135,36 @@ describe("invalid-page", () => {
     const issues = check(fixture)
     expect(issues).toHaveLength(1)
     expect(issues[0]).toMatchObject({ rule: "invalid-page", line: 1 })
+    expect(issues[0]?.message).toContain(`Bloc « ${fixture} »`)
+    expect(issues[0]?.message).toContain(message)
+  })
+})
+
+describe("a Block's Rulebook", () => {
+  it("accepts a page of the Rulebook the Block names", () => {
+    expect(check("block-rulebook")).toEqual([])
+  })
+
+  it.each([
+    [
+      "block-unknown-rulebook",
+      "unknown-rulebook",
+      "le Livret « inconnu » n'est pas déclaré dans game.ts",
+    ],
+    [
+      "block-unknown-rulebook-without-page",
+      "unknown-rulebook",
+      "le Livret « inconnu » n'est pas déclaré dans game.ts",
+    ],
+    [
+      "block-rulebook-invalid-page",
+      "invalid-page",
+      "la page 3 dépasse les 2 pages du Livret « helpsheet »",
+    ],
+  ])("rejects %s with %s", (fixture, rule, message) => {
+    const issues = check(fixture)
+    expect(issues).toHaveLength(1)
+    expect(issues[0]).toMatchObject({ rule, line: 1 })
     expect(issues[0]?.message).toContain(`Bloc « ${fixture} »`)
     expect(issues[0]?.message).toContain(message)
   })
@@ -386,6 +422,10 @@ describe("Fiches", () => {
     expect(checkEntries("entry-rulebook")).toEqual([])
   })
 
+  it("accepts a declared Variant", () => {
+    expect(checkEntries("entry-variant")).toEqual([])
+  })
+
   it.each([
     [
       "entry-invalid-page",
@@ -428,6 +468,11 @@ describe("Fiches", () => {
       "la page 3 dépasse les 2 pages du Livret « helpsheet »",
     ],
     ["entry-rulebook-not-string", "invalid-entry", "rulebook"],
+    [
+      "entry-unknown-variant",
+      "unknown-variant",
+      "la Variante « solo » n'est pas déclarée dans game.ts",
+    ],
     [
       "entry-symbol-in-summary",
       "unknown-symbol",

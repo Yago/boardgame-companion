@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-import MiniSearch from "minisearch"
+import MiniSearch, { type SearchResult } from "minisearch"
 import { describe, expect, it } from "vitest"
 
 import type { ReferenceEntry } from "../src/reference.ts"
@@ -10,6 +10,8 @@ import {
   searchOptions,
 } from "../src/search/index.ts"
 import type { SearchDocument } from "../src/search/index.ts"
+import { isBlockShown } from "../src/session/filter.ts"
+import type { Session } from "../src/session/store.ts"
 
 const source = readFileSync(
   join(import.meta.dirname, "fixtures", "search.mdx"),
@@ -31,6 +33,14 @@ const entries: ReferenceEntry[] = [
     details: "Ses Règles complètes.",
     expansion: "pantheon",
   },
+  {
+    id: "duo-token",
+    image: "duo-token.webp",
+    name: "Pion solidaire",
+    summary: "Une Fiche de Variante.",
+    details: "Son texte intégral.",
+    variant: "duo",
+  },
 ]
 const documents = searchDocuments([{ sectionId: "turn", source }], entries)
 
@@ -38,12 +48,23 @@ function document(id: string) {
   return documents.find((document) => document.id === id)
 }
 
-function search(query: string) {
+function search(
+  query: string,
+  session: Pick<Session, "expansions" | "variants"> = {
+    expansions: ["pantheon"],
+    variants: ["duo"],
+  }
+) {
   const index = MiniSearch.loadJSON<SearchDocument>(
     buildSearchIndex(documents),
     searchOptions
   )
-  return index.search(query).map((result) => result.id)
+  return index
+    .search(query, {
+      filter: (result) =>
+        isBlockShown(result as SearchResult & SearchDocument, session),
+    })
+    .map((result) => result.id)
 }
 
 describe("searchDocuments", () => {
@@ -108,7 +129,17 @@ describe("searchDocuments", () => {
         details: "Ses Règles complètes.",
         expansion: "pantheon",
       },
+      {
+        id: "entry:duo-token",
+        kind: "entry",
+        entryId: "duo-token",
+        name: "Pion solidaire",
+        summary: "Une Fiche de Variante.",
+        details: "Son texte intégral.",
+        variant: "duo",
+      },
     ])
+    expect(document("entry:clay")).not.toHaveProperty("variant")
   })
 })
 
@@ -178,6 +209,12 @@ describe("search index", () => {
 
   it("finds a word with a one-letter typo", () => {
     expect(search("argille")).toContain("entry:clay")
+  })
+
+  it("finds a Fiche of a Variant only while it is active", () => {
+    const session = { expansions: [], variants: ["duo"] }
+    expect(search("solidaire", session)).toEqual(["entry:duo-token"])
+    expect(search("solidaire", { ...session, variants: [] })).toEqual([])
   })
 
   it("ranks a Block with the term in its title first", () => {

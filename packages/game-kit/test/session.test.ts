@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import type { StateStorage } from "zustand/middleware"
 
+import type { ReferenceEntry } from "../src/reference.ts"
 import { isBlockShown, isFigureShown } from "../src/session/filter.ts"
 import { createSessionStore, EMPTY_SESSION } from "../src/session/store.ts"
 
@@ -141,10 +142,30 @@ describe("isBlockShown", () => {
     expect(isBlockShown({ variant: "duo" }, session)).toBe(true)
     expect(isBlockShown({ variant: "solo" }, session)).toBe(false)
   })
+
+  it("shows a Fiche of a Variant only while it is active", () => {
+    const entry: ReferenceEntry = {
+      id: "duo-token",
+      image: "duo-token.webp",
+      name: "Jeton duo",
+      summary: "Une Fiche de Variante.",
+      details: "Ses Règles complètes.",
+      variant: "duo",
+    }
+    expect(isBlockShown(entry, session)).toBe(true)
+    expect(isBlockShown(entry, EMPTY_SESSION)).toBe(false)
+  })
+
+  it("shows a Fiche of an Expansion and a Variant while both are active", () => {
+    const entry = { expansion: "pantheon", variant: "duo" }
+    expect(isBlockShown(entry, session)).toBe(true)
+    expect(isBlockShown(entry, { ...session, variants: [] })).toBe(false)
+    expect(isBlockShown(entry, { ...session, expansions: [] })).toBe(false)
+  })
 })
 
 describe("isFigureShown", () => {
-  const session = { expansions: ["pantheon"] }
+  const session = { expansions: ["pantheon"], variants: ["duo"] }
 
   it("shows a Figure without hiddenWith", () => {
     expect(isFigureShown({}, session)).toBe(true)
@@ -153,6 +174,19 @@ describe("isFigureShown", () => {
   it("hides a Figure while an Expansion of its hiddenWith is active", () => {
     expect(isFigureShown({ hiddenWith: "pantheon" }, session)).toBe(false)
     expect(isFigureShown({ hiddenWith: "agora pantheon" }, session)).toBe(false)
+  })
+
+  it("hides a Figure only while the Variant of its hiddenWith is active", () => {
+    const figure = { hiddenWith: "duo" }
+    expect(isFigureShown(figure, session)).toBe(false)
+    expect(isFigureShown(figure, { ...session, variants: [] })).toBe(true)
+  })
+
+  it("hides a Figure while either its Expansion or its Variant is active", () => {
+    const figure = { hiddenWith: "pantheon duo" }
+    expect(isFigureShown(figure, { ...session, variants: [] })).toBe(false)
+    expect(isFigureShown(figure, { ...session, expansions: [] })).toBe(false)
+    expect(isFigureShown(figure, EMPTY_SESSION)).toBe(true)
   })
 
   it("shows it while none of them is active", () => {

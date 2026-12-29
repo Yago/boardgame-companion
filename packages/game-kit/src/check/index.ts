@@ -156,34 +156,44 @@ function pageError(
   return undefined
 }
 
-/** Rule "invalid-page", for a Block. */
+/**
+ * Rules "unknown-rulebook" and "invalid-page", for a Block: its `rulebook`,
+ * with or without a `page`, is a Rulebook the Game declares, and its `page`
+ * is one of its Rulebook.
+ */
 function checkPage(
   block: MdxJsxFlowElement,
   file: string,
   rulebooks: RulebookPages[]
 ): Issue[] {
+  const issue = (rule: Issue["rule"], message: string): Issue => ({
+    file,
+    line: block.position?.start.line ?? 0,
+    rule,
+    message: `Bloc « ${blockId(block)} » : ${message}`,
+  })
+  const rulebook = attribute(block, "rulebook")
+  if (rulebook !== undefined && !rulebooks.some(({ id }) => id === rulebook))
+    return [
+      issue(
+        "unknown-rulebook",
+        `le Livret « ${rulebook} » n'est pas déclaré dans game.ts.`
+      ),
+    ]
   const source = attributeSource(block, "page")
   if (source === undefined) return []
   const error = pageError(
     Number(source.trim()),
     source,
-    { expansion: attribute(block, "expansion") },
+    { expansion: attribute(block, "expansion"), rulebook },
     rulebooks
   )
-  if (error === undefined) return []
-  return [
-    {
-      file,
-      line: block.position?.start.line ?? 0,
-      rule: "invalid-page",
-      message: `Bloc « ${blockId(block)} » : ${error}`,
-    },
-  ]
+  return error === undefined ? [] : [issue("invalid-page", error)]
 }
 
 /**
  * Rule "unknown-expansion", for a `<Figure>`: every id of its `hiddenWith`
- * is an Expansion the Game declares.
+ * is an Expansion or a Variant the Game declares.
  */
 function checkFigure(
   figure: MdxJsxFlowElement | MdxJsxTextElement,
@@ -191,12 +201,15 @@ function checkFigure(
   declared: Declared
 ): Issue[] {
   return hiddenWithIds(attribute(figure, "hiddenWith"))
-    .filter((id) => !declared.expansions.includes(id))
+    .filter(
+      (id) =>
+        !declared.expansions.includes(id) && !declared.variants.includes(id)
+    )
     .map((id) => ({
       file,
       line: figure.position?.start.line ?? 0,
       rule: "unknown-expansion",
-      message: `<Figure> : l'Extension « ${id} » de hiddenWith n'est pas déclarée dans game.ts.`,
+      message: `<Figure> : l'id « ${id} » de hiddenWith n'est ni une Extension ni une Variante déclarée dans game.ts.`,
     }))
 }
 
@@ -491,15 +504,15 @@ const entryFieldsSchema = referenceEntrySchema.omit({ image: true, page: true })
 
 /**
  * Checks one `reference/<category>.yaml` source: rules "invalid-entry",
- * "missing-image", "unknown-expansion", "unknown-rulebook", "invalid-page"
- * and "unknown-symbol".
+ * "missing-image", "unknown-expansion", "unknown-variant",
+ * "unknown-rulebook", "invalid-page" and "unknown-symbol".
  * `assets` lists the file names in the Game's `assets/`, `entryIds` the ids
  * of all its Fiches; `file` only labels the issues.
  */
 export function checkReference(
   source: string,
   file: string,
-  declared: Pick<Declared, "expansions">,
+  declared: Declared,
   assets: string[],
   entryIds: string[],
   rulebooks: RulebookPages[]
@@ -565,7 +578,7 @@ export function checkReference(
       for (const { rule, message } of checkText(field, text, entryIds))
         issues.push(issue(rule, message))
     }
-    const { image, expansion, page, rulebook } = fields
+    const { image, expansion, variant, page, rulebook } = fields
     if (typeof image !== "string" || image === "")
       issues.push(issue("missing-image", "il manque `image`."))
     else if (!assets.includes(image))
@@ -583,6 +596,13 @@ export function checkReference(
         issue(
           "unknown-expansion",
           `l'Extension « ${expansion} » n'est pas déclarée dans game.ts.`
+        )
+      )
+    if (typeof variant === "string" && !declared.variants.includes(variant))
+      issues.push(
+        issue(
+          "unknown-variant",
+          `la Variante « ${variant} » n'est pas déclarée dans game.ts.`
         )
       )
     const isUnknownRulebook =
