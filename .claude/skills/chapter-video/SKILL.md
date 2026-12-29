@@ -61,6 +61,12 @@ its start in seconds:
 jq -r '.events[] | select(.segs) | {t: (.tStartMs / 1000 | floor), s: ([.segs[].utf8] | join("") | gsub("\\s+"; " "))} | select(.s != " ") | "\(.t)\t\(.s)"' "$WORK/$ID.fr.json3"
 ```
 
+To get one line per word, with its exact start:
+
+```bash
+jq -r '.events[] | select(.segs) | .tStartMs as $t | .segs[] | select(.utf8 != "\n") | "\(($t + (.tOffsetMs // 0)) / 1000)\t\(.utf8)"' "$WORK/$ID.fr.json3"
+```
+
 A command that fails (network, 429, sign-in request) says nothing about the
 video: update `yt-dlp` and try again before you conclude. This method was tried
 on a Ludochrono without chapters: the result and its limits are in
@@ -76,8 +82,9 @@ Take the first source that exists:
 2. **Transcript**, when it printed `NA` and the second command wrote a file. Read
    it whole. A chapter starts where the video changes subject; bring the
    subjects close to the Blocks, without forcing one chapter per Block. A
+   chapter may last only ten seconds when it explains a Block of its own. A
    sentence often starts in the middle of a caption: take the time of its first
-   word, `tStartMs + tOffsetMs` in the file.
+   word, from the second listing.
 3. **The user**, when there is neither. See "Ask for the chapters".
 
 Automatic captions distort proper nouns, game terms and numbers. They tell where
@@ -102,7 +109,11 @@ chapters too. Mentioning a subject is not explaining it.
 - No matching Block (introduction, conclusion, several subjects at once): no
   `block`.
 - A Block links back to the first chapter that cites it: cite each Block once
-  per video, in the chapter that explains it best.
+  per video, in the chapter that explains it best. A first mention inside
+  another chapter doesn't count.
+- **The video contradicts the Rulebook**: link the Block when the rest of the
+  passage explains it well, leave it out when the error is its main point. The
+  Block keeps the rule of the Rulebook. Write the error in step 6.
 - **Without a transcript**, a link can only come from the title. Keep it when the
   title leaves no doubt, and list it in your report as « déduit du titre, non
   vérifié ».
@@ -114,16 +125,22 @@ Done when each chapter has its Block or a reason to have none.
 Write the `chapters` in `game.ts`, then run `bun run check` in `games/<slug>/`:
 it checks the times and the ids of the Blocks.
 
-Done when it is green.
+Then, in the app, touch two chapters and the « Vidéo » link of a Block: the player
+gets the right start. A headless browser may not play the video. In that case,
+say in your report that nobody has checked the times against the picture, and
+ask the user to try two or three.
+
+Done when the check is green and the player gets the right starts.
 
 ### 6. Record it
 
 Last, in `games/<slug>/COVERAGE.md`, under `## Vidéos de règles` (create the
-section if needed), one line per video of the scope, with the source of its
+section before `## Validations` if needed), one line per video of the scope, with the source of its
 chapters:
 
 ```markdown
 - `<youtubeId>` (<périmètre>) : chapitres <YouTube | déduits de la transcription | saisis par l'utilisateur>, le AAAA-MM-JJ.
+  - Erreur à <m:ss> : <ce que dit la vidéo> ; Livret, p. N : <la règle>.
 ```
 
 Or, when the scope has no video:

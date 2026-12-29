@@ -70,3 +70,10 @@ La Synthèse, la Référence et les chapitres sont validés par le contrôle str
 > | 292 | Conclusion | — |
 >
 > - **Limites vues** : les mots sont parfois déformés ou perdus (« coûpt », « phas visibles », « pour l' 3 » pour « l'Âge 3 »), et la vidéo elle-même simplifie les règles. La transcription situe donc les sujets, sans jamais servir de source de règle. Une phrase commence souvent au milieu d'une ligne de sous-titre : son temps exact vient du décalage de son premier mot (`tOffsetMs`). Les temps viennent du texte, sans écoute de la vidéo. Un seul essai a été fait : YouTube peut refuser la requête, et une vidéo peut n'avoir aucun sous-titre.
+
+> Révisé le 2026-12-29 (issue #52), après l'ajout de l'Extension Agora, premier essai du mode « ajouter une Extension » :
+>
+> - Le premier point d'arrêt porte aussi sur le choix des Vidéos, daté dans `games/<slug>/rulebooks/README.md`.
+> - Quand le Livret ne tranche pas, la lecture que l'utilisateur accepte est datée sous `## Validations` dans `games/<slug>/COVERAGE.md`, et marquée « notre lecture » dans le contenu. Ce qui vient de la FAQ de l'éditeur est marqué à part.
+> - Une ligne `**Manque** (#<issue>)` est reportée par l'utilisateur : elle ne bloque aucune phase. Les Complots d'Agora attendent ainsi des photos (#73).
+> - Le choix des Outils note aussi ceux qui ont été vérifiés et laissés tels quels.

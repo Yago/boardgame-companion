@@ -26,8 +26,9 @@ Done when you can list what the scope still lacks.
 
 ### 2. Find the Rulebooks
 
-One Rulebook per box of the scope, matching the owned edition: compare the
-cover, the publisher and the components with the box. The policy for a
+One Rulebook per box of the scope, matching the owned edition. You can't see the
+box: note the publisher, the year, the cover and the list of components of each
+PDF, for the user to compare at the stop. The policy for a
 reseller's copy, a scan or a Rulebook in another language is in ADR 0010.
 
 - Download into a temporary folder outside the repo: nothing enters
@@ -36,6 +37,9 @@ reseller's copy, a scan or a Rulebook in another language is in ADR 0010.
   both fail, ask the user for the file.
 - Diagnose each PDF with step 1 of `.claude/skills/extract-rulebook/SKILL.md`:
   page count, text layer or scan.
+- Look for the publisher's FAQ and errata of the scope too, and check whether the
+  PDF is already corrected. Give their URL in the README: later phases settle
+  ambiguities with them.
 - `source` must be a URL: the Rulebook viewer parses it. A scan of the user's
   own box has none: say so at the stop.
 
@@ -44,9 +48,17 @@ date, or is reported as not found.
 
 ### 3. Find the rules videos
 
-Look for rules videos in French for the scope. Read the title, the channel and
-the duration (in seconds) at the source, even for a video a research document
-already lists:
+Look for rules videos in French for the scope:
+
+```bash
+yt-dlp --flat-playlist --print "%(id)s | %(title)s | %(channel)s | %(duration)s" "ytsearch10:<Jeu> <Extension> règles"
+```
+
+Keep those that explain the rules of the scope, in the owned edition, rather than
+a review or a filmed game. Prefer the publisher's, then the shortest one that
+covers the scope. For each one kept, read the title, the channel and the
+duration (in seconds) at the source, even when a research document already lists
+it:
 
 ```bash
 yt-dlp --skip-download --print "%(title)s | %(channel)s | %(duration)s" "https://www.youtube.com/watch?v=<youtubeId>"
@@ -54,16 +66,18 @@ yt-dlp --skip-download --print "%(title)s | %(channel)s | %(duration)s" "https:/
 
 Done when each video has these three values, or you know there is none.
 
-### 4. Human stop: the edition and the Rulebooks
+### 4. Human stop: the edition, the Rulebooks and the videos
 
 **Present**: the edition; for each Rulebook, its box, source, language, page
 count, and text layer or scan; for each video, its title, channel and
-duration; and what you couldn't find. For a new Game, add the players, duration
-and age you will declare. For a scan, say that its transcription will need a
+duration, with the one you recommend; the FAQ and errata; and what you couldn't
+find. Ask the user to compare the edition with their box. For a new Game, add
+the players, duration and age you will declare. For a scan, say that its transcription will need a
 human proofreading. Dispatched, also return the path of each downloaded PDF, so
 that the next agent can reuse it.
 
-**Wait for** an explicit confirmation of the edition and of every Rulebook.
+**Wait for** an explicit confirmation of the edition and of every Rulebook, and
+the choice of the videos, possibly none.
 After a correction, go back to the step it touches and present again.
 
 **Record it** as the first thing you write, in
@@ -71,6 +85,7 @@ After a correction, go back to the step it touches and present again.
 
 ```markdown
 - Édition et Livrets confirmés le AAAA-MM-JJ : <périmètre>, <édition> (`<fichier>.pdf`, …).
+- Vidéos de règles choisies le AAAA-MM-JJ : <périmètre>, « <titre> » de <chaîne> (`<youtubeId>`), … | aucune.
 ```
 
 ### 5. Declare
@@ -83,7 +98,10 @@ Add only what is missing.
   Rulebook goes after it.
 - **New Game, or package to complete**: follow [NEW-GAME.md](NEW-GAME.md).
 - **Expansion or Variant**: its item in `expansions` or `variants`.
-- **Videos**: `chapters: []`. The chapters belong to `chapter-video`, once the
+- **Videos**: every chosen one, with `chapters: []`, after those already there:
+  the smoke test uses the first. `RulesVideo` names no Expansion, so an
+  Expansion's video shows even when it is off. The chapters belong to
+  `chapter-video`, once the
   Blocks they link to exist. No video: `videos: []`.
 
 ### 6. Check
@@ -99,12 +117,13 @@ tests of `apps/web/e2e/smoke.spec.ts` under its name:
   Section … affiche ses Blocs… ») until it has a base Block, and the offline
   test needs one in the last Section.
 - « toucher un chapitre y amène le lecteur… » stays red as long as the first
-  video has no chapter: until `chapter-video`.
+  video has no chapter: until `chapter-video`. A later video without chapters
+  turns nothing red.
 
 Any other red is an error to fix. Tell the user that the branch of a new Game
 can't be merged before these are green.
 
 The phase is finished when the validation is dated, `game.ts` declares every
-confirmed Rulebook and every Expansion and Variant of the scope (`expansions`,
-`variants`), `apps/web/src/games.ts` lists the Game, and only the reds above
+confirmed Rulebook, every chosen video and every Expansion and Variant of the
+scope (`expansions`, `variants`), `apps/web/src/games.ts` lists the Game, and only the reds above
 remain.
