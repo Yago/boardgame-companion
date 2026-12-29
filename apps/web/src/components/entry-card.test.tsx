@@ -7,7 +7,7 @@ import {
   RouterProvider,
 } from "@tanstack/react-router"
 import { game } from "@games/7-wonders-duel"
-import type { Level } from "@workspace/game-kit"
+import type { Game, Level, LoadedReferenceEntry } from "@workspace/game-kit"
 import { renderToString } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
@@ -15,10 +15,23 @@ import entries from "../../e2e/fixtures/reference/entries.yaml"
 import { EntryCard } from "./entry-card"
 import { RulesContent } from "./rules-content"
 
-/** Renders a Fiche of the fixtures in 7 Wonders Duel at `level`, as HTML. */
-async function renderEntry(id: string, level: Level = "summary") {
+function fixture(id: string): LoadedReferenceEntry {
   const entry = entries.find((entry) => entry.id === id)
   if (!entry) throw new Error(id)
+  return entry
+}
+
+/** Renders a Fiche of the fixtures in 7 Wonders Duel at `level`, as HTML. */
+function renderEntry(id: string, level: Level = "summary") {
+  return renderCard(fixture(id), game, level)
+}
+
+/** Renders a Fiche in `game` at `level`, as HTML. */
+async function renderCard(
+  entry: LoadedReferenceEntry,
+  game: Game,
+  level: Level = "summary"
+) {
   const rootRoute = createRootRoute()
   const gameRoute = createRoute({
     getParentRoute: () => rootRoute,
@@ -86,6 +99,28 @@ describe("<EntryCard> « p. N »", () => {
     const html = await renderEntry("tall-base")
     expect(html).toContain("Visuel haut")
     expect(html).not.toContain("Livret, page")
+  })
+})
+
+describe("<EntryCard> badges", () => {
+  // 7 Wonders Duel declares no Variant.
+  const variantGame: Game = {
+    ...game,
+    variants: [{ id: "duo", name: "Mode duo" }],
+  }
+
+  it("shows the badge of its Variant", async () => {
+    const entry = { ...fixture("square"), variant: "duo" }
+    const html = await renderCard(entry, variantGame)
+    expect(html).toContain("Mode duo")
+    expect(html).not.toContain("Pantheon")
+  })
+
+  it("shows the badges of its Expansion and its Variant", async () => {
+    const entry = { ...fixture("tall"), variant: "duo" }
+    const html = await renderCard(entry, variantGame)
+    expect(html).toContain("Pantheon")
+    expect(html).toContain("Mode duo")
   })
 })
 

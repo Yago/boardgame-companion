@@ -26,6 +26,7 @@ export interface EntryDocument {
   summary: string
   details: string
   expansion?: string
+  variant?: string
 }
 
 export type SearchDocument = BlockDocument | EntryDocument

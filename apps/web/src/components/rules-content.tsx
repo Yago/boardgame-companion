@@ -81,6 +81,7 @@ export function Block({
   id,
   title,
   page,
+  rulebook,
   expansion,
   variant,
   children,
@@ -126,7 +127,11 @@ export function Block({
                 {formatTimestamp(linked.chapter.time)}
               </Link>
             )}
-            <RulebookLink page={page} expansion={expansion} />
+            <RulebookLink
+              page={page}
+              expansion={expansion}
+              rulebook={rulebook}
+            />
           </div>
         )}
       </div>
@@ -144,7 +149,8 @@ export function Block({
 /**
  * A visual of the Rulebook, cropped into the Game's `assets/` from a 300 dpi
  * render: `3x`, without a 1x `src`, shows it at about its printed size.
- * A base visual is hidden while an Expansion of its `hiddenWith` is active.
+ * A base visual is hidden while an Expansion or a Variant of its `hiddenWith`
+ * is active.
  */
 export function Figure({ src, alt, hiddenWith }: FigureProps) {
   const session = useSession()

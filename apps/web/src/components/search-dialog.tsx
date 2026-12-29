@@ -109,6 +109,7 @@ function toHit(result: SearchResult, game: Game): Hit {
     tab: "Référence",
     level,
     expansion: document.expansion,
+    variant: document.variant,
     hash: document.entryId,
   }
 }

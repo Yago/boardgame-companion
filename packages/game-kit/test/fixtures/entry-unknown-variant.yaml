@@ -1,0 +1,6 @@
+- id: entry-unknown-variant
+  image: clay.webp
+  name: Argile
+  summary: Une ressource brute.
+  details: Produite par les cartes marron.
+  variant: solo
