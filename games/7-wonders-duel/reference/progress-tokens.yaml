@@ -144,3 +144,23 @@
     **Q : Si un joueur possède les jetons Progrès Ingénierie et Urbanisme, gagne-t-il 4 Pièces lorsqu’il construit un Bâtiment grâce à l’Ingénierie ?**
 
     R : Non, cette construction n’est pas considérée comme un chaînage.
+- id: corruption
+  image: corruption.webp
+  name: Corruption
+  page: 17
+  expansion: agora
+  summary: >-
+    À partir de maintenant, tous les Sénateurs que vous recrutez sont gratuits,
+    Politiciens comme Comploteurs.
+  details: |-
+    Tous les Sénateurs (Politiciens et Comploteurs) que vous recrutez sont désormais gratuits.
+- id: organized-crime
+  image: organized-crime.webp
+  name: Crime Organisé
+  page: 17
+  expansion: agora
+  summary: >-
+    Chaque fois que vous Complotez <Symbol id="plot" />, gardez les 2 cartes
+    Complot piochées, face cachée devant vous, au lieu d'une seule.
+  details: |-
+    Lorsque vous Complotez <Symbol id="plot" />, conservez les 2 cartes Complot piochées et placez-les, face cachée, devant vous.

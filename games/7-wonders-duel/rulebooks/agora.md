@@ -2,7 +2,7 @@
 
 Retranscription de `agora.pdf`. Conventions et glossaire des pictogrammes : voir [README.md](README.md).
 
-> Pictogrammes propres à l'extension Agora utilisés ci-dessous : Cube Influence (cube), Placement d'Influence (« + » et cube), Déplacement d'Influence (cube et flèche), Retrait d'Influence (cube brisé), Comploter (buste suspendu à des fils de marionnettiste), Section du Sénat (demi-cercle découpé en trois parts, la part blanche indiquant la section gauche, centrale ou droite), Coût Sénateur (pièce marquée « S »), Âge en cours (pièce marquée « A »), Vous ou votre adversaire (deux flèches ◁▷), Décret face visible (parchemin déroulé) et Décret face cachée (parchemin roulé).
+> Pictogrammes propres à l'extension Agora utilisés ci-dessous : Cube Influence (cube), Placement d'Influence (« + » et cube), Déplacement d'Influence (cube et flèche), Retrait d'Influence (cube brisé), Comploter (buste suspendu à des fils de marionnettiste), Section du Sénat (demi-cercle découpé en trois parts, la part blanche indiquant la section gauche, centrale ou droite), Sénat (le même demi-cercle, ses trois parts blanches), Coût Sénateur (pièce marquée « S »), Âge en cours (pièce marquée « A »), Vous ou votre adversaire (deux flèches ◁▷), Décret face visible (parchemin déroulé), Décret face cachée (parchemin roulé) et logo de l'extension Agora (petit cube gris vu de face). « Coût barré » : le coût d'une carte ou d'une Merveille, rayé d'une croix rouge. « Épées croisées sur un bouclier » est le pictogramme Bouclier du jeu de base.
 
 <!-- page 1 -->
 
@@ -57,7 +57,7 @@ Ces cartes représentent des **Sénateurs** qui peuvent rejoindre votre cause. I
 
 Ces cartes représentent des Complots que vous pouvez préparer et déclencher pendant la partie. Chaque carte Complot comporte un nom et un effet unique sur sa face, ainsi qu'une zone de Préparation sur son dos.
 
-[Illustration : une carte Complot « Face », avec son « Nom » (ici « COUP DE THÉÂTRE ») et son « Effet » en pictogrammes en bas de carte ; et le « Dos » noir (buste suspendu à des fils de marionnettiste), avec en haut la « Zone de Préparation ».]
+[Illustration : une carte Complot « Face », avec son « Nom » (ici « COUP DE THÉÂTRE ») et son « Effet » en bas de carte ([Symbole : structure de cartes, deux cartes brisées] et [Symbole : Déplacement d'Influence]) ; et le « Dos » noir (buste suspendu à des fils de marionnettiste), avec en haut la « Zone de Préparation ».]
 
 ### Jetons Décret
 
@@ -95,7 +95,7 @@ Chaque Chambre comporte une zone **Influence**, une zone **Décret** et une zone
 
 **Corruption** et **Crime Organisé** sont utilisables uniquement lorsque vous jouez avec cette extension. Ils sont alors ajoutés aux jetons Progrès du jeu de base.
 
-[Illustration : [Jeton Progrès : Corruption] (une carte blanche et une carte noire barrées d'une croix rouge) et [Jeton Progrès : Crime Organisé] (deux dos de carte Complot cochés en vert).]
+[Illustration : [Jeton Progrès : Corruption] (une carte blanche et une carte noire, chacune au coût barré d'une croix rouge) et [Jeton Progrès : Crime Organisé] (deux dos de carte Complot cochés en vert).]
 
 ### Jetons Militaire
 
@@ -208,7 +208,7 @@ Il existe 2 actions possibles au Sénat : le **Placement d'Influence** et le **D
 
 **_Exemple_** _: Vous recrutez un Politicien qui indique la section de gauche et vous possédez 3 cartes Bleues dans votre Cité. Vous avez donc droit à 2 actions au Sénat. Vous choisissez de réaliser 1 Placement d'Influence et 1 Déplacement d'Influence._
 
-[Illustration : à gauche, trois cartes Bleues de la Cité et le Politicien recruté ([Symbole : Section du Sénat] gauche). Sur le plateau Sénat, « Placement » : un cube argent est placé dans une Chambre de la section de gauche ; « Déplacement » : un cube argent passe d'une Chambre centrale à la Chambre centrale voisine, où se trouve déjà un cube bronze.]
+[Illustration : à gauche, trois cartes Bleues de la Cité et le Politicien recruté ([Symbole : Section du Sénat] gauche). Sur le plateau Sénat, « Placement » : un cube argent est placé dans une Chambre de la section de gauche ; « Déplacement » : un cube argent quitte une Chambre centrale, où reste un cube bronze, pour la Chambre centrale voisine.]
 
 <!-- page 11 -->
 
@@ -271,11 +271,11 @@ Dans ce cas, aucun cube n'est placé dans la zone de Contrôle.
 
 La partie se termine immédiatement en cas de **Suprématie Militaire**, **Scientifique** ou **Politique**. Si aucun joueur n'a remporté de Suprématie avant la fin de l'Âge III, procédez au décompte des points de victoire à l'aide du carnet de score.
 
-[Illustration : extrait du carnet de score, deux colonnes de joueur. Lignes : pièce verte, pièce jaune, rouge (militaire), [Symbole : Section du Sénat] (Sénat), « Σ » (total), puis trois couronnes de laurier (rouge, verte, blanche) avec une case à cocher par joueur.]
+[Illustration : extrait du carnet de score, deux colonnes de joueur. Lignes : pièce verte, pièce jaune, rouge (militaire), [Symbole : Sénat], « Σ » (total), puis trois couronnes de laurier dorées (sur fond rouge, vert, blanc) avec une case à cocher par joueur.]
 
-_Indiquez sur cette ligne le total des points de victoire rapportés par les Chambres que vous contrôlez._ [flèche vers la ligne [Symbole : Section du Sénat]]
+_Indiquez sur cette ligne le total des points de victoire rapportés par les Chambres que vous contrôlez._ [flèche vers la ligne [Symbole : Sénat]]
 
-_Indiquez sur cette ligne la victoire par Suprématie Politique._ [flèche vers la ligne de la couronne de laurier blanche]
+_Indiquez sur cette ligne la victoire par Suprématie Politique._ [flèche vers la ligne de la couronne de laurier sur fond blanc]
 
 Le joueur qui obtient le score le plus élevé remporte la partie.
 En cas d'égalité, le joueur qui totalise le plus de points de victoire sur ses cartes Bleues l'emporte. En cas de nouvelle égalité, les joueurs se partagent la victoire.
@@ -408,10 +408,10 @@ Placez dans la défausse 1 carte accessible de la structure. Vous pouvez immédi
 [Symbole : Merveille construite brisée]
 Choisissez 1 Merveille adverse **construite** et placez-la dans la boîte. Elle ne sera plus utilisée pour cette partie, le joueur ne perd pas les effets **immédiats** précédemment octroyés (pièces, jeton Progrès, carte construite ou défaussée, effet Rejouer, Placement ou Déplacement de cube Influence).
 
-[Symbole : structure de cartes, carte du haut avec symbole barré]
+[Symbole : structure de cartes, carte du haut au coût barré]
 Prenez 1 carte **Bâtiment** placée en fin de structure et construisez ce Bâtiment gratuitement. Les cartes Sénateur ne peuvent pas être choisies.
 
-[Symbole : carte avec symbole barré sortant de la boîte]
+[Symbole : carte au coût barré sortant de la boîte]
 
 - À l'Âge I, prenez les 3 cartes écartées de l'Âge I.
 - À l'Âge II, prenez les 6 cartes écartées des Âges I et II (3 par Âge).

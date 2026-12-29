@@ -62,14 +62,16 @@
   name: Mausolée
   page: 17
   summary: >-
-    Construisez gratuitement une carte de votre choix prise dans la défausse. 2
-    points de victoire.
+    Construisez gratuitement une carte de votre choix prise dans la défausse. Avec
+    Agora, pas une carte Sénateur (notre lecture). 2 points de victoire.
   details: |-
     Le joueur prend toutes les cartes défaussées depuis le début de la partie et en construit gratuitement une au choix.
 
     Cette Merveille rapporte 2 points de victoire.
 
     _Précision : Les cartes écartées lors de la préparation ne font pas partie de la défausse._
+
+    _Notre lecture (ni le Livret ni la FAQ de l'éditeur ne le précisent) : avec Agora, vous ne pouvez pas choisir une carte Sénateur._
 - id: piraeus
   image: piraeus.webp
   name: Pirée
@@ -148,7 +150,8 @@
   rulebook: messe-essen
   summary: >-
     Carte promo. Construisez gratuitement une carte de la dernière ligne de la
-    structure, même si elle n'est pas encore accessible. 2 points de victoire.
+    structure, même si elle n'est pas encore accessible. Avec Agora, pas une
+    carte Sénateur (notre lecture). 2 points de victoire.
   details: |-
     Carte promo.
 
@@ -159,6 +162,8 @@
     _«Vous avez accès à un bâtiment en avant-première mondiale.»_
 
     Cette Merveille rapporte 2 points de victoire.
+
+    _Notre lecture (ni le Livret ni la FAQ de l'éditeur ne le précisent) : avec Agora, vous ne pouvez pas choisir une carte Sénateur._
 - id: sanctuary
   image: sanctuary.webp
   name: Le Sanctuaire
@@ -184,3 +189,43 @@
     Le joueur révèle l’ensemble des cartes d’un paquet Mythologie de son choix. Il choisit une des Divinités révélées de cette façon et l’active gratuitement. Il reconstitue ensuite un paquet, dans l’ordre de son choix, à l’aide des cartes non utilisées.
 
     Cette Merveille rapporte 2 points de victoire.
+- id: curia-julia
+  image: curia-julia.webp
+  name: Curia Julia
+  page: 16
+  expansion: agora
+  summary: |-
+    **Dès que vous la choisissez**, à la sélection des Merveilles : piochez 2 cartes Complot, gardez-en 1 face cachée et replacez l'autre au-dessus ou en dessous de la pioche.
+
+    **À la construction** : vous pouvez déclencher un de vos Complots **non préparés**, même si vous en avez déjà déclenché un ce tour-ci (FAQ de l'éditeur). Prenez 6 pièces à la banque et rejouez.
+  details: |-
+    **Au moment où vous choisissez cette Merveille** (effet du coin supérieur gauche), piochez 2 cartes Complot. Choisissez-en 1 que vous placez devant vous, face cachée, et replacez la deuxième dans la pioche, au-dessus ou en dessous selon votre choix.
+
+    **Lorsque vous construisez cette Merveille**, immédiatement :
+
+    - déclenchez un Complot **non préparé** en votre possession (optionnel) ;
+    - prenez 6 pièces de la banque ;
+    - <Symbol id="play-again" /> jouez un nouveau tour.
+
+    _FAQ de l'éditeur (absent du Livret) : vous pouvez déclencher deux Complots durant un même tour uniquement au tour où vous activez Curia Julia._
+
+    _FAQ de l'éditeur (absent du Livret) : l'effet du coin supérieur gauche ne s'applique que lors de la sélection des Merveilles, pas si vous volez cette Merveille à votre adversaire._
+- id: knossos
+  image: knossos.webp
+  name: Knossos
+  page: 16
+  expansion: agora
+  summary: |-
+    **Dès que vous la choisissez**, à la sélection des Merveilles : <Symbol id="place-influence" /> placez 1 de vos cubes Influence dans une Chambre de votre choix.
+
+    **À la construction** : <Symbol id="place-influence" /> placez 1 de vos cubes dans une Chambre de votre choix, puis <Symbol id="move-influence" /> vous pouvez déplacer 1 de vos cubes vers une Chambre voisine. 3 points de victoire.
+  details: |-
+    **Au moment où vous choisissez cette Merveille** (effet du coin supérieur gauche), <Symbol id="place-influence" /> placez 1 de vos cubes Influence dans une Chambre de votre choix.
+
+    **Lorsque vous construisez cette Merveille** :
+
+    - <Symbol id="place-influence" /> placez immédiatement 1 de vos cubes Influence dans une Chambre de votre choix ;
+    - <Symbol id="move-influence" /> déplacez immédiatement 1 de vos cubes Influence dans une Chambre voisine (optionnel) ;
+    - gagnez 3 points de victoire à la fin de la partie.
+
+    _FAQ de l'éditeur (absent du Livret) : l'effet du coin supérieur gauche ne s'applique que lors de la sélection des Merveilles, pas si vous volez cette Merveille à votre adversaire._

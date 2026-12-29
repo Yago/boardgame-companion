@@ -1,3 +1,4 @@
+import agoraScorePad from "../assets/agora-score-pad.webp"
 import militaryScience from "../assets/military-science.webp"
 
 <Block id="game-end" title="Fin de partie" page={13}>
@@ -11,6 +12,19 @@ Une partie se termine immédiatement en cas de suprématie militaire, de suprém
 
 </Block>
 
+<Block id="agora-game-end" title="Agora : fin de la partie" page={13} expansion="agora">
+<Summary>
+
+La partie s’arrête aussitôt sur une Suprématie Militaire, Scientifique ou **Politique**. Sinon, elle se termine à la fin de l’Âge III et on compte les points.
+
+</Summary>
+
+La partie se termine immédiatement en cas de **Suprématie Militaire**, **Scientifique** ou **Politique**.
+
+Si aucun joueur n’a remporté de Suprématie avant la fin de l’Âge III, procédez au décompte des points de victoire à l’aide du carnet de score.
+
+</Block>
+
 <Block id="military-supremacy" title="Victoire par suprématie militaire" page={12}>
 <Summary>
 
@@ -18,6 +32,7 @@ Pion Conflit sur la **case capitale adverse** : le joueur actif gagne aussitôt,
 
 <Figure
   src={militaryScience}
+  hiddenWith="agora"
   alt="Le plateau. À gauche, le Champs de Tir et ses 2 Boucliers entourés ; le pion Conflit avance de deux cases et entre dans la zone d’un jeton Militaire de 2 pièces, retiré du plateau ; une flèche montre la case capitale. À droite, deux cartes vertes forment une paire de symboles Pilon et mortier, reliée aux 5 jetons Progrès du plateau."
 />
 
@@ -27,6 +42,7 @@ Si le pion Conflit atteint la case capitale de son adversaire, le joueur actif r
 
 <Figure
   src={militaryScience}
+  hiddenWith="agora"
   alt="Le plateau. À gauche, le Champs de Tir et ses 2 Boucliers entourés ; le pion Conflit avance de deux cases et entre dans la zone d’un jeton Militaire de 2 pièces, retiré du plateau ; une flèche montre la case capitale. À droite, deux cartes vertes forment une paire de symboles Pilon et mortier, reliée aux 5 jetons Progrès du plateau."
 />
 
@@ -44,6 +60,17 @@ Si le pion Conflit atteint la case capitale de son adversaire, le joueur actif r
 </Summary>
 
 Si un joueur réunit 6 symboles scientifiques différents, il remporte immédiatement la partie.
+
+</Block>
+
+<Block id="political-supremacy" title="Victoire par Suprématie Politique" page={12} expansion="agora">
+<Summary>
+
+**Contrôler les 6 Chambres du Sénat**, à tout moment : victoire immédiate, la partie s’arrête.
+
+</Summary>
+
+À tout moment pendant la partie, si vous **contrôlez les 6 Chambres du Sénat**, vous remportez immédiatement la partie par **Suprématie Politique**.
 
 </Block>
 
@@ -90,6 +117,33 @@ La fin de partie est similaire à celle du jeu de base. N’oubliez pas de compt
 - <Symbol id="divine-theater" /> **Le Théâtre Divin** : 2 points de victoire.
 - <Symbol id="mysticism" /> **Mysticisme** : 2 points de victoire par jeton
   Mythologie et par jeton Offrande encore en sa possession.
+
+</Block>
+
+<Block id="agora-scoring" title="Agora : décompte" page={13} expansion="agora">
+<Summary>
+
+Ajouter les points des Chambres que l’on contrôle, sur la ligne <Symbol id="senate-control" /> Sénat. Le score le plus élevé gagne ; à égalité, le plus de points sur ses **cartes bleues** ; nouvelle égalité, victoire partagée. Une Suprématie Politique se note sur la ligne de la couronne de laurier sur fond blanc.
+
+<Figure
+  src={agoraScorePad}
+  alt="Le bas du carnet de score. La ligne du Sénat, un demi-cercle en trois parts, est juste au-dessus du total. Sous le total, une case à cocher par joueur pour chaque suprématie : militaire sur fond rouge, scientifique sur fond vert, politique sur fond blanc."
+/>
+
+</Summary>
+
+Le carnet de score d’Agora ajoute deux lignes :
+
+- <Symbol id="senate-control" /> **Sénat** : indiquez sur cette ligne le total
+  des points de victoire rapportés par les Chambres que vous contrôlez.
+- **Couronne de laurier sur fond blanc** : indiquez sur cette ligne la victoire par Suprématie Politique.
+
+<Figure
+  src={agoraScorePad}
+  alt="Le bas du carnet de score. La ligne du Sénat, un demi-cercle en trois parts, est juste au-dessus du total. Sous le total, une case à cocher par joueur pour chaque suprématie : militaire sur fond rouge, scientifique sur fond vert, politique sur fond blanc."
+/>
+
+Le joueur qui obtient le score le plus élevé remporte la partie. En cas d’égalité, le joueur qui totalise le plus de points de victoire sur ses cartes bleues l’emporte. En cas de nouvelle égalité, les joueurs se partagent la victoire.
 
 </Block>
 

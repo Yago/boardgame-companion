@@ -113,11 +113,13 @@
   summary: |-
     _Mythologie Grecque_
 
-    Prenez toutes les cartes défaussées depuis le début de la partie et construisez-en une au choix, gratuitement.
+    Prenez toutes les cartes défaussées depuis le début de la partie et construisez-en une au choix, gratuitement. Avec Agora, pas une carte Sénateur (notre lecture).
   details: |-
     _Mythologie Grecque_
 
     Le joueur prend toutes les cartes défaussées depuis le début de la partie et en construit gratuitement une au choix.
+
+    _Notre lecture (ni le Livret ni la FAQ de l'éditeur ne le précisent) : avec Agora, vous ne pouvez pas choisir une carte Sénateur._
 - id: zeus
   image: zeus.webp
   name: Zeus

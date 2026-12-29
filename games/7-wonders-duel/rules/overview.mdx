@@ -1,12 +1,17 @@
 import ageCard from "../assets/age-card.webp"
+import agoraMilitaryTokens from "../assets/agora-military-tokens.webp"
+import agoraWondersProgress from "../assets/agora-wonders-progress.webp"
 import cardCost from "../assets/card-cost.webp"
 import coins from "../assets/coins.webp"
 import conflictPawn from "../assets/conflict-pawn.webp"
+import conspiracyCards from "../assets/conspiracy-cards.webp"
+import decreeTokens from "../assets/decree-tokens.webp"
 import divinityCards from "../assets/divinity-cards.webp"
 import gameBoard from "../assets/game-board.webp"
 import gateCard from "../assets/gate-card.webp"
 import grandTempleCards from "../assets/grand-temple-cards.webp"
 import haras from "../assets/haras.webp"
+import influenceCubes from "../assets/influence-cubes.webp"
 import militaryTokens from "../assets/military-tokens.webp"
 import minervaExample from "../assets/minerva-example.webp"
 import minervaPawn from "../assets/minerva-pawn.webp"
@@ -15,6 +20,9 @@ import offeringTokens from "../assets/offering-tokens.webp"
 import pantheonBoard from "../assets/pantheon-board.webp"
 import pantheonWondersProgress from "../assets/pantheon-wonders-progress.webp"
 import progressTokens from "../assets/progress-tokens.webp"
+import senateBoard from "../assets/senate-board.webp"
+import senateChamber from "../assets/senate-chamber.webp"
+import senatorCards from "../assets/senator-cards.webp"
 import snakeToken from "../assets/snake-token.webp"
 import wonderCard from "../assets/wonder-card.webp"
 
@@ -90,6 +98,35 @@ Cette extension de 7 Wonders Duel offre aux joueurs la possibilité d’invoquer
 
 </Block>
 
+<Block id="agora-components" title="Agora : aperçu et matériel" page={2} expansion="agora">
+<Summary>
+
+Des Sénateurs à recruter pour gagner de l’Influence dans les 6 Chambres du Sénat. Contrôler une Chambre donne l’effet de son Décret et, en fin de partie, des points. Les Comploteurs permettent aussi d’obtenir des Complots, à préparer puis à déclencher.
+
+</Summary>
+
+_« L’homme est un animal politique. »_ — Aristote
+
+_C’est dans les rangs du Sénat que sont prises les décisions qui façonnent la destinée d’une civilisation… et dans les couloirs sombres que les comploteurs œuvrent pour leur propre intérêt._
+
+Cette extension de 7 Wonders Duel met en scène des Sénateurs et leur influence sur les Chambres du Sénat. Tentez de contrôler ces Chambres pour bénéficier de Décrets, ou faites appel à des Comploteurs qui pourraient bien renverser la situation.
+
+### Matériel
+
+- 1 plateau Sénat
+- 24 cubes Influence (12 bronzes et 12 argents)
+- 13 cartes Sénateur (7 Politiciens et 6 Comploteurs)
+- 2 cartes Merveille
+- 16 cartes Complot
+- 16 jetons Décret
+- 2 jetons Progrès
+- 4 jetons Militaire
+- 1 carnet de score
+- 1 carte Aide de jeu
+- 1 règle de jeu
+
+</Block>
+
 <Block id="goal" title="Aperçu et but du jeu" page={3}>
 <Summary>
 
@@ -117,6 +154,17 @@ Il y a trois manières de remporter la victoire :
 Les victoires militaire et scientifique peuvent arriver à tout moment et mettent fin à la partie.
 
 Si personne n’a gagné à l’issue du troisième Âge, les joueurs comptent leurs points de victoire. Le joueur au score le plus élevé l’emporte.
+
+</Block>
+
+<Block id="agora-goal" title="Agora : nouvelle condition de victoire" page={2} expansion="agora">
+<Summary>
+
+Une victoire de plus, la **Suprématie Politique** : contrôler les 6 Chambres du Sénat, à tout moment, fait gagner aussitôt.
+
+</Summary>
+
+Cette extension apporte également une nouvelle condition de victoire : la **Suprématie Politique** (voir « Victoire par Suprématie Politique » dans la Section « Fin & décompte »).
 
 </Block>
 
@@ -154,6 +202,7 @@ Les gains d’une cité qui prend l’ascendant militaire sur l’autre.
 
 <Figure
   src={militaryTokens}
+  hiddenWith="agora"
   alt="Les deux jetons Militaire, de 2 et de 5 pièces."
 />
 
@@ -163,7 +212,35 @@ Les jetons Militaire matérialisent les bénéfices d’une cité lorsqu’elle 
 
 <Figure
   src={militaryTokens}
+  hiddenWith="agora"
   alt="Les deux jetons Militaire, de 2 et de 5 pièces."
+/>
+
+</Block>
+
+<Block id="agora-military-tokens" title="Agora : nouveaux jetons Militaire" page={5} expansion="agora">
+<Summary>
+
+Ils **remplacent** les jetons Militaire de 2 et de 5 pièces et agissent sur les cubes Influence du Sénat :
+
+- <Symbol id="placement-token" /> Jeton Placement
+- <Symbol id="removal-token" /> Jeton Retrait et Déplacement
+
+<Figure
+  src={agoraMilitaryTokens}
+  alt="Les deux jetons Militaire d’Agora, rouges : le jeton Placement, un « + » et un cube ; le jeton Retrait et Déplacement, un cube brisé et un cube suivi d’une flèche."
+/>
+
+</Summary>
+
+Ces jetons comportent un effet inédit utilisable uniquement lorsque vous jouez avec cette extension. Ils **remplacent** alors les jetons Militaire du jeu de base, de 2 et de 5 pièces.
+
+- <Symbol id="placement-token" /> Jeton Placement
+- <Symbol id="removal-token" /> Jeton Retrait et Déplacement
+
+<Figure
+  src={agoraMilitaryTokens}
+  alt="Les deux jetons Militaire d’Agora, rouges : le jeton Placement, un « + » et un cube ; le jeton Retrait et Déplacement, un cube brisé et un cube suivi d’une flèche."
 />
 
 </Block>
@@ -220,6 +297,39 @@ _Les cartes Merveille et les jetons Progrès possèdent un logo étoile à côt�
 <Figure
   src={pantheonWondersProgress}
   alt="Les Merveilles Le Théâtre Divin et Le Sanctuaire, puis les jetons Progrès Poliorcétique, Mysticisme et Ingénierie."
+/>
+
+</Block>
+
+<Block id="agora-wonders-progress" title="Agora : nouvelles Merveilles et jetons Progrès" page={5} expansion="agora">
+<Summary>
+
+2 Merveilles et 2 jetons Progrès, marqués d’un petit carré gris, s’ajoutent à ceux du jeu de base :
+
+- <Symbol id="curia-julia" /> Curia Julia
+- <Symbol id="knossos" /> Knossos
+- <Symbol id="corruption" /> Corruption
+- <Symbol id="organized-crime" /> Crime Organisé
+
+<Figure
+  src={agoraWondersProgress}
+  alt="Les Merveilles Curia Julia et Knossos, puis les jetons Progrès Corruption et Crime Organisé. Un petit carré gris suit chaque nom."
+/>
+
+</Summary>
+
+Ces 2 cartes Merveille et ces 2 jetons Progrès sont utilisables uniquement lorsque vous jouez avec cette extension. Ils sont alors ajoutés aux cartes Merveille et aux jetons Progrès du jeu de base.
+
+- <Symbol id="curia-julia" /> Curia Julia
+- <Symbol id="knossos" /> Knossos
+- <Symbol id="corruption" /> Corruption
+- <Symbol id="organized-crime" /> Crime Organisé
+
+_Les cartes Merveille et les jetons Progrès de l’extension Agora possèdent un logo, un petit carré gris, à côté de leur nom. Il vous permet de les trier facilement après votre partie._
+
+<Figure
+  src={agoraWondersProgress}
+  alt="Les Merveilles Curia Julia et Knossos, puis les jetons Progrès Corruption et Crime Organisé. Un petit carré gris suit chaque nom."
 />
 
 </Block>
@@ -465,6 +575,123 @@ L’exemple du Prétoire, dans la Fiche <Symbol id="minerva" /> Minerve, en imag
 
 </Block>
 
+<Block id="senate-board" title="Plateau Sénat" page={4} expansion="agora">
+<Summary>
+
+6 Chambres, 2 par section : <Symbol id="left-section" /> gauche, <Symbol id="center-section" /> centrale et <Symbol id="right-section" /> droite. Chacune a une zone Influence pour les cubes, une zone Décret et une zone de Contrôle.
+
+Points de victoire des Chambres que l’on contrôle en fin de partie, de gauche à droite : **1, 2, 3, 3, 2, 1**.
+
+<Figure
+  src={senateBoard}
+  alt="Le plateau Sénat, en demi-cercle, et ses 6 Chambres : 2 dans la section de gauche, 2 dans la section centrale, 2 dans la section de droite. Au centre, entouré, le rappel des actions au Sénat."
+/>
+
+</Summary>
+
+Ce plateau matérialise le **Sénat**. Il est découpé en 6 **Chambres** politiques réparties comme suit :
+
+- 2 dans la <Symbol id="left-section" /> section de gauche ;
+- 2 dans la <Symbol id="center-section" /> section centrale ;
+- 2 dans la <Symbol id="right-section" /> section de droite.
+
+<Figure
+  src={senateBoard}
+  alt="Le plateau Sénat, en demi-cercle, et ses 6 Chambres : 2 dans la section de gauche, 2 dans la section centrale, 2 dans la section de droite. Au centre, entouré, le rappel des actions au Sénat."
+/>
+
+Chaque Chambre comporte une zone **Influence**, une zone **Décret** et une zone de **Contrôle**. Chacune octroie également des <Symbol id="victory-points" /> points de victoire en fin de partie.
+
+<Figure
+  src={senateChamber}
+  alt="Une Chambre de la section centrale : la zone Influence couvre les gradins, la zone de Contrôle est le petit carré en dessous, la zone Décret porte un jeton Décret sous ce carré, et les 3 points de victoire sont dans une couronne de laurier."
+/>
+
+_Les points de chaque Chambre et la face de son Décret, imprimés sur le plateau, de gauche à droite :_
+
+| Section  | Points | Décret                                  |
+| -------- | ------ | --------------------------------------- |
+| Gauche   | 1      | <Symbol id="decree-face-up" /> Visible  |
+| Gauche   | 2      | <Symbol id="decree-face-down" /> Cachée |
+| Centrale | 3      | <Symbol id="decree-face-up" /> Visible  |
+| Centrale | 3      | <Symbol id="decree-face-down" /> Cachée |
+| Droite   | 2      | <Symbol id="decree-face-up" /> Visible  |
+| Droite   | 1      | <Symbol id="decree-face-down" /> Cachée |
+
+_Le rappel des actions au Sénat, au centre du plateau, donne le nombre d’actions selon vos cartes bleues : 1 action avec 0 ou 1 carte, 2 actions avec 2 ou 3 cartes, 3 actions avec 4 cartes ou plus._
+
+</Block>
+
+<Block id="influence-cubes" title="Cubes Influence" page={4} expansion="agora">
+<Summary>
+
+12 par joueur, bronze ou argent. Ils comptent son <Symbol id="influence-cube" /> Influence dans chaque Chambre : en avoir **strictement** plus que l’adversaire donne le contrôle de la Chambre.
+
+<Figure
+  src={influenceCubes}
+  alt="Un cube Influence bronze et un cube Influence argent."
+/>
+
+</Summary>
+
+Ces <Symbol id="influence-cube" /> cubes matérialisent l’Influence que vous possédez dans chaque Chambre du Sénat. Ils existent en deux couleurs, une par joueur : bronze et argent.
+
+<Figure
+  src={influenceCubes}
+  alt="Un cube Influence bronze et un cube Influence argent."
+/>
+
+</Block>
+
+<Block id="decree-tokens" title="Jetons Décret" page={3} expansion="agora">
+<Summary>
+
+Un effet unique par jeton, au profit du joueur qui contrôle sa Chambre. 6 des 16 Décrets servent à chaque partie.
+
+- **Coût réduit** : <Symbol id="decree-yellow-cost" /> cartes jaunes, <Symbol id="decree-red-cost" /> cartes rouges, <Symbol id="decree-green-cost" /> cartes vertes, <Symbol id="decree-wonder-cost" /> Merveilles
+- **Pièces de l’Âge** : <Symbol id="decree-blue-coins" /> cartes bleues, <Symbol id="decree-green-coins" /> cartes vertes, <Symbol id="decree-yellow-coins" /> cartes jaunes, <Symbol id="decree-red-coins" /> cartes rouges, <Symbol id="decree-wonder-coins" /> Merveilles
+- **Achat réduit** : <Symbol id="decree-brown-discount" /> ressources marron, <Symbol id="decree-grey-discount" /> ressources grises
+- <Symbol id="decree-blue-cards" /> 2 cartes bleues de plus
+- <Symbol id="decree-shield" /> Bouclier du Décret
+- <Symbol id="decree-discard" /> Défausse à +2 pièces
+- <Symbol id="decree-chaining" /> Chaînages adverses
+- <Symbol id="decree-conspirator" /> Nouveau tour après un Comploteur
+
+<Figure
+  src={decreeTokens}
+  alt="Trois jetons Décret face visible, beiges : Pièces de l’Âge pour les cartes bleues, Achat réduit pour les ressources grises et Bouclier du Décret. À droite, leur dos commun, brun, orné d’un parchemin roulé."
+/>
+
+</Summary>
+
+Ces jetons représentent les Décrets qui se trouvent dans chacune des Chambres du Sénat. Chaque jeton Décret comporte un effet unique.
+
+- <Symbol id="decree-yellow-cost" /> Coût réduit : cartes jaunes
+- <Symbol id="decree-red-cost" /> Coût réduit : cartes rouges
+- <Symbol id="decree-green-cost" /> Coût réduit : cartes vertes
+- <Symbol id="decree-wonder-cost" /> Coût réduit : Merveilles
+- <Symbol id="decree-blue-coins" /> Pièces de l’Âge : cartes bleues
+- <Symbol id="decree-green-coins" /> Pièces de l’Âge : cartes vertes
+- <Symbol id="decree-yellow-coins" /> Pièces de l’Âge : cartes jaunes
+- <Symbol id="decree-red-coins" /> Pièces de l’Âge : cartes rouges
+- <Symbol id="decree-wonder-coins" /> Pièces de l’Âge : Merveilles
+- <Symbol id="decree-brown-discount" /> Achat réduit : ressources marron
+- <Symbol id="decree-grey-discount" /> Achat réduit : ressources grises
+- <Symbol id="decree-blue-cards" /> 2 cartes bleues de plus
+- <Symbol id="decree-shield" /> Bouclier du Décret
+- <Symbol id="decree-discard" /> Défausse à +2 pièces
+- <Symbol id="decree-chaining" /> Chaînages adverses
+- <Symbol id="decree-conspirator" /> Nouveau tour après un Comploteur
+
+_Le Livret ne nomme pas les Décrets : ces noms sont ceux de leurs Fiches._
+
+<Figure
+  src={decreeTokens}
+  alt="Trois jetons Décret face visible, beiges : Pièces de l’Âge pour les cartes bleues, Achat réduit pour les ressources grises et Bouclier du Décret. À droite, leur dos commun, brun, orné d’un parchemin roulé."
+/>
+
+</Block>
+
 <Block id="coins" title="Pièces de monnaie" page={4}>
 <Summary>
 
@@ -538,6 +765,78 @@ _Chacune des 5 cartes Grand Temple porte son coût en ressources, le symbole de 
   src={grandTempleCards}
   alt="Le dos bleu foncé d’une carte Grand Temple, puis les 5 Grands Temples, chacun avec son coût, le symbole de sa Mythologie et les cases de score 5 / 12 / 21."
 />
+
+</Block>
+
+<Block id="senator-cards" title="Cartes Sénateur" page={3} expansion="agora">
+<Summary>
+
+13 cartes, mélangées aux paquets d’Âge et reconnaissables à leur dos :
+
+- **Politiciens** (cartes blanches) : des actions au Sénat, liées à une section, <Symbol id="left-section" /> gauche, <Symbol id="center-section" /> centrale ou <Symbol id="right-section" /> droite ;
+- **Comploteurs** (cartes noires) : <Symbol id="conspirator-effect" /> placer 1 cube Influence ou Comploter.
+
+Toutes ont le même <Symbol id="senator-cost" /> Coût Sénateur.
+
+<Figure
+  src={senatorCards}
+  alt="Trois Sénateurs Politiciens au bandeau blanc, chacun avec une section du Sénat différente ; un Sénateur Comploteur au bandeau noir, avec Placement d’Influence ou Comploter ; et leur dos commun, gris."
+/>
+
+</Summary>
+
+Ces cartes représentent des **Sénateurs** qui peuvent rejoindre votre cause. Ils sont répartis en deux catégories :
+
+- les **Politiciens** (cartes blanches), chacun lié à une section du Sénat : <Symbol id="left-section" /> gauche, <Symbol id="center-section" /> centrale ou <Symbol id="right-section" /> droite ;
+- les **Comploteurs** (cartes noires), tous avec le même effet : <Symbol id="conspirator-effect" /> Placement ou Comploter.
+
+Toutes ces cartes portent le même coût : <Symbol id="senator-cost" /> Coût Sénateur.
+
+Ces cartes sont ajoutées aux cartes Âge du jeu de base, mais possèdent un dos différent.
+
+<Figure
+  src={senatorCards}
+  alt="Trois Sénateurs Politiciens au bandeau blanc, chacun avec une section du Sénat différente ; un Sénateur Comploteur au bandeau noir, avec Placement d’Influence ou Comploter ; et leur dos commun, gris."
+/>
+
+</Block>
+
+<Block id="conspiracy-cards" title="Cartes Complot" page={3} expansion="agora">
+<Summary>
+
+Un effet unique par carte. Il faut d’abord **préparer** le Complot avec une carte de la structure, puis le **déclencher** au début d’un tour ; seule la Merveille <Symbol id="curia-julia" /> Curia Julia en déclenche un non préparé.
+
+<Figure
+  src={conspiracyCards}
+  alt="La carte Complot Coup de Théâtre. Sur sa face, son nom et, en dessous, son effet : une structure dont deux cartes sont brisées, et un Déplacement d’Influence. Sur son dos noir, la zone de Préparation est en haut, au-dessus d’un buste suspendu à des fils de marionnettiste."
+/>
+
+</Summary>
+
+Ces cartes représentent des Complots que vous pouvez préparer et déclencher pendant la partie. Chaque carte Complot comporte :
+
+- sur sa face, un **nom** et un **effet** unique ;
+- sur son dos, une zone de **Préparation**.
+
+_Exemple : l’effet de Coup de Théâtre comporte deux pictogrammes. Le premier place dans la défausse 1 carte accessible de la structure, et permet de le faire aussitôt une seconde fois. Le second est un <Symbol id="move-influence" /> Déplacement d’Influence._
+
+<Figure
+  src={conspiracyCards}
+  alt="La carte Complot Coup de Théâtre. Sur sa face, son nom et, en dessous, son effet : une structure dont deux cartes sont brisées, et un Déplacement d’Influence. Sur son dos noir, la zone de Préparation est en haut, au-dessus d’un buste suspendu à des fils de marionnettiste."
+/>
+
+</Block>
+
+<Block id="agora-score-pad" title="Agora : carnet de score et carte Aide de jeu" page={5} expansion="agora">
+<Summary>
+
+Le carnet de score compte aussi les points d’Agora et de Pantheon. La carte Aide de jeu montre la structure de chaque Âge avec Agora seule, ou avec Agora et Pantheon.
+
+</Summary>
+
+Le **carnet de score** permet d’intégrer, dans votre décompte, les points de victoire rapportés par les extensions Agora et Pantheon.
+
+La **carte Aide de jeu** rappelle la disposition de la structure de cartes pour chaque Âge lorsque vous jouez avec cette extension, ou lorsque vous combinez les extensions Agora et Pantheon.
 
 </Block>
 

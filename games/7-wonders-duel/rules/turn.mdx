@@ -1,14 +1,21 @@
 import accessibleCards from "../assets/accessible-cards.webp"
 import ageStructures from "../assets/age-structures.webp"
+import agoraConflictTrack from "../assets/agora-conflict-track.webp"
+import agoraStructureAge1 from "../assets/agora-structure-age-1.webp"
+import agoraStructureAge2 from "../assets/agora-structure-age-2.webp"
+import agoraStructureAge3 from "../assets/agora-structure-age-3.webp"
 import chaining from "../assets/chaining.webp"
+import chamberControlExample from "../assets/chamber-control-example.webp"
 import city from "../assets/city.webp"
 import coinsAndResources from "../assets/coins-and-resources.webp"
 import discard from "../assets/discard.webp"
 import freeConstruction from "../assets/free-construction.webp"
 import militaryScience from "../assets/military-science.webp"
 import pantheonActivation from "../assets/pantheon-activation.webp"
+import prepareConspiracy from "../assets/prepare-conspiracy.webp"
 import production from "../assets/production.webp"
 import resourceCost from "../assets/resource-cost.webp"
+import senateActionsExample from "../assets/senate-actions-example.webp"
 import sevenWonders from "../assets/seven-wonders.webp"
 import tradeAqueduct from "../assets/trade-aqueduct.webp"
 import tradeFortifications from "../assets/trade-fortifications.webp"
@@ -207,6 +214,23 @@ Une partie commence par l’Âge I, se poursuit par l’Âge II et se termine pa
 
 </Block>
 
+<Block id="agora-game-flow" title="Agora : déroulement de la partie" page={9} expansion="agora">
+<Summary>
+
+Comme le jeu de base, avec cinq nouveautés : recruter un Sénateur, préparer un Complot, déclencher un Complot, contrôler une Chambre et remporter la Suprématie Politique, qui arrête la partie aussitôt.
+
+</Summary>
+
+La partie se déroule selon les règles habituelles de 7 Wonders Duel, à l’exception des cinq points suivants :
+
+- A. Recruter un Sénateur
+- B. Préparer un Complot
+- C. Déclencher un Complot
+- D. Contrôler une Chambre
+- E. Remporter la Suprématie Politique (voir la Section « Fin & décompte »)
+
+</Block>
+
 <Block id="age-structure" title="Préparation de la structure" page={10}>
 <Summary>
 
@@ -214,7 +238,7 @@ Au début de chaque Âge, mélanger le paquet et poser les 20 cartes selon la st
 
 <Figure
   src={ageStructures}
-  hiddenWith="pantheon"
+  hiddenWith="pantheon agora"
   alt="Les structures des trois Âges, cartes blanches visibles et cartes colorées cachées : Âge I en pyramide (2 cartes en haut, 6 en bas), Âge II en pyramide inversée (6 en haut, 2 en bas), Âge III en 7 rangées de 2, 3, 4, 2, 4, 3 et 2 cartes. Une flèche montre la première carte à poser, en haut à gauche."
 />
 
@@ -258,8 +282,91 @@ Chaque rangée chevauche à moitié la précédente. Rangées de haut en bas :
 
 <Figure
   src={ageStructures}
-  hiddenWith="pantheon"
+  hiddenWith="pantheon agora"
   alt="Les structures des trois Âges, cartes blanches visibles et cartes colorées cachées : Âge I en pyramide (2 cartes en haut, 6 en bas), Âge II en pyramide inversée (6 en haut, 2 en bas), Âge III en 7 rangées de 2, 3, 4, 2, 4, 3 et 2 cartes. Une flèche montre la première carte à poser, en haut à gauche."
+/>
+
+</Block>
+
+<Block id="agora-age-structure" title="Agora : mise en place de la structure" page={8} expansion="agora">
+<Summary>
+
+Des structures plus grandes **remplacent** celles du jeu de base. Rangées de haut en bas, en alternant face visible et face cachée, la première visible :
+
+- Âge I, 25 cartes : 3, 4, 5, 6, 7
+- Âge II, 25 cartes : 7, 6, 5, 4, 3
+- Âge III, 23 cartes : 2, 3, 4, 5, 4, 3, 2
+
+Avec Pantheon, suivre la carte Aide de jeu à la place.
+
+<Figure
+  src={agoraStructureAge1}
+  hiddenWith="pantheon"
+  alt="La structure de l’Âge I avec Agora, cartes blanches visibles et cartes marron cachées : une pyramide de 5 rangées de 3, 4, 5, 6 et 7 cartes."
+/>
+
+<Figure
+  src={agoraStructureAge2}
+  hiddenWith="pantheon"
+  alt="La structure de l’Âge II avec Agora, cartes blanches visibles et cartes bleues cachées : une pyramide inversée de 5 rangées de 7, 6, 5, 4 et 3 cartes."
+/>
+
+<Figure
+  src={agoraStructureAge3}
+  hiddenWith="pantheon"
+  alt="La structure de l’Âge III avec Agora, cartes blanches visibles et cartes violettes cachées : 7 rangées de 2, 3, 4, 5, 4, 3 et 2 cartes."
+/>
+
+</Summary>
+
+Avec les cartes Sénateur, la structure de chaque Âge s’agrandit : 25 cartes à l’Âge I, 25 à l’Âge II et 23 à l’Âge III. Ces structures remplacent celles du jeu de base.
+
+_Avec Pantheon, ne suivez pas ces structures : la carte Aide de jeu donne la disposition à suivre._
+
+Rangées de haut en bas :
+
+Âge I :
+
+- Rangée 1 : 3 visibles
+- Rangée 2 : 4 cachées
+- Rangée 3 : 5 visibles
+- Rangée 4 : 6 cachées
+- Rangée 5 : 7 visibles
+
+<Figure
+  src={agoraStructureAge1}
+  hiddenWith="pantheon"
+  alt="La structure de l’Âge I avec Agora, cartes blanches visibles et cartes marron cachées : une pyramide de 5 rangées de 3, 4, 5, 6 et 7 cartes."
+/>
+
+Âge II :
+
+- Rangée 1 : 7 visibles
+- Rangée 2 : 6 cachées
+- Rangée 3 : 5 visibles
+- Rangée 4 : 4 cachées
+- Rangée 5 : 3 visibles
+
+<Figure
+  src={agoraStructureAge2}
+  hiddenWith="pantheon"
+  alt="La structure de l’Âge II avec Agora, cartes blanches visibles et cartes bleues cachées : une pyramide inversée de 5 rangées de 7, 6, 5, 4 et 3 cartes."
+/>
+
+Âge III :
+
+- Rangée 1 : 2 visibles
+- Rangée 2 : 3 cachées
+- Rangée 3 : 4 visibles
+- Rangée 4 : 5 cachées
+- Rangée 5 : 4 visibles
+- Rangée 6 : 3 cachées
+- Rangée 7 : 2 visibles
+
+<Figure
+  src={agoraStructureAge3}
+  hiddenWith="pantheon"
+  alt="La structure de l’Âge III avec Agora, cartes blanches visibles et cartes violettes cachées : 7 rangées de 2, 3, 4, 5, 4, 3 et 2 cartes."
 />
 
 </Block>
@@ -301,6 +408,44 @@ _Notes :_
 
 - _Certaines Merveilles permettent au joueur actif de rejouer. Il commence son nouveau tour après avoir révélé les cartes devenues accessibles._
 - _Si un joueur bénéficie d’un effet rejouer à la fin d’un Âge (lorsque la structure est vide), cet effet est perdu._
+
+</Block>
+
+<Block id="agora-player-turn" title="Agora : résumé des actions possibles" page={12} expansion="agora">
+<Summary>
+
+1. Facultatif : déclencher un Complot préparé.
+2. Obligatoire : prendre une carte accessible et la jouer de l’une des 4 façons : construire le Bâtiment ou recruter le Sénateur, la défausser pour des pièces, construire une Merveille, ou préparer un Complot.
+
+</Summary>
+
+À votre tour, vous pouvez :
+
+1. Déclencher un Complot préparé (optionnel).
+2. Utiliser n’importe quelle carte accessible de la structure pour réaliser **une des 4 actions** suivantes (obligatoire) :
+   - Construire un **Bâtiment** ou recruter un **Sénateur**.
+   - Défausser la carte pour obtenir des **pièces**.
+   - Construire une **Merveille**.
+   - Préparer un **Complot**.
+
+</Block>
+
+<Block id="agora-with-pantheon" title="Agora avec Pantheon : structure et tour de jeu" page={13} expansion="agora">
+<Summary>
+
+La structure est celle de la **carte Aide de jeu**. À chaque tour, dans cet ordre :
+
+1. Facultatif : déclencher un Complot.
+2. Obligatoire : jouer une carte de la structure **ou**, dès l’Âge II, activer une carte du Panthéon.
+
+</Summary>
+
+Lorsque vous combinez les extensions Agora et Pantheon, référez-vous à la **carte Aide de jeu** pour la mise en place de la structure. _Le Livret ne montre pas cette disposition._
+
+Durant la partie, vous appliquez les actions suivantes dans cet ordre :
+
+1. Déclencher un Complot (optionnel).
+2. Jouer une carte de la structure **OU** activer une carte du Panthéon (obligatoire).
 
 </Block>
 
@@ -347,6 +492,96 @@ Au fur et à mesure que la partie avance, classez vos Bâtiments par couleur pou
   src={city}
   alt="Une cité dont les cartes sont rangées en colonnes par couleur : marron, grise, bleue, rouge et verte."
 />
+
+</Block>
+
+<Block id="recruit-senator" title="Recruter un Sénateur" page={9} expansion="agora">
+<Summary>
+
+Payer le <Symbol id="senator-cost" /> Coût Sénateur, 1 pièce par carte Sénateur **déjà** dans sa Cité (le premier est donc gratuit), poser la carte face visible dans sa Cité, puis appliquer son effet. Comme toute carte de la structure, un Sénateur peut aussi être défaussé, ou servir à construire une Merveille ou à préparer un Complot.
+
+</Summary>
+
+De nouvelles cartes sont maintenant disponibles dans la structure de cartes : les **cartes Sénateur**. Vous pouvez jouer une carte Sénateur pour recruter un Sénateur, construire une Merveille, ou la défausser pour prendre des pièces de la banque (comme n’importe quelle carte Âge).
+
+**Pour recruter un Sénateur** (Politicien ou Comploteur) :
+
+1. Payez son **coût en pièces**, le <Symbol id="senator-cost" /> Coût Sénateur : il dépend du nombre de cartes Sénateur que vous possédez **déjà** dans votre Cité.
+2. Placez-le, face visible, dans votre Cité.
+3. Appliquez ensuite l’**effet** de ce Sénateur, selon qu’il s’agit d’un **Politicien** ou d’un **Comploteur**.
+
+</Block>
+
+<Block id="politician" title="Recruter un Politicien" page={9} expansion="agora">
+<Summary>
+
+Carte blanche : des actions au Sénat selon les cartes bleues de sa Cité.
+
+- 0 ou 1 carte bleue : **1 action**
+- 2 ou 3 cartes bleues : **2 actions**
+- 4 cartes bleues ou plus : **3 actions**
+
+La section de la carte, <Symbol id="left-section" /> gauche, <Symbol id="center-section" /> centrale ou <Symbol id="right-section" /> droite, limite les Placements, pas les Déplacements.
+
+</Summary>
+
+Lorsque vous recrutez un **Politicien** (carte blanche), vous pouvez effectuer un nombre d’**actions au Sénat** défini par la quantité de cartes bleues présentes dans votre Cité.
+
+Ce nombre d’actions est dans la Fiche de la section indiquée par la carte, et sur le plateau Sénat :
+
+- <Symbol id="left-section" /> Section de gauche
+- <Symbol id="center-section" /> Section centrale
+- <Symbol id="right-section" /> Section de droite
+
+</Block>
+
+<Block id="senate-actions" title="Actions au Sénat" page={10} expansion="agora">
+<Summary>
+
+Pour **chaque** action, au choix :
+
+- <Symbol id="place-influence" /> **Placement** : 1 de ses cubes dans une
+  Chambre de la section du Politicien ;
+- <Symbol id="move-influence" /> **Déplacement** : 1 de ses cubes, de n’importe
+  quelle Chambre vers une Chambre voisine.
+
+</Summary>
+
+Il existe 2 actions possibles au Sénat. Pour **chacune** de vos actions, vous pouvez librement choisir entre les deux :
+
+- <Symbol id="place-influence" /> **Placement d’Influence** : la section
+  associée à la carte Politicien (gauche, centrale ou droite) détermine dans
+  quelles Chambres vous pouvez placer votre Influence.
+- <Symbol id="move-influence" /> **Déplacement d’Influence** : il n’est pas
+  limité à cette section.
+
+Leurs Fiches donnent les précisions : cubes disponibles, Décret face cachée, cube déplacé plusieurs fois.
+
+_Exemple : Vous recrutez un Politicien qui indique la section de gauche et vous possédez 3 cartes bleues dans votre Cité. Vous avez donc droit à 2 actions au Sénat. Vous choisissez de réaliser 1 Placement d’Influence et 1 Déplacement d’Influence._
+
+<Figure
+  src={senateActionsExample}
+  alt="Trois cartes bleues et un Politicien de la section de gauche. Placement : un cube argent entre dans une Chambre de la section de gauche. Déplacement : un cube argent quitte une Chambre centrale, où reste un cube bronze, pour la Chambre centrale voisine."
+/>
+
+</Block>
+
+<Block id="conspirator" title="Recruter un Comploteur" page={11} expansion="agora">
+<Summary>
+
+Carte noire : **une seule** action, au choix.
+
+- <Symbol id="place-influence" /> **Placement** : 1 cube Influence dans
+  n’importe quelle Chambre ;
+- <Symbol id="plot" /> **Comploter** : obtenir une carte Complot.
+
+</Summary>
+
+Lorsque vous recrutez un **Comploteur** (carte noire), vous pouvez effectuer **une seule** des deux actions de son effet, <Symbol id="conspirator-effect" /> Comploteur :
+
+- <Symbol id="place-influence" /> **Placement d’Influence**, sans limite de
+  section ;
+- <Symbol id="plot" /> **Comploter**, pour obtenir une carte Complot.
 
 </Block>
 
@@ -443,6 +678,74 @@ R : Non, les jetons Offrande sont uniquement des réductions de coût.
 
 </Block>
 
+<Block id="prepare-conspiracy" title="Préparer un Complot" page={11} expansion="agora">
+<Summary>
+
+Glisser **n’importe quelle carte accessible**, face cachée, à moitié sous la zone de Préparation d’un de ses Complots. C’est gratuit, la carte n’a pas d’autre effet et le tour est terminé.
+
+<Figure
+  src={prepareConspiracy}
+  alt="Une carte Âge face cachée, glissée à moitié sous la zone de Préparation, en haut d’une carte Complot elle aussi face cachée."
+/>
+
+</Summary>
+
+Lorsque vous prenez une carte dans la structure, vous pouvez désormais l’utiliser pour **préparer un Complot en votre possession**.
+
+Pour cela, placez la carte sélectionnée, face cachée, sous la zone de Préparation de cette carte Complot, de façon à ce qu’elle soit à moitié recouverte. Le Complot est alors préparé et votre tour est terminé. Cette action ne demande aucun coût.
+
+<Figure
+  src={prepareConspiracy}
+  alt="Une carte Âge face cachée, glissée à moitié sous la zone de Préparation, en haut d’une carte Complot elle aussi face cachée."
+/>
+
+_Remarque : Vous pouvez utiliser **n’importe quelle carte** accessible de la structure pour préparer un Complot, et cette carte n’a aucune autre utilité que de préparer le Complot._
+
+</Block>
+
+<Block id="trigger-conspiracy" title="Déclencher un Complot" page={11} expansion="agora">
+<Summary>
+
+Au **début** de son tour, on peut révéler un de ses Complots préparés et appliquer son effet, puis jouer son tour normalement. **Un seul par tour**, sauf au tour où l’on active <Symbol id="curia-julia" /> Curia Julia (FAQ de l’éditeur). Le Complot reste devant soi, face visible, avec sa carte Âge.
+
+</Summary>
+
+**Au début de votre tour**, si vous disposez d’un Complot préparé, vous pouvez le déclencher. Pour ce faire, révélez la carte Complot déclenchée et appliquez son effet. Gardez la carte Complot face visible devant vous et laissez la carte Âge qui a servi à sa préparation en dessous.
+
+Le déclenchement d’un Complot s’effectue **en plus de votre tour**. Vous jouez donc votre tour normalement une fois l’effet du Complot résolu.
+
+**Important : Vous pouvez avoir plusieurs cartes Complot, préparées ou non, devant vous, mais vous ne pouvez déclencher qu’un seul Complot par tour, et toujours au début de votre tour.**
+
+_FAQ de l’éditeur (absent du Livret) : vous pouvez déclencher deux Complots durant un même tour uniquement au tour où vous activez <Symbol id="curia-julia" /> Curia Julia._
+
+_Les effets des Complots sont décrits aux pages 17 à 19 du Livret._
+
+</Block>
+
+<Block id="chamber-control" title="Contrôler une Chambre" page={12} expansion="agora">
+<Summary>
+
+Dès qu’on a **strictement** plus de cubes Influence que l’adversaire dans une Chambre, on la contrôle : poser 1 de ces cubes sur la zone de Contrôle (il compte toujours) et profiter de l’effet du Décret. À égalité, personne ne contrôle la Chambre et le Décret ne sert à personne. En fin de partie, chaque Chambre contrôlée rapporte 1, 2 ou 3 points.
+
+</Summary>
+
+Dès que vous possédez **strictement** plus de <Symbol id="influence-cube" /> cubes Influence que votre adversaire dans une Chambre, vous **contrôlez cette Chambre**.
+
+Pour visualiser votre contrôle, déplacez 1 de vos cubes Influence de cette Chambre vers sa zone de Contrôle (le cube compte toujours pour le calcul de votre majorité). Vous bénéficiez alors de l’**effet de son Décret** : voir les Fiches des Décrets, dans l’onglet Référence.
+
+_Exemple : Dans une des Chambres du Sénat, vous possédez 1 cube Influence et votre adversaire n’en possède aucun. Vous êtes majoritaire et placez donc votre cube Influence sur la zone de Contrôle de cette Chambre. Vous bénéficiez de l’effet du Décret de cette Chambre._
+
+<Figure
+  src={chamberControlExample}
+  alt="Les deux Chambres centrales du Sénat, à 3 points chacune. Un cube bronze est posé sur la zone de Contrôle de la première, juste au-dessus de son Décret face visible, Défausse à +2 pièces. Les Décrets des Chambres voisines sont face cachée."
+/>
+
+En cas d’égalité entre le nombre de cubes Influence, aucun de vous ne contrôle la Chambre et le Décret ne profite à personne. Dans ce cas, aucun cube n’est placé dans la zone de Contrôle.
+
+À la fin de la partie, chaque Chambre que vous contrôlez vous rapporte des <Symbol id="victory-points" /> **points de victoire** (1, 2 ou 3 points selon les Chambres).
+
+</Block>
+
 <Block id="end-of-age" title="Fin d’un Âge" page={11}>
 <Summary>
 
@@ -459,6 +762,19 @@ Le joueur mené militairement choisit quel joueur débute l’Âge suivant.
 On considère qu’un joueur est mené militairement si le pion Conflit est de son côté du plateau.
 
 Dans le cas où le pion est au centre du plateau, le joueur qui débute l’Âge est choisi par le dernier joueur actif (c’est-à-dire celui qui a joué la dernière carte de l’Âge précédent).
+
+</Block>
+
+<Block id="agora-end-of-age" title="Agora : fin d’un Âge" page={8} expansion="agora">
+<Summary>
+
+L’Âge finit quand **toutes** les cartes de la structure sont jouées : 25 à l’Âge I, 25 à l’Âge II, 23 à l’Âge III. Avec Pantheon, la structure est celle de la carte Aide de jeu.
+
+</Summary>
+
+La structure ne compte plus 20 cartes, mais 25 à l’Âge I, 25 à l’Âge II et 23 à l’Âge III. L’Âge prend fin lorsque **toutes** ces cartes ont été jouées.
+
+_Avec Pantheon, la structure est celle de la carte Aide de jeu._
 
 </Block>
 
@@ -479,7 +795,37 @@ Si le pion Conflit atteint la case capitale de l’adversaire, la partie s’arr
 
 <Figure
   src={militaryScience}
+  hiddenWith="agora"
   alt="Le plateau. À gauche, le Champs de Tir et ses 2 Boucliers entourés ; le pion Conflit avance de deux cases et entre dans la zone d’un jeton Militaire de 2 pièces, retiré du plateau ; une flèche montre la case capitale. À droite, deux cartes vertes forment une paire de symboles Pilon et mortier, reliée aux 5 jetons Progrès du plateau."
+/>
+
+</Block>
+
+<Block id="agora-military" title="Agora : effet des jetons Militaire" page={17} expansion="agora">
+<Summary>
+
+L’adversaire ne perd plus de pièces. Quand le pion Conflit entre dans la zone d’un jeton, le joueur actif applique son effet, puis le remet dans la boîte :
+
+- <Symbol id="placement-token" /> Jeton Placement, le plus proche du centre
+- <Symbol id="removal-token" /> Jeton Retrait et Déplacement, le plus proche de
+  la capitale
+
+<Figure
+  src={agoraConflictTrack}
+  alt="La moitié droite de la piste militaire avec Agora. Depuis le pion Conflit, au centre : une zone sans jeton, la zone du jeton Placement, celle du jeton Retrait et Déplacement, puis la case capitale, au bout de la piste."
+/>
+
+</Summary>
+
+Les jetons Militaire d’Agora remplacent ceux du jeu de base : votre adversaire ne perd plus de pièces quand le pion Conflit entre dans leur zone. Le joueur actif applique l’effet du nouveau jeton, puis le remet dans la boîte.
+
+- <Symbol id="placement-token" /> Jeton Placement, le plus proche du centre
+- <Symbol id="removal-token" /> Jeton Retrait et Déplacement, le plus proche de
+  la capitale
+
+<Figure
+  src={agoraConflictTrack}
+  alt="La moitié droite de la piste militaire avec Agora. Depuis le pion Conflit, au centre : une zone sans jeton, la zone du jeton Placement, celle du jeton Retrait et Déplacement, puis la case capitale, au bout de la piste."
 />
 
 </Block>
@@ -501,6 +847,7 @@ Si un joueur réunit 6 symboles scientifiques différents, la partie s’arrête
 
 <Figure
   src={militaryScience}
+  hiddenWith="agora"
   alt="Le plateau. À gauche, le Champs de Tir et ses 2 Boucliers entourés ; le pion Conflit avance de deux cases et entre dans la zone d’un jeton Militaire de 2 pièces, retiré du plateau ; une flèche montre la case capitale. À droite, deux cartes vertes forment une paire de symboles Pilon et mortier, reliée aux 5 jetons Progrès du plateau."
 />
 

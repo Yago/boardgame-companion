@@ -1,0 +1,190 @@
+- id: decree-yellow-cost
+  image: decree-yellow-cost.webp
+  name: "Coût réduit : cartes jaunes"
+  page: 14
+  expansion: agora
+  summary: |-
+    Si vous contrôlez ce Décret, ignorez 1 symbole du coût, ressource **ou** pièces au choix, à chaque carte jaune que vous construisez. Côté pièces, vous ignorez tout le coût en pièces (notre lecture).
+  details: |-
+    Vous bénéficiez de cet effet tant que vous contrôlez la Chambre de ce Décret.
+
+    Vous ignorez 1 symbole du coût (ressource **ou** pièces, au choix) pour construire les cartes jaunes.
+
+    _Notre lecture (ni le Livret ni la FAQ de l'éditeur ne le précisent) : le coût en pièces compte pour 1 seul symbole. Si vous choisissez les pièces, vous ignorez donc tout le coût en pièces de la carte._
+- id: decree-red-cost
+  image: decree-red-cost.webp
+  name: "Coût réduit : cartes rouges"
+  page: 14
+  expansion: agora
+  summary: |-
+    Si vous contrôlez ce Décret, ignorez 1 symbole du coût, ressource **ou** pièces au choix, à chaque carte rouge que vous construisez. Côté pièces, vous ignorez tout le coût en pièces (notre lecture).
+  details: |-
+    Vous bénéficiez de cet effet tant que vous contrôlez la Chambre de ce Décret.
+
+    Vous ignorez 1 symbole du coût (ressource **ou** pièces, au choix) pour construire les cartes rouges.
+
+    _Notre lecture (ni le Livret ni la FAQ de l'éditeur ne le précisent) : le coût en pièces compte pour 1 seul symbole. Si vous choisissez les pièces, vous ignorez donc tout le coût en pièces de la carte._
+- id: decree-green-cost
+  image: decree-green-cost.webp
+  name: "Coût réduit : cartes vertes"
+  page: 14
+  expansion: agora
+  summary: |-
+    Si vous contrôlez ce Décret, ignorez 1 symbole du coût, ressource **ou** pièces au choix, à chaque carte verte que vous construisez. Côté pièces, vous ignorez tout le coût en pièces (notre lecture).
+  details: |-
+    Vous bénéficiez de cet effet tant que vous contrôlez la Chambre de ce Décret.
+
+    Vous ignorez 1 symbole du coût (ressource **ou** pièces, au choix) pour construire les cartes vertes.
+
+    _Notre lecture (ni le Livret ni la FAQ de l'éditeur ne le précisent) : le coût en pièces compte pour 1 seul symbole. Si vous choisissez les pièces, vous ignorez donc tout le coût en pièces de la carte._
+- id: decree-wonder-cost
+  image: decree-wonder-cost.webp
+  name: "Coût réduit : Merveilles"
+  page: 14
+  expansion: agora
+  summary: |-
+    Si vous contrôlez ce Décret, chaque Merveille que vous construisez coûte 1 ressource de moins, de votre choix.
+  details: |-
+    Vous bénéficiez de cet effet tant que vous contrôlez la Chambre de ce Décret.
+
+    Vous payez 1 ressource de moins (de votre choix) pour construire vos Merveilles.
+- id: decree-blue-coins
+  image: decree-blue-coins.webp
+  name: "Pièces de l'Âge : cartes bleues"
+  page: 14
+  expansion: agora
+  summary: |-
+    Si vous contrôlez ce Décret, prenez 1, 2 ou 3 pièces selon l'Âge en cours à chaque fois que vous **ou** votre adversaire construisez une carte bleue.
+  details: |-
+    Vous bénéficiez de cet effet tant que vous contrôlez la Chambre de ce Décret.
+
+    À chaque fois que vous **ou** votre adversaire construisez une carte bleue (<Symbol id="either-player" />), vous prenez autant de pièces à la banque que l'Âge en cours : 1, 2 ou 3 pièces (<Symbol id="current-age" />).
+- id: decree-green-coins
+  image: decree-green-coins.webp
+  name: "Pièces de l'Âge : cartes vertes"
+  page: 14
+  expansion: agora
+  summary: |-
+    Si vous contrôlez ce Décret, prenez 1, 2 ou 3 pièces selon l'Âge en cours à chaque fois que vous **ou** votre adversaire construisez une carte verte.
+  details: |-
+    Vous bénéficiez de cet effet tant que vous contrôlez la Chambre de ce Décret.
+
+    À chaque fois que vous **ou** votre adversaire construisez une carte verte (<Symbol id="either-player" />), vous prenez autant de pièces à la banque que l'Âge en cours : 1, 2 ou 3 pièces (<Symbol id="current-age" />).
+- id: decree-yellow-coins
+  image: decree-yellow-coins.webp
+  name: "Pièces de l'Âge : cartes jaunes"
+  page: 14
+  expansion: agora
+  summary: |-
+    Si vous contrôlez ce Décret, prenez 1, 2 ou 3 pièces selon l'Âge en cours à chaque fois que vous **ou** votre adversaire construisez une carte jaune.
+  details: |-
+    Vous bénéficiez de cet effet tant que vous contrôlez la Chambre de ce Décret.
+
+    À chaque fois que vous **ou** votre adversaire construisez une carte jaune (<Symbol id="either-player" />), vous prenez autant de pièces à la banque que l'Âge en cours : 1, 2 ou 3 pièces (<Symbol id="current-age" />).
+- id: decree-red-coins
+  image: decree-red-coins.webp
+  name: "Pièces de l'Âge : cartes rouges"
+  page: 14
+  expansion: agora
+  summary: |-
+    Si vous contrôlez ce Décret, prenez 1, 2 ou 3 pièces selon l'Âge en cours à chaque fois que vous **ou** votre adversaire construisez une carte rouge.
+  details: |-
+    Vous bénéficiez de cet effet tant que vous contrôlez la Chambre de ce Décret.
+
+    À chaque fois que vous **ou** votre adversaire construisez une carte rouge (<Symbol id="either-player" />), vous prenez autant de pièces à la banque que l'Âge en cours : 1, 2 ou 3 pièces (<Symbol id="current-age" />).
+- id: decree-wonder-coins
+  image: decree-wonder-coins.webp
+  name: "Pièces de l'Âge : Merveilles"
+  page: 15
+  expansion: agora
+  summary: |-
+    Si vous contrôlez ce Décret, prenez 1, 2 ou 3 pièces selon l'Âge en cours à chaque fois que vous **ou** votre adversaire construisez une Merveille.
+  details: |-
+    Vous bénéficiez de cet effet tant que vous contrôlez la Chambre de ce Décret.
+
+    À chaque fois que vous **ou** votre adversaire construisez une Merveille (<Symbol id="either-player" />), vous prenez autant de pièces à la banque que l'Âge en cours : 1, 2 ou 3 pièces (<Symbol id="current-age" />).
+- id: decree-brown-discount
+  image: decree-brown-discount.webp
+  name: "Achat réduit : ressources marron"
+  page: 15
+  expansion: agora
+  summary: |-
+    Si vous contrôlez ce Décret, chaque ressource marron que vous achetez à la banque coûte 1 pièce de moins, mais **toujours au moins 1 pièce**.
+  details: |-
+    Vous bénéficiez de cet effet tant que vous contrôlez la Chambre de ce Décret.
+
+    Vous payez 1 pièce de moins pour chaque ressource marron que vous achetez à la banque.
+
+    _Important : vous ne pouvez pas obtenir de ressources gratuites grâce à cet effet ; le minimum à payer est **toujours** de 1 pièce._
+- id: decree-grey-discount
+  image: decree-grey-discount.webp
+  name: "Achat réduit : ressources grises"
+  page: 15
+  expansion: agora
+  summary: |-
+    Si vous contrôlez ce Décret, chaque ressource grise que vous achetez à la banque coûte 1 pièce de moins, mais **toujours au moins 1 pièce**.
+  details: |-
+    Vous bénéficiez de cet effet tant que vous contrôlez la Chambre de ce Décret.
+
+    Vous payez 1 pièce de moins pour chaque ressource grise que vous achetez à la banque.
+
+    _Important : vous ne pouvez pas obtenir de ressources gratuites grâce à cet effet ; le minimum à payer est **toujours** de 1 pièce._
+- id: decree-blue-cards
+  image: decree-blue-cards.webp
+  name: 2 cartes bleues de plus
+  page: 15
+  expansion: agora
+  summary: |-
+    Si vous contrôlez ce Décret, comptez 2 cartes bleues de plus pour déterminer votre nombre d'actions au Sénat quand vous recrutez un Politicien.
+  details: |-
+    Vous bénéficiez de cet effet tant que vous contrôlez la Chambre de ce Décret.
+
+    Au moment de déterminer votre nombre d'actions au Sénat, vous ajoutez 2 au nombre total de cartes bleues que vous possédez.
+- id: decree-shield
+  image: decree-shield.webp
+  name: Bouclier du Décret
+  page: 15
+  expansion: agora
+  summary: |-
+    Quand vous prenez le contrôle de ce Décret, gagnez 1 bouclier : le pion Conflit avance aussitôt d'une case vers la capitale adverse.
+
+    Quand vous en perdez le contrôle, le pion recule d'une case vers la vôtre, ou de **2 cases** si votre adversaire prend ce contrôle.
+  details: |-
+    Vous bénéficiez de cet effet tant que vous contrôlez la Chambre de ce Décret.
+
+    Vous gagnez 1 bouclier (<Symbol id="shield" />) et déplacez immédiatement le pion Conflit d'une case vers la capitale adverse.
+
+    _Précision : dès que vous perdez le contrôle de ce Décret, vous perdez ce bouclier et déplacez le pion Conflit d'une case vers votre capitale. Si votre adversaire vous vole le contrôle de ce Décret, le pion Conflit se déplace donc de 2 cases vers votre capitale._
+- id: decree-discard
+  image: decree-discard.webp
+  name: Défausse à +2 pièces
+  page: 15
+  expansion: agora
+  summary: |-
+    Si vous contrôlez ce Décret, prenez 2 pièces de plus à chaque fois que vous défaussez une carte pour prendre des pièces.
+  details: |-
+    Vous bénéficiez de cet effet tant que vous contrôlez la Chambre de ce Décret.
+
+    Lorsque vous défaussez une carte pour prendre des pièces à la banque, vous prenez 2 pièces supplémentaires.
+- id: decree-chaining
+  image: decree-chaining.webp
+  name: Chaînages adverses
+  page: 15
+  expansion: agora
+  summary: |-
+    Si vous contrôlez ce Décret, les chaînages des cartes construites par votre adversaire comptent comme les vôtres quand vous construisez un Bâtiment.
+  details: |-
+    Vous bénéficiez de cet effet tant que vous contrôlez la Chambre de ce Décret.
+
+    Lorsque vous construisez un Bâtiment, vous bénéficiez des chaînages présents sur les cartes construites par votre adversaire comme si vous les possédiez vous-même.
+- id: decree-conspirator
+  image: decree-conspirator.webp
+  name: Nouveau tour après un Comploteur
+  page: 15
+  expansion: agora
+  summary: |-
+    Si vous contrôlez ce Décret, jouez immédiatement un nouveau tour à chaque fois que vous recrutez un Comploteur.
+  details: |-
+    Vous bénéficiez de cet effet tant que vous contrôlez la Chambre de ce Décret.
+
+    Lorsque vous recrutez un Comploteur, vous jouez immédiatement un nouveau tour (<Symbol id="play-again" />).

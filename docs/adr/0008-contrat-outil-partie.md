@@ -52,3 +52,8 @@ Précisions apportées en construisant les deux Outils de 7 Wonders Duel (issue 
 - Les noms des Joueurs se saisissent dans l'Outil Points et servent aussi dans Coûts.
 - **Points** : avec Pantheon, les Grands Temples (5, 12 ou 21 points) prennent la place des Guildes, en plus de la ligne Divinités. La ligne « Politiciens » s'appelle « Sénat », le terme du Livret d'Agora : ce sont les points des Chambres contrôlées. Une ligne masquée ne compte pas, mais garde sa saisie.
 - **Coûts** : l'Outil couvre le commerce, le prix fixe et les Décrets « −1 » d'Agora. Il ne couvre ni les productions au choix (cartes jaunes, Merveilles), ni les réductions de ressources (Architecture, Maçonnerie, autres Décrets) : on retire soi-même ces ressources de celles voulues, et l'Outil le rappelle.
+
+## Révision du 2026-12-29
+
+Précision apportée en ajoutant Agora à 7 Wonders Duel (issue #52) :
+- **Coûts** : l'Outil couvre aussi les quatre Décrets « Coût réduit » d'Agora (cartes jaunes, rouges et vertes, Merveilles), que la révision du 2026-12-22 laissait à retirer soi-même. Avec Agora, on choisit à chaque achat « Aucun », « Carte jaune, rouge ou verte » ou « Merveille ». L'Outil ignore le symbole qui fait payer le moins et l'affiche : une ressource, ou tout le coût en pièces d'une carte, jamais celui d'une Merveille. À égalité, il ignore la ressource. Les productions au choix, Architecture et Maçonnerie restent à retirer soi-même. L'état de l'Outil change de forme : sa `version` passe à 2.

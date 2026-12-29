@@ -28,6 +28,9 @@ export interface City {
   fixedPrice: Record<ResourceId, boolean>
 }
 
+/** What the « Coût réduit » Decree used for a purchase applies to. */
+export type CostDecree = "card" | "wonder"
+
 export interface CostsState {
   cities: Pair<City>
   buyer: Side
@@ -37,6 +40,8 @@ export interface CostsState {
   coins: number
   /** Agora: who controls each « −1 » Decree. */
   decrees: Record<ResourceGroup, Side | null>
+  /** Agora: the « Coût réduit » Decree the buyer uses, if any. */
+  costDecree: CostDecree | null
 }
 
 const NO_RESOURCES: Record<ResourceId, number> = {
@@ -64,6 +69,7 @@ export const EMPTY_COSTS: CostsState = {
   wanted: NO_RESOURCES,
   coins: 0,
   decrees: { brown: null, gray: null },
+  costDecree: null,
 }
 
 /** What a wanted resource costs the buyer. */
@@ -73,6 +79,14 @@ export interface Purchase {
   missing: number
   unitPrice: number
   subtotal: number
+}
+
+/** The symbol of the cost that a « Coût réduit » Decree ignores. */
+export interface Ignored {
+  /** null: the coins of the cost, all of them. */
+  resource: Resource | null
+  /** Coins the buyer saves. */
+  saving: number
 }
 
 function unitPrice(
@@ -87,11 +101,38 @@ function unitPrice(
   return discounted ? Math.max(1, price - 1) : price
 }
 
-/** The purchase of each wanted resource, and the total with the coins. */
+/**
+ * The symbol that saves the most, or null when none saves anything. On a tie, a
+ * resource rather than the coins: the opponent may earn what trade costs
+ * (Économie). A Wonder's Decree never ignores the coins.
+ */
+function bestIgnored(
+  { coins, costDecree }: CostsState,
+  purchases: Purchase[],
+  expansions: string[]
+): Ignored | null {
+  if (costDecree === null || !expansions.includes("agora")) return null
+  const options: Ignored[] = purchases.map(
+    ({ resource, missing, unitPrice }) => ({
+      resource,
+      saving: missing > 0 ? unitPrice : 0,
+    })
+  )
+  if (costDecree === "card") options.push({ resource: null, saving: coins })
+  return options.reduce<Ignored | null>(
+    (best, option) => (option.saving > (best?.saving ?? 0) ? option : best),
+    null
+  )
+}
+
+/**
+ * The purchase of each wanted resource, the symbol a Decree ignores, and the
+ * total with the coins.
+ */
 export function tradeCost(
   state: CostsState,
   expansions: string[]
-): { purchases: Purchase[]; total: number } {
+): { purchases: Purchase[]; ignored: Ignored | null; total: number } {
   const { production } = state.cities[state.buyer]
   const purchases = RESOURCES.filter(({ id }) => state.wanted[id] > 0).map(
     (resource) => {
@@ -108,11 +149,13 @@ export function tradeCost(
       }
     }
   )
+  const ignored = bestIgnored(state, purchases, expansions)
   return {
     purchases,
+    ignored,
     total: purchases.reduce(
       (total, { subtotal }) => total + subtotal,
-      state.coins
+      state.coins - (ignored?.saving ?? 0)
     ),
   }
 }

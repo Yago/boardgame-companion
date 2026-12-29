@@ -4,8 +4,41 @@
   page: 14
   summary: >-
     Votre adversaire perd 2 ou 5 pièces selon le jeton. S'il n'en a pas assez,
-    il perd tout son trésor.
+    il perd tout son trésor. Avec Agora, d'autres jetons
+    remplacent ceux-ci.
   details: |-
     L'adversaire perd 2 ou 5 pièces selon le jeton. Elles sont remises à la banque. Puis le jeton est remis dans la boîte.
 
     Si l'adversaire ne possède pas assez de pièces, il perd la totalité de son trésor.
+
+    Avec Agora, ces jetons sont remplacés par les jetons Placement et Retrait et Déplacement, qui agissent sur les cubes Influence du Sénat.
+- id: placement-token
+  image: placement-token.webp
+  name: Jeton Placement
+  page: 17
+  expansion: agora
+  summary: >-
+    <Symbol id="place-influence" /> Placez 1 de vos cubes Influence dans une
+    Chambre de votre choix. C'est le jeton le plus proche du centre de la piste.
+  details: |-
+    <Symbol id="place-influence" /> Placez 1 de vos cubes Influence dans une Chambre de votre choix. Puis le jeton est remis dans la boîte.
+
+    Avec Agora, ce jeton remplace de chaque côté du plateau le jeton Militaire de 2 pièces, le plus proche du centre.
+- id: removal-token
+  image: removal-token.webp
+  name: Jeton Retrait et Déplacement
+  page: 17
+  expansion: agora
+  summary: >-
+    <Symbol id="remove-influence" /> Retirez du Sénat 1 cube Influence adverse de
+    votre choix. <Symbol id="move-influence" /> Vous pouvez aussi déplacer 1 de
+    vos cubes vers une Chambre voisine. C'est le jeton le plus proche de la
+    capitale.
+  details: |-
+    <Symbol id="remove-influence" /> Retirez 1 cube Influence adverse de votre choix du Sénat.
+
+    <Symbol id="move-influence" /> Vous pouvez déplacer 1 de vos cubes Influence dans une Chambre voisine.
+
+    Puis le jeton est remis dans la boîte.
+
+    Avec Agora, ce jeton remplace de chaque côté du plateau le jeton Militaire de 5 pièces, le plus proche de la capitale.
