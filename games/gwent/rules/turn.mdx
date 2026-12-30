@@ -1,0 +1,592 @@
+<Block id="turn-options" title="Tour de jeu" page={6}>
+<Summary>
+
+À son tour, on choisit **une seule** option :
+
+1. jouer une carte ;
+2. utiliser la capacité **Active** de son Chef, une seule fois par partie ;
+3. passer : on ne joue plus de la manche.
+
+Quand l’adversaire a passé, on peut continuer, un tour à la fois, jusqu’à passer aussi ; le Chef reste utilisable (notre lecture). Sans carte en main, utiliser son Chef si c’est possible, sinon passer (notre lecture).
+
+</Summary>
+
+Lors du tour d’un joueur, il doit choisir une seule option :
+
+1. **Jouer une carte**
+2. **Utiliser la capacité active de la Carte Chef**
+3. **Passer**
+
+Passer signifie s’arrêter pour toute la manche. L’autre joueur est alors libre de continuer à jouer des cartes de sa main, un tour à la fois, jusqu’à ce qu’il passe également.
+
+_Notre lecture (le Livret ne le précise pas) : quand l’adversaire a passé, on peut encore utiliser son **Chef**._
+
+_Notre lecture (le Livret ne le précise pas) : sans carte en main, on utilise son **Chef** si c’est possible, sinon on passe._
+
+</Block>
+
+<Block
+  id="free-for-all-turns"
+  title="Chacun pour soi : tours et manches"
+  variant="free-for-all"
+  rulebook="game-modes"
+  page={3}
+>
+<Summary>
+
+Remplace la fin de manche. On joue dans le sens des aiguilles d’une montre, une carte à tour de rôle ; la manche finit quand **tous** les joueurs ont passé. Le nombre de manches n’est pas limité.
+
+</Summary>
+
+Remplace la fin de manche de « Rythme du jeu » (Aperçu) et de « Résolution de la manche ».
+
+Les manches sont divisées en tours comme d’habitude, chaque joueur jouant une carte à tour de rôle jusqu’à ce qu’il décide de passer. Le jeu se déroule dans le sens des aiguilles d’une montre, et la manche se termine lorsque tous les joueurs ont passé.
+
+Contrairement au Gwent standard, qui comporte généralement deux ou trois manches, il n’y a aucune limite au nombre de manches en mode Chacun pour soi.
+
+</Block>
+
+<Block
+  id="two-vs-two-turns"
+  title="2 VS 2 : ordre des tours"
+  variant="two-vs-two"
+  rulebook="game-modes"
+  page={4}
+>
+<Summary>
+
+Remplace la fin de manche « quand les deux joueurs ont passé ».
+
+- Les tours alternent entre les équipes et entre leurs joueurs : A1, B1, A2, B2.
+- Chaque équipe choisit lequel de ses joueurs commence (version anglaise).
+- Quand un joueur passe, son coéquipier peut continuer, dans le même ordre. Si B1 passe : A1, A2, B2, A1…
+
+</Summary>
+
+Remplace « Lorsque les deux joueurs ont passé » dans « Résolution de la manche ».
+
+Les tours alternent entre les joueurs et les équipes.
+
+_Exemple : A1 et A2 forment une équipe contre B1 et B2. A1 joue en premier. Ensuite, c’est au tour de B1, suivi de A2, puis B2._
+
+Si un joueur passe, son coéquipier peut continuer à jouer. L’ordre des tours reste le même.
+
+_Exemple : B1 passe, l’ordre de tour devient A1, A2, B2, A1…_
+
+_D’après la version anglaise (absent du Livret) : chaque équipe choisit lequel de ses joueurs commence._
+
+</Block>
+
+<Block
+  id="solo-turns"
+  title="Gwent Solo : tour de l’adversaire"
+  variant="solo"
+  rulebook="game-modes"
+  page={5}
+>
+<Summary>
+
+Remplace, pour l’adversaire, « Tour de jeu » ; remplace aussi la fin de manche et le premier joueur de la manche suivante. Le joueur, lui, suit les règles standard.
+
+- L’adversaire joue le premier tour de chaque manche, sauf quand <Symbol id="scoiatael" /> Scoia’tael fait commencer le joueur (voir « Gwent Solo : capacités des factions »), puis un tour après chaque tour du joueur.
+- À son tour, il joue la première carte de son deck, toujours de la manière la plus efficace possible.
+- Si c’est une carte Météo, appliquer son effet ; il joue aussitôt une autre carte, dans le même tour (version anglaise), sans limite de nombre.
+- Quand le joueur passe, l’adversaire joue un dernier tour, puis la manche est finie.
+
+</Summary>
+
+Remplace, pour l’adversaire, « Tour de jeu » ; remplace aussi la fin de manche de « Rythme du jeu » (Aperçu), et « Le gagnant commence la manche suivante » dans « Résolution de la manche ».
+
+Le joueur doit suivre toutes les règles standard du jeu, bien que l’adversaire puisse parfois s’écarter de ces règles.
+
+L’adversaire n’a pas de main, mais joue la première carte de son deck à chaque tour. Si une carte Météo est jouée, l’effet est appliqué et l’adversaire prend un autre tour immédiatement. Il n’y a pas de limite au nombre de cartes que l’adversaire peut jouer durant un tour.
+
+_D’après la version anglaise (le Livret imprime « prend un autre tour ») : après une carte Météo, l’adversaire joue une autre carte dans le même tour._
+
+L’adversaire joue toujours le premier tour d’une manche et joue toujours un tour après le joueur. Cela s’applique aussi lorsque le joueur passe, l’adversaire bénéficiant alors d’un dernier tour pour clôturer la manche.
+
+Les cartes de l’adversaire doivent toujours être jouées de la manière la plus efficace possible.
+
+</Block>
+
+<Block id="playing-a-card" title="Jouer une carte" page={7}>
+<Summary>
+
+- **Unité** : de son côté, sur la ligne de son icône, <Symbol id="melee" /> combat rapproché, <Symbol id="ranged" /> à distance ou <Symbol id="siege" /> de siège. Un <Symbol id="spy" /> Espion se pose du côté de l’adversaire.
+- <Symbol id="decoy" /> **Leurre** : sur une ligne, à la place d’une de ses
+  Unités, sauf un Héros ; on reprend cette unité en main.
+- <Symbol id="commanders-horn-card" /> **Sonnerie de la charge** : à
+  l’emplacement <Symbol id="horn-slot" /> d’une ligne, une seule par ligne.
+- <Symbol id="mardrome-card" /> **Mardrome** : sur une ligne.
+- **Cartes Météo** : dans la zone Météo <Symbol id="biting-frost" /> commune aux deux joueurs.
+- <Symbol id="scorch-card" /> **Incinération** et <Symbol id="clear-weather" />
+  **Temps dégagé** : à défausser après leur effet.
+
+Appliquer tous les effets de la carte, si possible.
+
+</Summary>
+
+Lorsqu’un joueur joue une carte, il doit l’ajouter dans la bonne zone.
+
+Les unités sont toujours jouées dans la ligne correspondant à leur icône de portée : <Symbol id="siege" /> combat de siège, <Symbol id="ranged" /> combat à distance ou <Symbol id="melee" /> combat rapproché.
+
+Certaines **Cartes Spéciales**, comme <Symbol id="decoy" /> Leurre, sont également jouées directement sur les lignes de combat, et leurs capacités se résolvent selon les explications de l’**Aide de jeu**.
+
+Tous les effets de carte doivent être appliqués si possible.
+
+</Block>
+
+<Block
+  id="free-for-all-abilities"
+  title="Chacun pour soi : clarification des capacités"
+  variant="free-for-all"
+  rulebook="game-modes"
+  page={3}
+>
+<Summary>
+
+- <Symbol id="spy" /> **Espion** : celui qui le joue choisit l’adversaire qui le
+  reçoit.
+- <Symbol id="scorch-row" /> **Incinération (rangée)** : touche tous les
+  adversaires, avec un calcul séparé pour chacun (notre lecture).
+- <Symbol id="nilfgaard" /> **Nilfgaard** : deux joueurs Nilfgaard à égalité
+  gagnent chacun 1 point pour cette égalité.
+- <Symbol id="northern-realms" /> **Royaumes du Nord** : piocher 1 carte si on
+  dépasse le score d’au moins 2 adversaires.
+- <Symbol id="scoiatael" /> **Scoia’tael** : s’ils sont 2, tirer au sort celui
+  qui choisit qui commence.
+
+</Summary>
+
+| Capacité                                             | Clarification                                                                                            |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| <Symbol id="spy" /> **Espion**                       | Le joueur choisit l’adversaire qui obtient « l’espion ».                                                 |
+| <Symbol id="scorch-row" /> **Incinération (Unité)**  | Affecte tous les adversaires individuellement.                                                           |
+| <Symbol id="nilfgaard" /> **Nilfgaard**              | Si deux joueurs utilisant Nilfgaard terminent à égalité, ils gagnent chacun un point pour cette égalité. |
+| <Symbol id="northern-realms" /> **Royaumes du Nord** | Si le score du joueur est supérieur à celui d’au moins 2 adversaires, il pioche une carte.               |
+| <Symbol id="scoiatael" /> **Scoia’tael**             | Si 2 joueurs utilisent Scoia’tael, désignez aléatoirement celui qui choisira qui commence.               |
+
+_Notre lecture (le Livret ne le précise pas) : l’Incinération (Unité) <Symbol id="scorch-row" /> se calcule séparément pour chaque adversaire._
+
+</Block>
+
+<Block
+  id="two-vs-two-abilities"
+  title="2 VS 2 : clarification des capacités"
+  variant="two-vs-two"
+  rulebook="game-modes"
+  page={4}
+>
+<Summary>
+
+- <Symbol id="medic" /> **Médecin** : peut rappeler une Unité de la défausse de
+  toute l’équipe.
+- <Symbol id="commanders-horn-card" /> <Symbol id="commanders-horn-ability" />
+  **Sonnerie de la charge** : la carte et la capacité affectent toutes les
+  Unités de l’équipe sur la ligne ; la capacité ne double toujours pas sa propre
+  unité (notre lecture).
+- <Symbol id="decoy" /> **Leurre** : peut cibler une Unité jouée par n’importe
+  quel membre de l’équipe ; elle va dans la main de celui qui joue le Leurre
+  (notre lecture).
+- <Symbol id="monsters" /> **Monstres** : la carte qui reste en jeu doit être
+  une carte Monstre ou un Espion ennemi.
+- <Symbol id="nilfgaard" /> **Nilfgaard** : aucune capacité si les deux équipes
+  l’utilisent.
+- <Symbol id="scoiatael" /> **Scoia’tael** : si les deux équipes l’utilisent,
+  lancer une pièce entre les joueurs Scoia’tael ; le gagnant choisit le premier
+  joueur.
+- <Symbol id="skellige" /> **Skellige** : les cartes ramenées en jeu doivent
+  être des cartes Skellige ou des Espions ennemis.
+- **Emhyr var Emreis La Flamme Blanche** : annule les capacités de tous les Chefs.
+
+</Summary>
+
+| Capacité                                                                                               | Clarification                                                                                                                             |
+| ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| <Symbol id="medic" /> **Médecin**                                                                      | Peut être utilisé pour rappeler une **Unité** de la pile de défausse de l’équipe entière.                                                 |
+| <Symbol id="commanders-horn-ability" /> <Symbol id="commanders-horn-card" /> **Sonnerie de la Charge** | Affecte l’entièreté des **Unités** de l’équipe sur la ligne.                                                                              |
+| <Symbol id="decoy" /> **Leurre**                                                                       | Peut cibler une **Unité** jouée par n’importe quel membre de l’équipe.                                                                    |
+| <Symbol id="monsters" /> **Capacité des Monstres**                                                     | La carte qui reste en jeu doit être une carte Monstre ou un « Espion » ennemi.                                                            |
+| <Symbol id="nilfgaard" /> **Capacité de Nilfgaard**                                                    | Si Nilfgaard est utilisé par les deux équipes, Nilfgaard n’a pas de capacité.                                                             |
+| <Symbol id="scoiatael" /> **Capacité de Scoia’tael**                                                   | Si Scoia’tael est utilisé par les deux équipes, lancez une pièce parmi les joueurs Scoia’tael pour décider qui choisit le premier joueur. |
+| <Symbol id="skellige" /> **Capacité de Skellige**                                                      | Les cartes ramenées en jeu doivent être des cartes Skellige ou des « Espions » ennemis.                                                   |
+| **Emhyr var Emreis La Flamme Blanche**                                                                 | Annule les capacités de tous les **Chefs**.                                                                                               |
+
+_Notre lecture (le Livret ne le précise pas) : la Sonnerie de la charge désigne la carte <Symbol id="commanders-horn-card" /> et la capacité <Symbol id="commanders-horn-ability" />, qui ne double toujours pas sa propre unité._
+
+_Notre lecture (le Livret ne le précise pas) : l’unité reprise avec le Leurre <Symbol id="decoy" /> va dans la main de celui qui joue le Leurre, même si son coéquipier l’a jouée._
+
+</Block>
+
+<Block
+  id="solo-card-abilities"
+  title="Gwent Solo : capacités des cartes de l’adversaire"
+  variant="solo"
+  rulebook="game-modes"
+  page={6}
+>
+<Summary>
+
+Pour les cartes de l’adversaire seulement :
+
+- <Symbol id="commanders-horn-card" /> **Sonnerie de la charge** : sur la ligne
+  la plus avantageuse ; à égalité, celle qui a le plus de cartes, puis au choix
+  du joueur (version anglaise).
+- <Symbol id="scorch-card" /> **Incinération** : ne touche que le côté du
+  joueur.
+- <Symbol id="muster" /> **Rassemblement** : chercher la première carte
+  spécifiée dans son deck, la jouer, puis mélanger le deck.
+- <Symbol id="spy" /> **Espion** : le poser du côté du joueur ; l’adversaire
+  pioche et joue aussitôt 2 cartes.
+- <Symbol id="agile" /> **Agilité** : pendant le tour de l’adversaire, peut
+  changer de ligne en action gratuite, si un effet (Météo, Sonnerie de la
+  charge…) rend l’autre plus avantageuse.
+- <Symbol id="medic" /> **Médecin** : choisir dans la défausse l’Unité, sauf un
+  Héros, qui ajoute le plus de Force, en comptant <Symbol id="tight-bond" />
+  Lien étroit, Météo et Sonnerie de la charge.
+- <Symbol id="decoy" /> **Leurre** : ne remplace aucune carte. Glisser dessous,
+  sans la regarder, la première carte du deck de l’adversaire ; elle entre en
+  jeu avec ses capacités à la fin de la manche, avant le calcul de la Force
+  (notre lecture).
+
+</Summary>
+
+Ces clarifications valent pour les cartes de l’adversaire :
+
+- <Symbol id="commanders-horn-card" /> **Sonnerie de la charge** : placez sur la
+  ligne la plus optimale. En cas d’égalité, placez sur la ligne avec le plus de
+  cartes.
+
+  _D’après la version anglaise (absent du Livret) : si l’égalité persiste, le joueur choisit la ligne._
+
+- <Symbol id="scorch-card" /> **Incinération** : s’applique seulement du côté du
+  champ de bataille du joueur.
+- <Symbol id="muster" /> **Rassemblement** : cherchez la première carte
+  spécifiée dans le deck de l’adversaire, jouez-la, puis mélangez le deck.
+- <Symbol id="spy" /> **Espion** : placez la carte dans le champ de bataille du
+  côté du joueur comme d’habitude. L’adversaire pioche et joue deux cartes
+  immédiatement.
+- <Symbol id="agile" /> **Agilité** : peut se déplacer comme une action gratuite
+  supplémentaire pendant le tour de l’adversaire si un effet de carte, tel
+  qu’une carte Météo ou un « Sonnerie de la charge », rend une autre position
+  plus optimale.
+- <Symbol id="medic" /> **Médecin** : sélectionnez dans la pile de défausse la
+  **Carte Unité** qui ajoutera le plus de **Force**. Faites attention aux « Lien
+  étroit » <Symbol id="tight-bond" />, aux cartes Météo et au Sonnerie de la
+  charge. Cette carte ne peut pas être un **Héros**.
+- <Symbol id="decoy" /> **Leurre** : le Leurre ne remplace pas une carte. Au
+  lieu de cela, sans la regarder, placez la première carte du deck de
+  l’adversaire sous le Leurre. Cette carte et ses éventuelles capacités entrent
+  en jeu lorsque la manche se termine.
+
+  _D’après un entretien avec l’auteur du mode (absent du Livret) : des cartes révélées en fin de manche peuvent porter un coup fatal._
+
+  _Notre lecture (le Livret ne le précise pas) : la carte cachée entre donc en jeu avant le calcul de la **Force**._
+
+</Block>
+
+<Block id="golden-rule" title="Règle d’or" page={6}>
+<Summary>
+
+Si le texte d’une carte contredit les règles, la carte a la priorité.
+
+</Summary>
+
+Chaque fois que le texte d’une carte contredit les règles de ce manuel, la carte a la priorité.
+
+</Block>
+
+<Block id="discarded-cards" title="Cartes défaussées" page={7}>
+<Summary>
+
+Une carte qui quitte le champ de bataille va dans la défausse <Symbol id="discard-pile" /> de son contrôleur. Pour un <Symbol id="spy" /> Espion, c’est le joueur chez qui il est posé (version anglaise).
+
+</Summary>
+
+Lorsqu’une carte quitte le champ de bataille, elle va dans la pile de défausse <Symbol id="discard-pile" /> de son contrôleur. Cela inclut les cartes <Symbol id="spy" /> Espion.
+
+</Block>
+
+<Block id="multiple-effects" title="Effets multiples" page={11}>
+<Summary>
+
+Calculer la Force d’une Unité dans cet ordre :
+
+1. carte Météo ;
+2. <Symbol id="tight-bond" /> Lien étroit ;
+3. <Symbol id="morale-boost" /> Moral regonflé ;
+4. <Symbol id="commanders-horn-card" /> Sonnerie de la charge.
+
+</Summary>
+
+Si une **Carte Unité** est affectée par plusieurs effets en même temps, calculez dans cet ordre :
+
+1. d’abord la carte Météo ;
+2. puis le <Symbol id="tight-bond" /> Lien étroit ;
+3. puis le <Symbol id="morale-boost" /> Moral regonflé ;
+4. et enfin la <Symbol id="commanders-horn-card" /> Sonnerie de la charge.
+
+</Block>
+
+<Block id="multiple-weather" title="Plusieurs cartes Météo" page={11}>
+<Summary>
+
+Plusieurs cartes Météo peuvent être actives en même temps.
+
+</Summary>
+
+Plusieurs cartes Météo peuvent être actives en même temps.
+
+</Block>
+
+<Block id="continuous-effects" title="Effets continus" page={11}>
+<Summary>
+
+Actifs tant que la carte est sur le champ de bataille :
+
+- Météo : <Symbol id="biting-frost" /> Froid Mordant, <Symbol id="impenetrable-fog" /> Brouillard impénétrable, <Symbol id="torrential-rain" /> Pluie Torrentielle, <Symbol id="skellige-storm" /> Tempête de Skellige
+- <Symbol id="tight-bond" /> Lien étroit
+- <Symbol id="morale-boost" /> Moral regonflé
+- <Symbol id="commanders-horn-card" /> Sonnerie de la charge
+- <Symbol id="mardrome-card" /> Mardrome
+
+</Summary>
+
+Ces cartes et capacités ont des effets qui restent actifs tant que la carte est sur le champ de bataille :
+
+- les cartes Météo : <Symbol id="biting-frost" /> Froid Mordant, <Symbol id="impenetrable-fog" /> Brouillard impénétrable, <Symbol id="torrential-rain" /> Pluie Torrentielle et <Symbol id="skellige-storm" /> Tempête de Skellige
+- <Symbol id="tight-bond" /> Lien étroit
+- <Symbol id="morale-boost" /> Moral regonflé
+- <Symbol id="commanders-horn-card" /> Sonnerie de la charge
+- <Symbol id="mardrome-card" /> Mardrome
+
+</Block>
+
+<Block id="round-end" title="Résolution de la manche" page={6}>
+<Summary>
+
+Quand les deux joueurs ont passé :
+
+1. Chacun additionne la <Symbol id="strength" /> Force de toutes ses cartes sur le champ de bataille.
+2. Le total le plus faible perd la manche et retire **1 gemme**. À égalité, **chacun** retire 1 gemme, sauf avec <Symbol id="nilfgaard" /> Nilfgaard.
+3. Mettre toutes les cartes du champ de bataille, Cartes Spéciales comprises, dans la défausse <Symbol id="discard-pile" /> de leur contrôleur.
+4. Le gagnant commence la manche suivante. Si la première manche finit à égalité, celui qui l’a commencée commence aussi la suivante (version anglaise).
+
+Capacités à ne pas oublier :
+
+- <Symbol id="nilfgaard" /> **Nilfgaard** : gagne la manche en cas d’égalité.
+- <Symbol id="northern-realms" /> **Royaumes du Nord** : pioche 1 carte à chaque
+  manche gagnée.
+- <Symbol id="monsters" /> **Monstres** : garde en jeu 1 de ses Unités, sauf les
+  Héros, tirée au hasard.
+- <Symbol id="summon-avenger" /> **Invocation de vengeur** : l’unité défaussée
+  est remplacée par sa carte du deck de réserve.
+- <Symbol id="skellige" /> **Skellige** : au début de la **troisième** manche,
+  remet en jeu 2 Unités de sa défausse, sauf les Héros, tirées au hasard.
+
+</Summary>
+
+Lorsque les deux joueurs ont passé, la manche est terminée. Ils additionnent la **Force** de toutes leurs cartes sur le champ de bataille.
+
+Le joueur avec la **Force** totale la plus faible perd et doit retirer un jeton gemme. En cas d’égalité, les deux joueurs doivent retirer une gemme.
+
+Toutes les cartes, y compris les **Cartes Spéciales**, sont ensuite retirées du champ de bataille et placées dans les piles de défausse <Symbol id="discard-pile" /> de leurs contrôleurs.
+
+Le gagnant commence la manche suivante.
+
+_D’après la version anglaise (absent du Livret) : si la première manche finit à égalité, le joueur qui l’a commencée commence aussi la suivante._
+
+Des capacités s’appliquent à ce moment, décrites dans leurs Fiches :
+
+- <Symbol id="monsters" /> Monstres
+- <Symbol id="nilfgaard" /> Nilfgaard
+- <Symbol id="northern-realms" /> Royaumes du Nord
+- <Symbol id="summon-avenger" /> Invocation de vengeur
+
+</Block>
+
+<Block
+  id="free-for-all-next-round"
+  title="Chacun pour soi : manche suivante"
+  variant="free-for-all"
+  rulebook="game-modes"
+  page={3}
+>
+<Summary>
+
+Remplace « le gagnant commence ». Le joueur qui a marqué le plus de points à la manche précédente commence ; s’ils sont plusieurs, tirer au sort entre eux (notre lecture).
+
+</Summary>
+
+Remplace « Le gagnant commence la manche suivante » dans « Résolution de la manche ».
+
+Dans les manches suivantes, le joueur ayant marqué le plus de points lors de la manche précédente joue en premier (voir « Chacun pour soi : points et victoire », dans « Fin & décompte »).
+
+_Notre lecture (le Livret ne le précise pas) : si plusieurs joueurs ont marqué le plus de points, on tire au sort entre eux._
+
+</Block>
+
+<Block
+  id="solo-round-end"
+  title="Gwent Solo : fin de la manche"
+  variant="solo"
+  rulebook="game-modes"
+  page={5}
+>
+<Summary>
+
+Remplace « quand les deux joueurs ont passé ». Calculer les Forces totales une fois que le joueur a passé et que l’adversaire a joué son dernier tour. Le perdant retire 1 gemme, comme d’habitude.
+
+</Summary>
+
+Remplace « Lorsque les deux joueurs ont passé » dans « Résolution de la manche ».
+
+Les totaux de **Force** sont calculés normalement une fois que le joueur a passé et que l’adversaire a pris son dernier tour.
+
+Le perdant de la manche perd un jeton gemme comme d’habitude.
+
+</Block>
+
+<Block
+  id="solo-leader-option"
+  title="Gwent Solo : option Chef"
+  variant="solo"
+  rulebook="game-modes"
+  page={6}
+>
+<Summary>
+
+En option, à la fin d’une manche, si la Force totale du joueur dépasse celle de l’adversaire :
+
+1. Dévoiler le Chef au sommet de la pile de l’adversaire <Symbol id="leader-slot" />.
+2. Appliquer son effet, de la manière la plus efficace possible (voir « Gwent Solo : Chefs de l’adversaire »).
+3. Comparer de nouveau : si le joueur dépasse toujours l’adversaire, il gagne la manche.
+
+</Summary>
+
+Lors du calcul des totaux de **Force**, à la fin d’une manche, si le joueur dépasse le score de l’adversaire, dévoilez le **Chef** au sommet de la zone de **Cartes Chefs** <Symbol id="leader-slot" /> de l’adversaire et appliquez son effet de la manière la plus efficace possible (voir « Gwent Solo : Chefs de l’adversaire »).
+
+Si la **Force** totale du joueur bat toujours celle de l’adversaire, le joueur gagne la manche.
+
+</Block>
+
+<Block
+  id="solo-leader-abilities"
+  title="Gwent Solo : Chefs de l’adversaire"
+  variant="solo"
+  rulebook="game-modes"
+  page={7}
+>
+<Summary>
+
+Remplace le texte des Cartes Chef de l’adversaire.
+
+### <Symbol id="monsters" /> Monstres
+
+- **Eredin Destructeur de Mondes** : l’adversaire pioche une carte et la joue aussitôt.
+- <Symbol id="eredin-king-of-the-wild-hunt" /> **Eredin Roi de la Chasse
+  Sauvage** : jouer aussitôt la première carte Météo du deck de l’adversaire,
+  puis mélanger le deck.
+- <Symbol id="eredin-bringer-of-death" /> **Eredin Le Mortifère** : jouer
+  aussitôt la carte de la défausse de l’adversaire qui l’avantage le plus, sauf
+  un Héros.
+
+### <Symbol id="nilfgaard" /> Nilfgaard
+
+- **Emhyr var Emreis Envahisseur du Nord** : jouer aussitôt une Carte Unité de la défausse de l’adversaire, sauf un Héros, tirée au hasard.
+- **Emhyr var Emreis Empereur du Nilfgaard** : le joueur défausse une carte de sa main, à son choix.
+- <Symbol id="emhyr-the-relentless" /> **Emhyr var Emreis L’Implacable** : dans
+  sa propre défausse, le joueur choisit la carte qui avantage le plus
+  l’adversaire et la joue aussitôt du côté de l’adversaire.
+- **Emhyr var Emreis La Flamme Blanche** : le joueur n’a plus de capacité de Chef, jusqu’à la fin de la partie (version anglaise).
+
+### <Symbol id="scoiatael" /> Scoia’tael
+
+- **Francesca Findabair La Pâquerette des vallées** : l’adversaire pioche une carte et la joue aussitôt.
+- **Francesca Findabair L’espoir des Aen Seidhe** : +1 de Force à chaque Carte Unité <Symbol id="agile" /> Agilité de l’adversaire.
+
+### <Symbol id="skellige" /> Skellige
+
+- <Symbol id="arnjolf-the-patricide" /> **Arnjolf The Patricide** : jouer la
+  Carte Unité <Symbol id="tight-bond" /> Lien étroit du deck de l’adversaire qui
+  lui donne le plus grand bonus de Force, puis mélanger le deck.
+- <Symbol id="harald-the-cripple" /> **Harald an Craite L’Estropié** : jouer
+  aussitôt une carte <Symbol id="mardrome-card" /> Mardrome du deck de
+  l’adversaire, sur la ligne où il gagne le plus de Force, puis mélanger le deck
+  (version anglaise).
+- <Symbol id="king-bran-the-unifier" /> **King Bran L’Unificateur** : sous une
+  carte Météo, les Cartes Unité de l’adversaire ne perdent que la moitié de leur
+  Force, arrondie vers le bas (version anglaise).
+
+</Summary>
+
+Ces textes sont l’effet des **Chefs** de l’adversaire en Gwent Solo, et non le texte de leurs **Cartes Chef**.
+
+### <Symbol id="monsters" /> Monstres
+
+- **Eredin Destructeur de Mondes** : l’adversaire pioche une carte et la joue immédiatement.
+- <Symbol id="eredin-king-of-the-wild-hunt" /> **Eredin Roi de la Chasse
+  Sauvage** : trouvez la première carte Météo dans le deck de l’adversaire et
+  jouez-la immédiatement. Mélangez ensuite le deck.
+- <Symbol id="eredin-bringer-of-death" /> **Eredin Le Mortifère** : trouvez la
+  carte dans la pile de défausse de l’adversaire qui lui donnerait le plus grand
+  avantage et jouez-la immédiatement. Cela ne peut pas inclure les **Cartes
+  Héros**.
+
+### <Symbol id="nilfgaard" /> Nilfgaard
+
+- **Emhyr var Emreis Envahisseur du Nord** : choisissez une **Carte Unité**, à l’exception des **Cartes Héros**, dans la pile de défausse de l’adversaire au hasard et jouez-la immédiatement.
+- **Emhyr var Emreis Empereur du Nilfgaard** : le joueur défausse une carte de son choix de sa main.
+- <Symbol id="emhyr-the-relentless" /> **Emhyr var Emreis L’Implacable** : le
+  joueur choisit la carte de sa défausse qui donne le plus grand avantage à
+  l’adversaire et la joue immédiatement du côté de l’adversaire.
+- **Emhyr var Emreis La Flamme Blanche** : le joueur n’a pas de capacité de **Chef**. _D’après la version anglaise (absent du Livret) : jusqu’à la fin de la partie._
+
+### <Symbol id="scoiatael" /> Scoia’tael
+
+- **Francesca Findabair La Pâquerette des vallées** : l’adversaire pioche une carte et la joue immédiatement.
+- **Francesca Findabair L’espoir des Aen Seidhe** : chaque **Carte Unité** ayant « Agilité » <Symbol id="agile" /> contrôlée par l’adversaire gagne un point de **Force**.
+
+### <Symbol id="skellige" /> Skellige
+
+- <Symbol id="arnjolf-the-patricide" /> **Arnjolf The Patricide** : trouvez dans
+  le deck de l’adversaire la **Carte Unité** « Lien Étroit »
+  <Symbol id="tight-bond" /> qui donne le plus grand bonus de **Force** à
+  l’adversaire. Jouez-la, puis mélangez le deck.
+- <Symbol id="harald-the-cripple" /> **Harald an Craite L’Estropié** : trouvez
+  dans le deck de l’adversaire une carte « Mardrome »
+  <Symbol id="mardrome-card" /> et jouez-la immédiatement sur la ligne qui lui
+  accorderait le plus grand gain de Puissance. _D’après la version anglaise
+  (absent du Livret) : on mélange ensuite le deck._
+- <Symbol id="king-bran-the-unifier" /> **King Bran L’Unificateur** : les
+  **Cartes Unité** de l’adversaire perdent seulement la moitié de leur **Force**
+  à cause des effets des cartes Météo. _D’après la version anglaise (absent du
+  Livret) : la moitié est arrondie vers le bas._
+
+</Block>
+
+<Block
+  id="solo-faction-abilities"
+  title="Gwent Solo : capacités des factions"
+  variant="solo"
+  rulebook="game-modes"
+  page={7}
+>
+<Summary>
+
+- <Symbol id="northern-realms" /> **Royaumes du Nord** : si l’adversaire les
+  joue et gagne une manche, il joue une deuxième carte à son premier tour de la
+  manche suivante.
+- <Symbol id="scoiatael" /> **Scoia’tael** : si le joueur les contrôle, il
+  commence la première manche et celle qui suit chacune de ses victoires.
+
+</Summary>
+
+- <Symbol id="northern-realms" /> **Royaumes du Nord** : si l’adversaire
+  remporte une manche en jouant avec les Royaumes du Nord, il joue une deuxième
+  carte lors de son premier tour de la manche suivante.
+- <Symbol id="scoiatael" /> **Scoia’tael** : si le joueur contrôle Scoia’tael,
+  il joue en premier lors de la première manche et après avoir remporté une
+  manche.
+
+</Block>

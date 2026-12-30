@@ -1,0 +1,57 @@
+- id: commanders-horn-card
+  image: commanders-horn-card.webp
+  name: Sonnerie de la charge (carte)
+  page: 10
+  summary: >-
+    Placez cette carte à l'emplacement <Symbol id="horn-slot" /> d'une ligne de
+    combat. Tant qu'elle y est, la Force de toutes les Unités de la rangée est
+    doublée, sauf celle des Héros. Une seule par rangée.
+  details: |-
+    Placez cette carte sur une ligne de combat, à l'emplacement <Symbol id="horn-slot" /> du plateau. Elle double la **Force** de toutes les **Cartes Unité** sur sa rangée.
+
+    Une seule peut être jouée par rangée.
+
+    Les **Héros** <Symbol id="hero-strength" /> ne sont pas affectés.
+
+    L'effet reste actif tant que la carte est sur le champ de bataille.
+
+    Si une **Carte Unité** est affectée par plusieurs effets en même temps, calculez d'abord la carte Météo, puis le Lien étroit <Symbol id="tight-bond" />, puis le Moral regonflé <Symbol id="morale-boost" />, et enfin la Sonnerie de la charge.
+- id: decoy
+  image: decoy.webp
+  name: Leurre
+  page: 10
+  summary: >-
+    Posez cette carte à la place d'une de vos Unités en jeu, sauf un Héros, et
+    reprenez cette unité en main. Le Leurre a 0 de Force.
+  details: |-
+    Remplace une **Carte Unité**, à l'exclusion des **Héros** <Symbol id="hero-strength" />, du côté du joueur contrôleur sur le champ de bataille. La **Carte Unité** remplacée retourne dans la main du joueur.
+
+    Le Leurre a une **Force** de 0. Il se joue directement sur les lignes de combat.
+
+    _Notre lecture (le Livret ne le précise pas) : le Leurre n'est pas une Unité, sa **Force** reste donc à 0 malgré la Météo, le Moral regonflé ou la Sonnerie de la charge._
+- id: mardrome-card
+  image: mardrome-card.webp
+  name: Mardrome (carte)
+  page: 10
+  summary: >-
+    Placez cette carte sur une ligne de combat. Tant qu'elle y est, elle
+    transforme toutes les cartes Berserker <Symbol id="berserker" /> de cette
+    ligne.
+  details: |-
+    Placez cette carte sur une ligne de combat. Elle déclenche la transformation de toutes les cartes « Berserker » <Symbol id="berserker" /> sur cette ligne.
+
+    L'effet reste actif tant que la carte est sur le champ de bataille.
+- id: scorch-card
+  image: scorch-card.webp
+  name: Incinération
+  page: 10
+  summary: >-
+    Envoyez à la défausse les Unités les plus fortes de tout le champ de
+    bataille, les vôtres comprises, sauf les Héros. Défaussez ensuite cette
+    carte.
+  details: |-
+    Envoyez dans la pile de défausse les **Cartes Unité** avec la plus haute **Force**, à l'exclusion des **Héros** <Symbol id="hero-strength" />, sur l'ensemble du champ de bataille, puis défaussez cette carte. Cela inclut les deux côtés du plateau des joueurs.
+
+    L'Incinération du Pirate du Clan Dimun suit les mêmes règles que cette **Carte Spéciale** et affecte donc l'ensemble du champ de bataille.
+
+    _D'après la version anglaise (absent du Livret) : le Pirate du Clan Dimun ne peut pas se défausser lui-même._

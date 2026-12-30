@@ -1,0 +1,63 @@
+- id: monsters
+  image: monsters.webp
+  name: Monstres
+  page: 9
+  summary: >-
+    Après chaque manche, mélangez toutes vos Cartes Unité en jeu, sauf les
+    Héros, et tirez-en une au hasard : elle reste sur le champ de bataille.
+  details: |-
+    Une **Carte Unité** reste sur le champ de bataille après chaque manche. Pour la choisir, le contrôleur mélange toutes ses **Cartes Unité** sur le champ de bataille, excluant les **Héros** <Symbol id="hero-strength" />, et en tire une au hasard.
+
+    La faction des Monstres repose largement sur la capacité Rassemblement <Symbol id="muster" />, qui permet d'invoquer rapidement des hordes de monstres sur le champ de bataille.
+- id: nilfgaard
+  image: nilfgaard.webp
+  name: Nilfgaard
+  page: 9
+  summary: >-
+    Vous gagnez la manche en cas d'égalité.
+  details: |-
+    Le joueur gagne la manche en cas d'égalité.
+
+    La faction de Nilfgaard possède de nombreuses cartes Espion <Symbol id="spy" /> et Médecin <Symbol id="medic" />, qui utilisent des tactiques sournoises pour obtenir un avantage en cartes sur l'adversaire.
+
+    _Notre lecture (le Livret ne le précise pas) : si les deux joueurs ont cette faction, une égalité leur fait retirer une gemme à chacun._
+- id: northern-realms
+  image: northern-realms.webp
+  name: Royaumes du Nord
+  page: 9
+  summary: >-
+    Chaque fois que vous gagnez une manche, piochez une carte de votre deck.
+  details: |-
+    Lorsqu'une manche est gagnée, le joueur pioche une carte de son deck.
+
+    La faction des Royaumes du Nord possède de nombreuses unités avec Lien étroit <Symbol id="tight-bond" />, leur permettant de se renforcer mutuellement sur le champ de bataille.
+- id: scoiatael
+  image: scoiatael.webp
+  name: Scoia'tael
+  page: 9
+  summary: >-
+    Au début de la partie, vous décidez qui commence.
+  details: |-
+    Le joueur décide qui commence la partie.
+
+    La faction des Scoia'tael possède de nombreuses cartes Agilité <Symbol id="agile" />, offrant une grande flexibilité entre la ligne de combat rapproché <Symbol id="melee" /> et celle à distance <Symbol id="ranged" /> sur le champ de bataille.
+
+    _Notre lecture (le Livret ne le précise pas) : si les deux joueurs ont cette faction, on lance la pièce._
+- id: skellige
+  image: skellige.webp
+  name: Skellige
+  page: 9
+  summary: >-
+    Au début de la troisième manche, mélangez votre pile de défausse, prenez-y
+    au hasard deux Cartes Unité, sauf les Héros, et mettez-les sur le champ de
+    bataille.
+  details: |-
+    Au début de la troisième manche, deux **Cartes Unité** aléatoires, à l'exclusion des **Héros** <Symbol id="hero-strength" />, sont prises de la pile de défausse <Symbol id="discard-pile" /> du joueur contrôleur et mises sur le champ de bataille. Pour les choisir, mélangez la pile de défausse et sélectionnez deux cartes au hasard.
+
+    La faction de Skellige possède des Berserkers <Symbol id="berserker" />, qui canalisent leur monstre intérieur pour se transformer en cartes plus puissantes.
+
+    _Corrigé : le Livret imprime « troisième tour ». La version anglaise dit « third round », la troisième manche._
+
+    _D'après la version anglaise (absent du Livret) : on applique les capacités de ces deux unités._
+
+    _Notre lecture (le Livret ne le précise pas) : si une autre carte sort, on en tire une nouvelle._

@@ -1,0 +1,85 @@
+- id: biting-frost
+  image: biting-frost.webp
+  name: Froid Mordant
+  page: 11
+  summary: >-
+    Posez cette carte dans la zone Météo. Tant qu'elle y est, toutes les Unités
+    de combat rapproché <Symbol id="melee" /> passent à 1 de Force, sauf les
+    Héros.
+  details: |-
+    Placez cette carte face visible dans la zone Météo du plateau. Elle réduit la **Force** de toutes les **Unités** de combat rapproché <Symbol id="melee" /> à 1.
+
+    Les **Héros** <Symbol id="hero-strength" /> ne sont pas affectés.
+
+    L'effet reste actif tant que la carte est sur le champ de bataille. Plusieurs cartes Météo peuvent être actives en même temps.
+
+    Si une **Carte Unité** est affectée par plusieurs effets en même temps, calculez d'abord la carte Météo.
+
+    Le même flocon marque la zone Météo du plateau, où se placent toutes les cartes Météo. Il n'y en a qu'une pour les deux joueurs.
+
+    _D'après la version anglaise (absent du Livret) : l'effet touche les deux camps, et une Unité de **Force** 0 passe à 1._
+- id: impenetrable-fog
+  image: impenetrable-fog.webp
+  name: Brouillard impénétrable
+  page: 11
+  summary: >-
+    Posez cette carte dans la zone Météo. Tant qu'elle y est, toutes les Unités
+    de combat à distance <Symbol id="ranged" /> passent à 1 de Force, sauf les
+    Héros.
+  details: |-
+    Placez cette carte face visible dans la zone Météo du plateau. Elle réduit la **Force** de toutes les **Unités** de combat à distance <Symbol id="ranged" /> à 1.
+
+    Les **Héros** <Symbol id="hero-strength" /> ne sont pas affectés.
+
+    L'effet reste actif tant que la carte est sur le champ de bataille. Plusieurs cartes Météo peuvent être actives en même temps.
+
+    Si une **Carte Unité** est affectée par plusieurs effets en même temps, calculez d'abord la carte Météo.
+
+    _D'après la version anglaise (absent du Livret) : l'effet touche les deux camps, et une Unité de **Force** 0 passe à 1._
+- id: torrential-rain
+  image: torrential-rain.webp
+  name: Pluie Torrentielle
+  page: 11
+  summary: >-
+    Posez cette carte dans la zone Météo. Tant qu'elle y est, toutes les Unités
+    de combat de siège <Symbol id="siege" /> passent à 1 de Force, sauf les
+    Héros.
+  details: |-
+    Placez cette carte face visible dans la zone Météo du plateau. Elle réduit la **Force** de toutes les **Unités** de combat de siège <Symbol id="siege" /> à 1.
+
+    Les **Héros** <Symbol id="hero-strength" /> ne sont pas affectés.
+
+    L'effet reste actif tant que la carte est sur le champ de bataille. Plusieurs cartes Météo peuvent être actives en même temps.
+
+    Si une **Carte Unité** est affectée par plusieurs effets en même temps, calculez d'abord la carte Météo.
+
+    _D'après la version anglaise (absent du Livret) : l'effet touche les deux camps, et une Unité de **Force** 0 passe à 1._
+- id: skellige-storm
+  image: skellige-storm.webp
+  name: Tempête de Skellige
+  page: 11
+  summary: >-
+    Posez cette carte dans la zone Météo. Tant qu'elle y est, toutes les Unités
+    de combat à distance <Symbol id="ranged" /> et de combat de siège <Symbol
+    id="siege" /> passent à 1 de Force, sauf les Héros.
+  details: |-
+    Placez cette carte face visible dans la zone Météo du plateau. Elle réduit la **Force** de toutes les **Unités** de combat à distance <Symbol id="ranged" /> et de combat de siège <Symbol id="siege" /> à 1.
+
+    Les **Héros** <Symbol id="hero-strength" /> ne sont pas affectés.
+
+    L'effet reste actif tant que la carte est sur le champ de bataille. Plusieurs cartes Météo peuvent être actives en même temps.
+
+    Si une **Carte Unité** est affectée par plusieurs effets en même temps, calculez d'abord la carte Météo.
+
+    _D'après la version anglaise (absent du Livret) : l'effet touche les deux camps, et une Unité de **Force** 0 passe à 1._
+- id: clear-weather
+  image: clear-weather.webp
+  name: Temps Dégagé
+  page: 11
+  summary: >-
+    Défaussez toutes les cartes Météo en jeu : leurs effets sont annulés.
+    Défaussez ensuite cette carte.
+  details: |-
+    Défaussez cette carte après l'avoir jouée.
+
+    Défaussez toutes les cartes Météo présentes sur le champ de bataille. Leurs effets sont annulés.

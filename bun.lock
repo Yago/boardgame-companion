@@ -16,6 +16,7 @@
       "version": "0.0.1",
       "dependencies": {
         "@games/7-wonders-duel": "workspace:*",
+        "@games/gwent": "workspace:*",
         "@mdx-js/react": "^3.1.1",
         "@tanstack/react-router": "^1.171.0",
         "@workspace/game-kit": "workspace:*",
@@ -54,6 +55,26 @@
     },
     "games/7-wonders-duel": {
       "name": "@games/7-wonders-duel",
+      "version": "0.0.0",
+      "dependencies": {
+        "@workspace/game-kit": "workspace:*",
+        "@workspace/ui": "workspace:*",
+        "cn": "^0.5.2",
+      },
+      "devDependencies": {
+        "@types/mdx": "^2.0.14",
+        "@types/node": "^24",
+        "@types/react": "^19.3.4",
+        "typescript": "~6.0.2",
+        "vitest": "^5.1.2",
+      },
+      "peerDependencies": {
+        "@mdx-js/react": "^3.1.1",
+        "react": "^19.3.1",
+      },
+    },
+    "games/gwent": {
+      "name": "@games/gwent",
       "version": "0.0.0",
       "dependencies": {
         "@workspace/game-kit": "workspace:*",
@@ -416,6 +437,8 @@
     "@fontsource-variable/figtree": ["@fontsource-variable/figtree@5.3.1", "", {}, "sha512-TIXA8zIYPrUg5Vk3dNvKxRcQdUxx8rXs4UWPg6/YCb1C5WhxQjsVc9KUMRAtyjiD1+Q7MZi13/34AbGTJWkiLw=="],
 
     "@games/7-wonders-duel": ["@games/7-wonders-duel@workspace:games/7-wonders-duel"],
+
+    "@games/gwent": ["@games/gwent@workspace:games/gwent"],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 
