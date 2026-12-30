@@ -29,7 +29,9 @@ Variant, take the videos whose title names it, and ask the user about a doubtful
 one.
 
 - **No video in the scope**: go to step 6 and write that line.
-- **A video with chapters and its line in `COVERAGE.md`** is done.
+- **A video with chapters and its line in `COVERAGE.md`** is done, unless the user
+  asks for finer chapters: add them from the transcript (step 3) and complete
+  its line.
 - **A video with chapters but no line**: keep its chapters, check their links
   (steps 2 and 4), then write its line. Its source is YouTube when the times are
   those of the YouTube chapters; otherwise ask the user, never guess it.
@@ -79,6 +81,8 @@ Done when you have the output of both commands, or know that one has none.
 Take the first source that exists:
 
 1. **YouTube chapters**, when the first command printed a list. Keep them all.
+   When one covers several Blocks, propose finer chapters from the transcript in
+   your report, each with its time and Block: they are added if the user agrees.
 2. **Transcript**, when it printed `NA` and the second command wrote a file. Read
    it whole. A chapter starts where the video changes subject; bring the
    subjects close to the Blocks, without forcing one chapter per Block. A
@@ -111,9 +115,12 @@ chapters too. Mentioning a subject is not explaining it.
 - A Block links back to the first chapter that cites it: cite each Block once
   per video, in the chapter that explains it best. A first mention inside
   another chapter doesn't count.
+- A wide chapter over several Blocks: link the one it starts with, when the
+  passage explains it.
 - **The video contradicts the Rulebook**: link the Block when the rest of the
   passage explains it well, leave it out when the error is its main point. The
-  Block keeps the rule of the Rulebook. Write the error in step 6.
+  Block keeps the rule of the Rulebook. Write the error in step 6. The same goes
+  for a video faithful to a mistake of the Rulebook that the app corrects.
 - **Without a transcript**, a link can only come from the title. Keep it when the
   title leaves no doubt, and list it in your report as « déduit du titre, non
   vérifié ».
@@ -139,7 +146,7 @@ section before `## Validations` if needed), one line per video of the scope, wit
 chapters:
 
 ```markdown
-- `<youtubeId>` (<périmètre>) : chapitres <YouTube | déduits de la transcription | saisis par l'utilisateur>, le AAAA-MM-JJ.
+- `<youtubeId>` (<périmètre>) : chapitres <YouTube | déduits de la transcription | saisis par l'utilisateur | YouTube, plus N déduits de la transcription (<temps>)>, le AAAA-MM-JJ.
   - Erreur à <m:ss> : <ce que dit la vidéo> ; Livret, p. N : <la règle>.
 ```
 
@@ -148,6 +155,9 @@ Or, when the scope has no video:
 ```markdown
 - Aucune Vidéo de règles (<périmètre>), le AAAA-MM-JJ.
 ```
+
+A time the user approved may move by a few seconds to the first word of its
+subject: say it in your report.
 
 `bun run build` from the repo root is green. `bun run test` is green too, once
 the first video of the Game has a chapter.
