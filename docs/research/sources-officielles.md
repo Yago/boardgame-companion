@@ -94,6 +94,13 @@ Les deux PDF sont directement téléchargeables, sans compte. L'URL passe par un
 
 Pour comparaison, la VO anglaise est consultable en HTML (source non officielle) sur https://rulespal.com/gwent/rulebook.
 
+> Complété le 2026-12-30 (issue #18) :
+>
+> - **Édition confirmée** par l'utilisateur : la boîte Gigamic de 2025, avec ses deux livrets.
+> - **2e édition anglaise** (2026, un seul livret de 28 pages, sans couche texte) : https://cdn.shopify.com/s/files/1/0595/2611/9514/files/Gwent-rulebook-2nd-edition.pdf?v=1778680348. Elle règle plusieurs points flous de la 1re et donne un exemple chiffré du calcul de Force (p. 14 et 15).
+> - **FAQ officielle** : sur BoardGameGeek, qui refuse les requêtes automatiques. Elle n'a pas été lue.
+> - Les autres sources et les questions tranchées sont dans `games/gwent/rulebooks/README.md`.
+
 ### Vidéos FR
 
 Il n'existe **pas de Ludochrono Gwent** à la date du 2026-12-14 (aucun résultat sur YouTube). Voici les alternatives :

@@ -77,3 +77,11 @@ La Synthèse, la Référence et les chapitres sont validés par le contrôle str
 > - Quand le Livret ne tranche pas, la lecture que l'utilisateur accepte est datée sous `## Validations` dans `games/<slug>/COVERAGE.md`, et marquée « notre lecture » dans le contenu. Ce qui vient de la FAQ de l'éditeur est marqué à part.
 > - Une ligne `**Manque** (#<issue>)` est reportée par l'utilisateur : elle ne bloque aucune phase. Les Complots d'Agora attendent ainsi des photos (#73).
 > - Le choix des Outils note aussi ceux qui ont été vérifiés et laissés tels quels.
+
+> Révisé le 2026-12-30 (issue #18), après l'ajout de Gwent, premier essai du mode « Jeu entier » :
+>
+> - Une question se compare à toutes les sources officielles (FAQ, version originale, édition plus récente, articles de l'éditeur) avant d'être présentée. La marque du contenu dit laquelle a répondu.
+> - Le premier point d'arrêt porte aussi sur les Variantes, datées dans `games/<slug>/rulebooks/README.md`.
+> - Un Bloc de Variante qui remplace une règle de base commence par « Remplace … ».
+> - Les cas des Outils couvrent aussi la saisie et l'état de la Partie, pour éviter un arrêt de plus.
+> - Lancées par `add-game`, les phases lui laissent le build et les tests de la racine.

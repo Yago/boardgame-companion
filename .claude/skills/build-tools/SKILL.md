@@ -37,9 +37,17 @@ exceptions, a track to keep. Proposing none is a valid result.
 
 For each Tool, prepare its test cases:
 
-- **from the Rulebook**: every worked example with numbers, with its page;
+- **from the Rulebook**: every worked example with numbers, with its page, and
+  those of the other official sources in the README (a later edition, the
+  original version), look at their page images when they have no text layer;
 - **constructed**: for each rule, exception or limit no example covers, a case
-  whose expected result you work out by hand from the rule.
+  whose expected result you work out by hand from the rule;
+- **input and state**, when the result shows it: an empty field next to a typed
+  0, a round or a line half entered, a Variant or a number of Players changed
+  during the Partie, Variants that exclude each other.
+
+Give each case the full name its test will have, readable alone: « construit :
+34 à 28, puis 30 à 12 », never « le même, avec… ».
 
 `page` is the page index in the PDF, not the printed number.
 
@@ -49,7 +57,10 @@ Tool, and those it leaves right, with the reason. Tests already in the repo
 aren't up for validation, unless the scope changes their result.
 
 Read the readings the user accepted, under `## Validations` in `COVERAGE.md`: a
-case may rest on one, and names it.
+case may rest on one, and names it. A case that needs a new reading follows
+"Ambiguities" and "Readings" in `.claude/skills/add-game/SKILL.md`: compare it
+with every source first, and once accepted, write it in the entry or Block that
+holds the rule too.
 
 Done when every rule a Tool applies has at least one case.
 
@@ -117,7 +128,10 @@ run `bun install`.
 - The calculations are pure functions in `tools/*.ts`, without React. They take
   the state of the Tool, and the active Expansions or Variants when the result
   depends on them.
-- Write the recorded cases as tests first, and see them red.
+- Write the recorded cases as tests first, and see each one red: against a stub
+  that returns a wrong value, since a missing import runs no test.
+- When the rule is silent on a case met while coding, don't choose: the screen
+  says what isn't settled, and the report asks the question.
 - The tests are in `test/*.test.ts`. Every exported calculation has at least one.
 - A test is named « Livret, p. N : … » or « construit : … », as in
   `games/7-wonders-duel/test/cost.test.ts`. For another Rulebook than the base
@@ -141,6 +155,8 @@ come from step 3.
   the component. `useSession()` gives the active Expansions and Variants, and
   the Players, whose names every Tool shares.
 - What the Tool doesn't cover is said on screen.
+- The model's `CountField` reads an empty field as 0. Where a 0 is a real entry,
+  keep empty apart (`null`).
 - The smoke test looks for a number field (`spinbutton`), empty or 0 at the
   start, in the first Tool without `requires`. If that Tool has no use for one,
   tell the user.
@@ -167,13 +183,16 @@ In the `tools` of `game.ts`:
 
 With the dev server (`CLAUDE.md`), open the Tool at 320, 390 and 1280 px wide and
 enter one case of the Rulebook, or a constructed one: the page shows the expected
-result and never scrolls sideways. For an Expansion or a Variant, look at it
+result and never scrolls sideways. A Tool loads on demand: in a script, wait for
+one of its fields. For an Expansion or a Variant, look at it
 turned on and off.
 
 ### 6. Constructed cases added later
 
 A constructed case the user hasn't seen is not validated, even when its test is
-green. Write it down as soon as you add it, under `## Validations`:
+green. Only cases where a rule or a visible result is at stake count: a test of
+pure mechanics (parsing, adding a line) needs no validation. Write each one down
+as soon as you add it, under `## Validations`:
 
 ```markdown
 - Cas construits à valider :

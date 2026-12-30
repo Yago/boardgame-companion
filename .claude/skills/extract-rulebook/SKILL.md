@@ -70,6 +70,9 @@ mkdir -p "$WORK/pages"
 pdftoppm -r 150 -png "$PDF" "$WORK/pages/p"
 ```
 
+For a scan, `pdfimages -list` gives the real resolution: a higher `-r` adds no
+detail, so enlarge the crop instead (`-resize 300%`).
+
 For a dense passage, render its page at 300 dpi and crop
 (`<width>x<height>+<x>+<y>`, in pixels):
 
@@ -96,8 +99,13 @@ then always by that name; an Expansion reuses the names of the base Game.
   number of cards) is a rule: write it in the `[Illustration : …]`.
 - **Rulebook in another language**: transcribe it in its language. The content
   phases translate.
+- **An original version or another edition** helps you read a blurred word; it
+  never replaces what is printed. Note what differs in a table of the README.
+- **A second Rulebook**: reuse the glossary's names, and check whether it
+  confirms or contradicts the mistakes noted for the first.
+- **What you can't read** is `[illisible]`, with your best guess in the report.
 
-Save after each page: a re-run starts at the first missing `<!-- page N -->`.
+Save after each few pages: a re-run starts at the first missing `<!-- page N -->`.
 
 ### 5. Proofread
 
@@ -107,7 +115,8 @@ against what is drawn. Compare card pages item by item, against enlarged crops.
 
 Compare the elements with the list of components too: list in your report those
 the Rulebook doesn't name, or doesn't show, with the photos that would settle
-them.
+them. Write that list at the top of `COVERAGE.md` too, and the ambiguities and
+mistakes in the README: a report isn't in the repo.
 
 For a scan, tell the user in your report that a human proofreading of the `.md`
 is indispensable, and list the passages you were least sure of.
@@ -134,6 +143,9 @@ Rulebook its table in `COVERAGE.md`, one row per PDF page. The model is
   if none of the common ones fits;
 - `**Manque** : Fiches \`<category>\`` for the effects of named elements;
 - both, when the page has both;
+- the id of the Variant or Expansion, in each row that concerns one. A precision
+  that only matters in a Variant goes to a Block of the Variant, not to a base
+  entry;
 - `Exclue : <raison>` for a page without rules, or that repeats another.
 
 The pages at the end of a Rulebook are the ones that get lost, since no common

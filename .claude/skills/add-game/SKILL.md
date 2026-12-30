@@ -72,7 +72,8 @@ Done when each of the six phases is finished, or left unfinished by the user.
 
 ### 4. Check and report
 
-Run `bash factory/checks.sh` from the repo root. The build is green.
+Run `bash factory/checks.sh` from the repo root. The build is green. Playwright
+and the build both write `apps/web/dist`: never run them at the same time.
 The only red the tests may show is the one `source-game` names for a video
 without chapters, when the user left `chapter-video` unfinished.
 
@@ -107,8 +108,12 @@ Every phase follows these rules, dispatched from here or launched alone.
 - **Re-run**: read what exists and add only what is missing. Text covered by a
   dated validation is settled: propose a change to the user before making it.
 - **Ambiguities**: when the Rulebook is ambiguous, contradicts itself or has a
-  mistake, look in the publisher's FAQ, then report the page, the quoted
-  passage, the possible readings and the one you recommend. The user decides;
+  mistake, look in every source of the README's « Aides pour les ambiguïtés »
+  (FAQ, original version, later edition, the publisher's articles), then report
+  the page, the quoted passage, the possible readings and the one you recommend.
+  Give each reading its source, its page and its words, reread at the source
+  before you present it: a reading presented as ours while an edition settles
+  it misleads the user. Present what a source contradicts too. The user decides;
   until then the content says what is printed. "Readings" below says how to
   record and mark the answer.
 - **Human stops**: launched alone, ask in the session and wait for an explicit
@@ -124,7 +129,12 @@ Every phase follows these rules, dispatched from here or launched alone.
   it is on in the Partie window. Look at it alone, then with each other
   Expansion of the Game.
 - **Checks**: those the phase names, plus `bun run lint` and
-  `bun run typecheck` from the repo root.
+  `bun run typecheck` from the repo root. `bun run lint` doesn't cover
+  `games/*`. Dispatched, leave `bun run build` and `bun run test` from the root
+  to `add-game`, even when the phase lists them, unless your brief asks for
+  them; say so in your report.
+- **A `<Symbol>` in a validated text** can be added later, when its entry comes,
+  as long as no word changes.
 - **Report**: what you produced, what is left, the ambiguities, the checks you
   ran and each red with its cause.
 
@@ -133,10 +143,17 @@ Every phase follows these rules, dispatched from here or launched alone.
 What the Rulebook doesn't say is marked where it is written, so that a player
 can tell it from the printed rule:
 
-| Source              | In `summary` and `<Summary>` | In `details` and the Full rules                                           |
-| ------------------- | ---------------------------- | ------------------------------------------------------------------------- |
-| The publisher's FAQ | « (FAQ de l'éditeur) »       | _FAQ de l'éditeur (absent du Livret) : …_                                 |
-| The user's decision | « (notre lecture) »          | _Notre lecture (ni le Livret ni la FAQ de l'éditeur ne le précisent) : …_ |
+| Source                            | In `summary` and `<Summary>` | In `details` and the Full rules                                           |
+| --------------------------------- | ---------------------------- | ------------------------------------------------------------------------- |
+| The publisher's FAQ               | « (FAQ de l'éditeur) »       | _FAQ de l'éditeur (absent du Livret) : …_                                 |
+| The original version, a later one | « (version anglaise) »       | _D'après la version anglaise (absent du Livret) : …_                      |
+| Another source of the publisher   | « (notre lecture) »          | _D'après <la source> (absent du Livret) : …_                              |
+| The user's decision               | « (notre lecture) »          | _Notre lecture (ni le Livret ni la FAQ de l'éditeur ne le précisent) : …_ |
+| A mistake of the Rulebook         | the corrected rule, unmarked | _Corrigé : le Livret imprime « … »._                                      |
+| A card in another language        | unmarked                     | _Traduit de la carte anglaise « X » (carte française non vue)._           |
+
+Without a FAQ, or with one that couldn't be read, the decision's mark is « Notre
+lecture (le Livret ne le précise pas) : … ».
 
 Record the user's decisions in `games/<slug>/COVERAGE.md`, under
 `## Validations` (create the section if needed), undecided points included:
@@ -147,7 +164,10 @@ Record the user's decisions in `games/<slug>/COVERAGE.md`, under
   - B. <question> (p. N) : non tranché, le contenu garde le texte imprimé.
 ```
 
-- A reading goes in the one entry or Block that holds the rule.
+- A reading goes in the one entry or Block that holds the rule. When the
+  Rulebook repeats that rule in several entries, such as four cards of one
+  family, it goes in each.
+- A rule the Rulebook prints elsewhere is no reading: it needs no mark.
 - When that entry isn't written yet, say so here and on its « Manque » row: the
   phase that writes it applies the reading.
 - Adding an accepted reading to validated Full rules needs no second

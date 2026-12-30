@@ -22,7 +22,8 @@ validation dated in `COVERAGE.md`, never from an unvalidated text.
 
 ### 1. Write the Section
 
-Follow the Rulebook's order. `games/7-wonders-duel/rules/turn.mdx` is an example
+Follow the Rulebook's order. When another order reads better, such as cards before
+the end of a round, propose it at the human stop. `games/7-wonders-duel/rules/turn.mdx` is an example
 of the form.
 
 - **Everything is there**: each rule, precision and example of the assigned
@@ -38,6 +39,10 @@ of the form.
   example that carries a rule gets its `<Figure>` in the same batch, made with
   "Visuals" in `.claude/skills/write-reference/SKILL.md`. Mood illustrations
   stay out.
+- **What a diagram says** goes in the text too, not only in the `alt`.
+- **A rule on two pages**: `page` is the first, `COVERAGE.md` has the other.
+- **A Block's id** differs from every entry's: `game-kit check` doesn't compare
+  them.
 - **The card list** is one Block with tables, written once all the entries
   exist, since its effects are `<Symbol>`s.
 - **A Section of the Game's own** is declared in `game.ts` with its first Block.
@@ -57,7 +62,7 @@ with a reason in `COVERAGE.md`.
 ### 3. Look at it in the app
 
 With the dev server (`CLAUDE.md`), open the Section with `?level=full` at 320,
-390 and 1280 px wide. At 1280 px a Block's column is still only 512 px. The page
+390 and 1280 px wide, in both themes, and with each Variant of the Section on. At 1280 px a Block's column is still only 512 px. The page
 never scrolls sideways, a table's last column can be reached, and each visual is
 legible.
 
@@ -76,7 +81,7 @@ Reached when every Section of the scope has been through steps 1 to 4.
 
 **Present**: the Sections to read, with their URL in `?level=full` (and the
 Expansion or Variant to turn on in the Partie window); the Rulebook pages each
-one covers; where the text departs from the printed words; the ambiguities, each
+one covers; the base Blocks each Variant contradicts; where the text departs from the printed words; the ambiguities, each
 with a letter, its page, its passage and your reading; the base entries and
 visuals the addition makes false; the expected red.
 
@@ -91,7 +96,8 @@ needed):
 ```
 
 Then record the answers on the ambiguities, and write them in the content, as
-"Readings" says in `.claude/skills/add-game/SKILL.md`.
+"Readings" says in `.claude/skills/add-game/SKILL.md`. Check each source again
+while you do: tell the user when one says something else than what they approved.
 
 ## Part 2: the Summary
 
@@ -115,7 +121,13 @@ to: a number a player needs may come from there.
 - Shortening must not change the rule. Reread each Summary alone, as someone who
   has forgotten the game: would they play it as the Full rules say? "Every
   turn", "once" and "if" are the words whose loss changes a rule.
-- The Full rules stay as validated, accepted readings aside.
+- A reading keeps its short mark, and a Variant's Block its « Remplace … ».
+- The Full rules stay as validated, accepted readings aside. To prove it, compare
+  the files without their `<Summary>` before and after.
+- The last batch reads all the Summaries in a row, as a player would.
+
+A batch that leaves other Blocks without a Summary keeps the check and the build
+red for those, and only for those.
 
 ### 7. Check
 
@@ -136,6 +148,12 @@ levels.
   right after the base Block they change. The text of the base Block stays as it
   is. When several Expansions change the same base Block, their Blocks follow
   the order of `expansions` in `game.ts`.
+- A Block that replaces a base rule starts with « Remplace » and the exact title
+  of the base Block, and its Section when it is another. List in part 1 every
+  base Block the addition contradicts: nothing else warns the player, since
+  `hiddenWith` hides a `<Figure>`, not a Block.
+- It comes after the last base Block it changes. Blocks of several Variants
+  follow the order of `variants`. Small Variants can share one batch.
 - A Block has one `expansion`. A rule for two Expansions together goes in a
   Block of the one whose Rulebook states it, and its title and first sentence
   name the other.
