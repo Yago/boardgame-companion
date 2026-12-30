@@ -1,0 +1,177 @@
+- id: eredin-king-of-the-wild-hunt
+  image: monsters.webp
+  name: Eredin Roi de la Chasse Sauvage
+  summary: >-
+    Une fois par partie, prenez une carte Météo de votre deck et jouez-la
+    immédiatement.
+  details: |-
+    Chef des Monstres. Capacité **Active** : vous l'utilisez une seule fois par partie.
+
+    Prenez une carte Météo de votre deck et jouez-la immédiatement.
+- id: eredin-bringer-of-death
+  image: monsters.webp
+  name: Eredin Le Mortifère
+  page: 11
+  summary: >-
+    Restaurez une Carte Unité ou une Carte Spéciale de votre choix depuis votre
+    pile de défausse <Symbol id="discard-pile" />.
+  details: |-
+    Chef des Monstres.
+
+    Restaurez une **Carte Unité** ou une **Carte Spéciale** au choix du joueur depuis sa pile de défausse <Symbol id="discard-pile" />.
+
+    _Texte de la FAQ du Livret (carte non vue) : elle ne dit pas si la capacité est **Active** ou **Passive**, ni si la carte restaurée est jouée ou reprise en main._
+- id: eredin-breacc-glas
+  image: monsters.webp
+  name: Eredin Bréacc Glas Le Traître
+  summary: >-
+    En permanence, la Force de toutes les cartes Espion <Symbol id="spy" /> est
+    doublée, chez les deux joueurs, sauf celle des Héros.
+  details: |-
+    Chef des Monstres. Capacité **Passive** <Symbol id="passive" /> : elle est toujours en vigueur.
+
+    _Traduit de la carte anglaise « Eredin Bréacc Glas, The Treacherous » (carte française non vue) : double la **Force** de toutes les cartes Espion <Symbol id="spy" /> (pour les deux joueurs)._
+
+    Les **Héros** <Symbol id="hero-strength" /> ne sont pas affectés : aucune **Carte Chef** n'agit sur eux.
+
+    _Nom français à vérifier : il vient du jeu vidéo The Witcher 3._
+- id: emhyr-the-relentless
+  image: nilfgaard.webp
+  name: Emhyr var Emreis L'Implacable
+  page: 11
+  summary: >-
+    Une fois par partie, prenez une Carte Unité ou une Carte Spéciale de votre
+    choix, sauf un Héros, dans la pile de défausse <Symbol id="discard-pile" />
+    de votre adversaire.
+  details: |-
+    Chef de Nilfgaard. Capacité **Active** : vous l'utilisez une seule fois par partie.
+
+    Prenez une carte de la défausse <Symbol id="discard-pile" /> de votre adversaire. Cette carte ne peut pas être un **Héros** <Symbol id="hero-strength" />.
+
+    La FAQ du Livret précise : une **Carte Unité** ou une **Carte Spéciale**, au choix du joueur.
+
+    _Ni la carte ni le Livret ne disent de jouer la carte prise._
+- id: foltest-king-of-temeria
+  image: northern-realms.webp
+  name: Foltest Roi de Temeria
+  summary: >-
+    Une fois par partie, prenez une carte Brouillard impénétrable
+    <Symbol id="impenetrable-fog" /> de votre deck et jouez-la immédiatement.
+  details: |-
+    Chef des Royaumes du Nord. Capacité **Active** : vous l'utilisez une seule fois par partie.
+
+    _Traduit de la carte anglaise « Foltest, King of Temeria » (carte française non vue) : prenez une carte Brouillard impénétrable <Symbol id="impenetrable-fog" /> de votre deck et jouez-la immédiatement._
+
+    _Nom français à vérifier : il vient du jeu vidéo The Witcher 3._
+- id: foltest-lord-commander-of-the-north
+  image: northern-realms.webp
+  name: Foltest Protecteur du Nord
+  summary: >-
+    Une fois par partie, annulez tous les effets Météo en jeu.
+  details: |-
+    Chef des Royaumes du Nord. Capacité **Active** : vous l'utilisez une seule fois par partie.
+
+    _Traduit de la carte anglaise « Foltest, Lord Commander of the North » (carte française non vue) : annulez tous les effets Météo en jeu._
+
+    _Nom français à vérifier : il vient du jeu vidéo The Witcher 3._
+- id: foltest-son-of-medell
+  image: northern-realms.webp
+  name: Foltest Fils de Medell
+  summary: >-
+    Une fois par partie, si les Unités de combat à distance
+    <Symbol id="ranged" /> de votre adversaire totalisent 10 de Force ou plus,
+    envoyez les plus fortes d'entre elles à la défausse, sauf les Héros.
+  details: |-
+    Chef des Royaumes du Nord. Capacité **Active** : vous l'utilisez une seule fois par partie.
+
+    _Traduit de la carte anglaise « Foltest, Son of Medell » (carte française non vue) : si la **Force** combinée de toutes les **Unités** de combat à distance <Symbol id="ranged" /> de votre adversaire est de 10 ou plus, envoyez à la défausse sa ou ses **Unités** de combat à distance les plus fortes._
+
+    Les **Héros** <Symbol id="hero-strength" /> ne sont pas affectés : aucune **Carte Chef** n'agit sur eux.
+
+    _Nom français à vérifier : il vient du jeu vidéo The Witcher 3._
+- id: foltest-the-siegemaster
+  image: northern-realms.webp
+  name: Foltest Maître du siège
+  summary: >-
+    Une fois par partie, doublez la Force de toutes vos Unités de combat de
+    siège <Symbol id="siege" />, sauf celle des Héros. Sans effet si une
+    Sonnerie de la charge est présente sur cette ligne.
+  details: |-
+    Chef des Royaumes du Nord. Capacité **Active** : vous l'utilisez une seule fois par partie.
+
+    Doublez la **Force** de toutes vos **Unités** de combat de siège <Symbol id="siege" />, à moins qu'une Sonnerie de la charge soit présente sur cette ligne.
+
+    Les **Héros** <Symbol id="hero-strength" /> ne sont pas affectés : aucune **Carte Chef** n'agit sur eux.
+- id: foltest-the-steel-forged
+  image: northern-realms.webp
+  name: Foltest Le Brave
+  summary: >-
+    Une fois par partie, si les Unités de combat de siège <Symbol id="siege" />
+    de votre adversaire totalisent 10 de Force ou plus, envoyez les plus fortes
+    d'entre elles à la défausse, sauf les Héros.
+  details: |-
+    Chef des Royaumes du Nord. Capacité **Active** : vous l'utilisez une seule fois par partie.
+
+    _Traduit de la carte anglaise « Foltest, The Steel-Forged » (carte française non vue) : si la **Force** combinée de toutes les **Unités** de combat de siège <Symbol id="siege" /> de votre adversaire est de 10 ou plus, envoyez à la défausse sa ou ses **Unités** de combat de siège les plus fortes._
+
+    Les **Héros** <Symbol id="hero-strength" /> ne sont pas affectés : aucune **Carte Chef** n'agit sur eux.
+
+    _Nom français à vérifier : il vient du jeu vidéo The Witcher 3._
+- id: arnjolf-the-patricide
+  image: skellige.webp
+  name: Arnjolf The Patricide
+  summary: >-
+    Une fois par partie, choisissez une de vos Unités en jeu avec Lien étroit
+    <Symbol id="tight-bond" />. Prenez un exemplaire de cette unité dans votre
+    deck et jouez-le immédiatement.
+  details: |-
+    Chef de Skellige. Capacité **Active** : vous l'utilisez une seule fois par partie.
+
+    _Traduit de la carte anglaise « Arnjolf, The Patricide » (carte française non vue) : choisissez une **Unité** avec Lien étroit <Symbol id="tight-bond" /> que vous avez en jeu. Prenez un exemplaire de cette **Unité** dans votre deck et jouez-le immédiatement._
+
+    Le Livret des modes de jeu garde aussi ce nom en anglais.
+- id: crach-wild-boar-of-the-sea
+  image: skellige.webp
+  name: Crach an Craite Wild Boar of the Sea
+  summary: >-
+    Une fois par partie, chaque joueur remélange dans son deck toutes les cartes
+    de sa pile de défausse <Symbol id="discard-pile" />.
+  details: |-
+    Chef de Skellige. Capacité **Active** : vous l'utilisez une seule fois par partie.
+
+    _Traduit de la carte anglaise « Crach an Craite, Wild Boar of the Sea » (carte française non vue) : remélange toutes les cartes de la pile de défausse <Symbol id="discard-pile" /> de chaque joueur dans son deck._
+
+    _Nom français non trouvé : c'est celui de la carte anglaise._
+- id: eist-king-of-cintra
+  image: skellige.webp
+  name: Eist Tuirseach King of Cintra
+  summary: >-
+    Une fois par partie, prenez une carte Tempête de Skellige
+    <Symbol id="skellige-storm" /> de votre deck et jouez-la immédiatement.
+  details: |-
+    Chef de Skellige. Capacité **Active** : vous l'utilisez une seule fois par partie.
+
+    _Traduit de la carte anglaise « Eist Tuirseach, King of Cintra » (carte française non vue) : prenez une carte Tempête de Skellige <Symbol id="skellige-storm" /> de votre deck et jouez-la immédiatement._
+
+    _Nom français non trouvé : c'est celui de la carte anglaise._
+- id: harald-the-cripple
+  image: skellige.webp
+  name: Harald an Craite L'Estropié
+  summary: >-
+    Une fois par partie, prenez une carte Mardrome <Symbol id="mardrome-card" />
+    de votre deck et jouez-la immédiatement.
+  details: |-
+    Chef de Skellige. Capacité **Active** : vous l'utilisez une seule fois par partie.
+
+    _Traduit de la carte anglaise « Harald an Craite, The Cripple » (carte française non vue) : prenez une carte Mardrome <Symbol id="mardrome-card" /> de votre deck et jouez-la immédiatement._
+- id: king-bran-the-unifier
+  image: skellige.webp
+  name: King Bran L'Unificateur
+  page: 4
+  summary: >-
+    En permanence, vos Unités ne perdent que la moitié de leur Force à cause de
+    la Météo, arrondie vers le bas.
+  details: |-
+    Chef de Skellige. Capacité **Passive** <Symbol id="passive" /> : elle est toujours en vigueur.
+
+    _Traduit de la carte anglaise « King Bran, The Unifier » (carte française non vue) : les **Unités** alliées ne perdent que la moitié de leur **Force** par mauvais temps (arrondi vers le bas)._

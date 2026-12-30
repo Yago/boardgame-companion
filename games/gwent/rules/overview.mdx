@@ -1,0 +1,210 @@
+import gemTokens from "../assets/gem-tokens.webp"
+import heroMarks from "../assets/hero-marks.webp"
+import leaderCard from "../assets/leader-card.webp"
+import leaderFactionSymbols from "../assets/leader-faction-symbols.webp"
+import specialCards from "../assets/special-cards.webp"
+import unitCard from "../assets/unit-card.webp"
+
+<Block id="introduction" title="Que diriez-vous d’une partie de Gwent ?" page={2}>
+<Summary>
+
+Un duel de cartes entre deux armées, tiré du mini-jeu de _The Witcher 3: Wild Hunt_.
+
+</Summary>
+
+GWENT est un jeu de cartes en duel qui oppose deux armées sur le champ de bataille. Il est apparu pour la première fois comme mini-jeu dans _The Witcher 3: Wild Hunt_ et est maintenant présenté dans ce coffret spécial pour célébrer son 10e anniversaire.
+
+Que le meilleur tacticien l’emporte !
+
+</Block>
+
+<Block id="game-flow" title="Rythme du jeu" page={3}>
+<Summary>
+
+À tour de rôle, chacun pose une carte. Passer, c’est s’arrêter pour toute la manche ; quand les deux joueurs ont passé, elle est finie. On compte alors la <Symbol id="strength" /> Force totale des Cartes Unité et des Héros de son côté.
+
+</Summary>
+
+Chaque joueur pose une carte sur le champ de bataille à tour de rôle, jusqu’à ce que les deux joueurs décident de passer. Ceci met fin à la manche.
+
+À la fin de chaque manche, les joueurs calculent la **Force** totale de toutes les **Cartes Unité** et **Héros** de leur côté du champ de bataille.
+
+</Block>
+
+<Block id="winning" title="Gagner" page={3}>
+<Summary>
+
+- La <Symbol id="strength" /> Force totale la plus élevée remporte la manche ; le perdant retire 1 gemme.
+- À égalité, chacun retire 1 gemme, sauf avec <Symbol id="nilfgaard" /> Nilfgaard, qui gagne les égalités.
+- On commence avec 2 gemmes. Quand on n’en a plus, on perd la partie.
+
+</Summary>
+
+Le joueur ayant la **Force** totale la plus élevée remporte la manche. Le joueur perdant retire ensuite un jeton gemme.
+
+Lorsqu’un joueur n’a plus de jetons gemmes, il perd la partie et l’autre joueur est déclaré vainqueur.
+
+</Block>
+
+<Block id="leader-cards" title="Cartes Chef" page={4}>
+<Summary>
+
+On choisit son Chef avant le combat et on le pose face visible dans sa zone <Symbol id="leader-slot" />. Sa capacité est écrite sur la carte :
+
+- <Symbol id="passive" /> **Passive** : toujours en vigueur ;
+- **Active** (sans ce symbole) : une seule fois par partie, à la place de jouer une carte.
+
+</Summary>
+
+Cette carte est choisie avant le combat et placée face visible dans la zone de la **Carte Chef** <Symbol id="leader-slot" />.
+
+Elle confère à son joueur une capacité spéciale, qui peut être soit **Passive** <Symbol id="passive" />, soit **Active** :
+
+- les capacités **Actives** ne peuvent être utilisées qu’une seule fois par partie ;
+- les capacités **Passives** sont toujours en vigueur.
+
+Chaque **Carte Chef** contient une description de la capacité de ce Chef.
+
+<Figure
+  src={leaderCard}
+  alt="Une Carte Chef, en anglais : le symbole de sa faction, Skellige, entouré de pointes dans le coin supérieur gauche ; en bas, le nom du Chef, puis sa capacité, précédée ici du symbole Passive."
+/>
+
+Les joueurs peuvent identifier les **Cartes Chef** grâce au symbole de faction situé dans le coin supérieur gauche :
+
+<Figure
+  src={leaderFactionSymbols}
+  alt="Les symboles de faction des Cartes Chef, entourés de pointes : Monstres sur fond rouge, Scoia’tael sur fond vert, Royaumes du Nord sur fond bleu, Nilfgaard sur fond noir, Skellige sur fond violet."
+/>
+
+</Block>
+
+<Block id="unit-cards" title="Cartes Unité" page={4}>
+<Summary>
+
+La <Symbol id="strength" /> Force compte dans le total du côté où la carte est posée. L’icône juste en dessous donne sa ligne : <Symbol id="melee" /> combat rapproché, <Symbol id="ranged" /> combat à distance, <Symbol id="siege" /> combat de siège, ou <Symbol id="melee-or-ranged" /> rapproché ou à distance, au choix.
+
+<Figure
+  src={unitCard}
+  alt="Une Carte Unité, en anglais, légendée de haut en bas : valeur de Force dans le coin supérieur gauche, position, capacités, faction sur un ruban de couleur, puis nom et description en bas de la carte."
+/>
+
+</Summary>
+
+<Figure
+  src={unitCard}
+  alt="Une Carte Unité, en anglais, légendée de haut en bas : valeur de Force dans le coin supérieur gauche, position, capacités, faction sur un ruban de couleur, puis nom et description en bas de la carte."
+/>
+
+De haut en bas, sur cette carte :
+
+- Valeur de Force : 6, dans son rond <Symbol id="strength" />
+- Position : <Symbol id="melee-or-ranged" /> combat rapproché ou à distance
+- Capacités : <Symbol id="agile" /> Agilité et <Symbol id="morale-boost" /> Moral regonflé
+- Faction : <Symbol id="scoiatael" /> Scoia’tael
+- Nom et description
+
+Lorsqu’elle est placée sur le champ de bataille, la valeur de **Force** indiquée dans le coin supérieur gauche des cartes est ajoutée au total de son joueur.
+
+Chaque **Carte Unité** possède une position sur le champ de bataille, représentée par l’icône située sous l’icône de **Force**. Cette icône correspond aux icônes de lignes pour indiquer où l’unité peut être placée sur le champ de bataille (voir « Disposition du plateau », dans la mise en place).
+
+</Block>
+
+<Block id="heroes" title="Héros" page={4}>
+<Summary>
+
+Des Cartes Unité marquées « Héros » au-dessus de leur nom, à la Force entourée de pointes <Symbol id="hero-strength" />. Leur Force compte dans le total, mais **aucune** capacité ne les affecte : ni Carte Spéciale, ni Carte Unité, ni Carte Chef.
+
+</Summary>
+
+Certaines **Cartes Unité** sont des **Héros** : elles ont le mot « **Héros** » au-dessus de leur nom et une icône de **Force** <Symbol id="hero-strength" /> entourée de pointes, remplie de la couleur de leur faction.
+
+<Figure
+  src={heroMarks}
+  alt="Les deux marques d’un Héros : sa Force, ici 10, en blanc sur le vert de sa faction et entourée de pointes ; dessous, un bandeau doré où est écrit « Héro »."
+/>
+
+Les **Héros** sont les seules cartes qui **ne sont** affectées par **aucune** capacité spéciale, que ce soit une **Carte Spéciale**, une **Carte Unité** ou une **Carte Chef**.
+
+</Block>
+
+<Block id="unit-card-abilities" title="Capacités des Cartes Unité" page={4}>
+<Summary>
+
+La capacité s’active dès que la carte est posée sur sa ligne. Les effets sont sur les Cartes d’Aide et dans les Fiches :
+
+- <Symbol id="agile" /> Agilité
+- <Symbol id="berserker" /> Berserker
+- <Symbol id="scorch-row" /> Incinération (rangée)
+- <Symbol id="spy" /> Espion
+- <Symbol id="summon-avenger" /> Invocation de vengeur
+- <Symbol id="tight-bond" /> Lien étroit
+- <Symbol id="mardrome-ability" /> Mardrome
+- <Symbol id="medic" /> Médecin
+- <Symbol id="morale-boost" /> Moral regonflé
+- <Symbol id="muster" /> Rassemblement
+- <Symbol id="commanders-horn-ability" /> Sonnerie de la charge
+
+</Summary>
+
+Certaines **Cartes Unité** possèdent des capacités spéciales, décrites sur les **Cartes d’Aide**.
+
+Les capacités des **Cartes Unité** sont activées dès que la carte est placée sur la ligne appropriée.
+
+</Block>
+
+<Block id="special-cards" title="Cartes Spéciales" page={5}>
+<Summary>
+
+Pas de Force propre, mais un effet, montré par l’icône en haut à gauche et activé dès que la carte est posée au bon endroit :
+
+- <Symbol id="scorch-card" /> Incinération
+- <Symbol id="decoy" /> Leurre
+- <Symbol id="mardrome-card" /> Mardrome
+- <Symbol id="commanders-horn-card" /> Sonnerie de la charge
+- Cartes Météo : <Symbol id="biting-frost" /> Froid Mordant, <Symbol id="impenetrable-fog" /> Brouillard impénétrable, <Symbol id="torrential-rain" /> Pluie Torrentielle, <Symbol id="skellige-storm" /> Tempête de Skellige, <Symbol id="clear-weather" /> Temps dégagé
+
+</Summary>
+
+Les **Cartes Spéciales** (comme les Cartes Météo, <Symbol id="decoy" /> Leurre, <Symbol id="scorch-card" /> Incinération, etc.) n’ont pas de valeur de **Force** propre, mais possèdent des capacités qui peuvent, par exemple, modifier la **Force** des **Unités** déjà présentes sur le champ de bataille.
+
+Les capacités des **Cartes Spéciales** sont représentées par l’icône dans le coin supérieur gauche et décrites sur les **Cartes d’Aide**. Elles sont activées dès que la carte est placée à l’endroit approprié.
+
+<Figure
+  src={specialCards}
+  alt="Trois Cartes Spéciales de la faction Monstres, en anglais : Leurre, Tempête de Skellige et Incinération. L’icône de leur capacité est dans le coin supérieur gauche. Sous celle de la Tempête de Skellige, les icônes des lignes touchées : combat à distance et combat de siège."
+/>
+
+</Block>
+
+<Block id="gem-tokens" title="Jetons gemmes" page={5}>
+<Summary>
+
+Ils comptent les manches perdues : 2 par joueur, posés dans leur zone au début de la partie. Le perdant d’une manche en retire 1 ; sans gemme, on perd la partie.
+
+</Summary>
+
+Les jetons gemmes sont utilisés pour suivre le nombre de manches perdues. Placez-les dans la zone des jetons gemmes au début de la partie.
+
+Après chaque manche, le joueur perdant retire une gemme. Lorsqu’un joueur n’a plus de gemmes, il perd la partie.
+
+<Figure src={gemTokens} alt="Deux jetons gemmes rouges, à facettes." />
+
+</Block>
+
+<Block id="components" title="Matériel" page={12}>
+<Summary>
+
+436 Cartes Faction, 10 Aides de jeu, 4 jetons gemmes, 1 jeton pièce de monnaie, 1 tableau de suivi des scores et ses 4 jetons, 1 plateau en papier et 2 livres de règles.
+
+</Summary>
+
+- 436 Cartes Faction
+- 10 Aides de jeu
+- 4 Jetons gemmes
+- 1 Jeton pièce de monnaie
+- 1 Tableau de suivi des scores et 4 Jetons de score
+- 1 Plateau de jeu en papier
+- 2 Livres de règles
+
+</Block>

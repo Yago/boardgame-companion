@@ -1,0 +1,110 @@
+import scoreTrack from "../assets/score-track.webp"
+
+<Block id="score-track" title="Tenir le score" page={7}>
+<Summary>
+
+Chacun marque sa Force totale sur son échelle avec 2 jetons, côté symbole visible : un en haut pour les dizaines, un en bas pour les unités. Ici, 34.
+
+<Figure
+  src={scoreTrack}
+  alt="L’échelle de score d’un joueur : les dizaines, de 10 à 90, en haut, et les unités, de 1 à 9, en bas. Un jeton de score, côté symbole, est posé sous le 30 et un autre sous le 4."
+/>
+
+À 100, retourner les jetons côté **100** et marquer dizaines et unités comme d’habitude.
+
+</Summary>
+
+Utilisez l’échelle de score et les quatre jetons de score pour suivre la **Force** totale des joueurs. Chaque joueur a sa propre échelle de score divisée par des numéros.
+
+Placez un jeton de score, côté symbole vers le haut, dans l’espace supérieur pour indiquer les dizaines de son score, et dans l’espace inférieur pour indiquer les unités.
+
+_Exemple : le joueur ici a un score de 34._
+
+<Figure
+  src={scoreTrack}
+  alt="L’échelle de score d’un joueur : les dizaines, de 10 à 90, en haut, et les unités, de 1 à 9, en bas. Un jeton de score, côté symbole, est posé sous le 30 et un autre sous le 4."
+/>
+
+Lorsque le score atteint 100, retournez les jetons pour que le côté 100 soit visible, et marquez la partie des dizaines et des unités du score comme d’habitude.
+
+</Block>
+
+<Block id="game-end" title="Fin de partie" page={7}>
+<Summary>
+
+La partie finit dès qu’un joueur n’a plus de gemme : celui à qui il en reste gagne.
+
+Si les deux joueurs perdent leur dernière gemme **en même temps**, la partie finit sur une égalité.
+
+</Summary>
+
+La partie se termine lorsqu’un joueur n’a plus de jetons gemmes. Le joueur ayant des jetons gemmes restants gagne la partie.
+
+Si les deux joueurs perdent leur dernier jeton en même temps, la partie se termine par une égalité.
+
+</Block>
+
+<Block
+  id="tournament-match"
+  title="Tournois : gagner le tournoi"
+  variant="tournament"
+  rulebook="game-modes"
+  page={2}
+>
+<Summary>
+
+Il faut gagner **2 parties sur 3**. Avant la deuxième et la troisième :
+
+1. Le vainqueur de la partie précédente choisit un nouveau deck.
+2. Le perdant garde ensuite le sien ou en choisit un autre.
+
+Un deck qui a déjà gagné une partie ne peut pas resservir.
+
+</Summary>
+
+Les joueurs doivent remporter deux parties sur trois pour gagner le tournoi.
+
+Pour la deuxième et la troisième partie, le vainqueur de la partie précédente doit choisir un nouveau deck à utiliser. Le perdant de la partie précédente peut alors décider de conserver son deck ou d’en choisir un autre. Un deck ayant déjà remporté une partie ne peut pas être réutilisé.
+
+</Block>
+
+<Block
+  id="free-for-all-scoring"
+  title="Chacun pour soi : points et victoire"
+  variant="free-for-all"
+  rulebook="game-modes"
+  page={3}
+>
+<Summary>
+
+Remplace les gemmes, la façon de gagner et la fin de partie. À la fin de chaque manche, on marque **1 point par adversaire** dont on dépasse la <Symbol id="strength" /> Force totale. Une égalité ne rapporte rien, sauf avec <Symbol id="nilfgaard" /> Nilfgaard.
+
+Pour gagner, il faut autant de points que de joueurs, plus 1 :
+
+- 3 joueurs : **4** points
+- 4 joueurs : **5** points
+- 5 joueurs : **6** points
+
+Égalité pour la première place à la dernière manche : partie nulle (version anglaise).
+
+</Summary>
+
+Remplace « Gagner » et « Jetons gemmes » (Aperçu), « Fin de partie », et la perte de gemmes dans « Résolution de la manche » (Tour de jeu).
+
+La victoire est déterminée par l’accumulation de points à la fin de chaque manche. Un joueur gagne un point pour chaque adversaire qu’il surpasse en score.
+
+_Exemple : s’il y a trois adversaires et que le joueur a une **Force** totale supérieure à deux d’entre eux, il marque deux points._
+
+Les égalités ne comptent pas comme des victoires, sauf si le joueur contrôle <Symbol id="nilfgaard" /> Nilfgaard, conformément à la capacité de cette faction.
+
+Le nombre total de points requis pour gagner en mode « Chacun pour soi » correspond au nombre de joueurs, augmenté d’un :
+
+| Joueurs   | Points à gagner |
+| --------- | --------------- |
+| 3 joueurs | 4 points        |
+| 4 joueurs | 5 points        |
+| 5 joueurs | 6 points        |
+
+_D’après la version anglaise (absent du Livret) : en cas d’égalité pour la première place à la dernière manche, la partie est nulle._
+
+</Block>

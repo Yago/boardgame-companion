@@ -1,0 +1,135 @@
+- id: melee
+  image: melee.webp
+  name: Combat rapproché
+  page: 3
+  summary: >-
+    Une unité qui porte cette icône se joue sur votre ligne de combat
+    rapproché, la plus proche du milieu du plateau.
+  details: |-
+    Position d'une **Carte Unité**, représentée par l'icône située sous sa **Force**. La même icône marque la ligne de combat rapproché du plateau : de chaque côté, c'est la plus proche du milieu.
+
+    Les unités sont toujours jouées dans la ligne correspondant à leur icône.
+- id: ranged
+  image: ranged.webp
+  name: Combat à distance
+  page: 3
+  summary: >-
+    Une unité qui porte cette icône se joue sur votre ligne de combat à
+    distance, celle du milieu parmi vos trois lignes.
+  details: |-
+    Position d'une **Carte Unité**, représentée par l'icône située sous sa **Force**. La même icône marque la ligne de combat à distance du plateau : de chaque côté, c'est la deuxième en partant du milieu, entre le combat rapproché et le combat de siège.
+
+    Les unités sont toujours jouées dans la ligne correspondant à leur icône.
+- id: siege
+  image: siege.webp
+  name: Combat de siège
+  page: 3
+  summary: >-
+    Une unité qui porte cette icône se joue sur votre ligne de combat de siège,
+    la plus éloignée du milieu du plateau.
+  details: |-
+    Position d'une **Carte Unité**, représentée par l'icône située sous sa **Force**. La même icône marque la ligne de combat de siège du plateau : de chaque côté, c'est la plus éloignée du milieu.
+
+    Les unités sont toujours jouées dans la ligne correspondant à leur icône.
+- id: melee-or-ranged
+  image: melee-or-ranged.webp
+  name: Combat rapproché ou à distance
+  page: 4
+  summary: >-
+    Cette unité se joue, au choix, sur votre ligne de combat rapproché <Symbol
+    id="melee" /> ou sur votre ligne de combat à distance <Symbol id="ranged"
+    />.
+  details: |-
+    Position d'une **Carte Unité**, représentée par l'icône située sous sa **Force**. L'épée du combat rapproché <Symbol id="melee" /> et l'arc du combat à distance <Symbol id="ranged" /> y sont réunis : l'unité peut être placée sur l'une ou l'autre de ces lignes.
+
+    Le Livret montre cette icône sur une carte qui a la capacité Agilité <Symbol id="agile" />.
+- id: strength
+  image: strength.webp
+  name: Force
+  page: 4
+  summary: >-
+    Le nombre indiqué s'ajoute à votre total tant que l'unité est de votre côté
+    du champ de bataille. À la fin de la manche, le total le plus élevé
+    l'emporte.
+  details: |-
+    La valeur de **Force** est indiquée dans le coin supérieur gauche d'une **Carte Unité**. Lorsque la carte est placée sur le champ de bataille, cette valeur est ajoutée au total de son joueur.
+
+    À la fin de chaque manche, les joueurs calculent la **Force** totale de toutes les **Cartes Unité** et **Héros** de leur côté du champ de bataille. Le joueur ayant la **Force** totale la plus élevée remporte la manche.
+
+    Des capacités peuvent modifier la **Force** des unités présentes sur le champ de bataille, sauf celle des **Héros** <Symbol id="hero-strength" />. Les **Cartes Spéciales** n'ont pas de valeur de **Force** propre.
+- id: hero-strength
+  image: hero-strength.webp
+  name: Force de Héros
+  page: 4
+  summary: >-
+    Une Force entourée de pointes signale un **Héros**. Elle compte dans votre
+    total, et aucune capacité spéciale n'affecte la carte.
+  details: |-
+    Certaines **Cartes Unité** sont des **Héros**. Elles ont le mot « Héros » au-dessus de leur nom et une icône de **Force** entourée de pointes, remplie de la couleur de leur faction.
+
+    Les **Héros** sont les seules cartes qui **ne sont** affectées par **aucune** capacité spéciale, que ce soit celle d'une **Carte Spéciale**, d'une **Carte Unité** ou d'une **Carte Chef**.
+
+    Leur **Force** compte dans le total de leur joueur, comme celle des autres unités.
+- id: passive
+  image: passive.webp
+  name: Passive
+  page: 4
+  summary: >-
+    La capacité de ce Chef est toujours en vigueur. Sans ce symbole, elle est
+    Active : vous l'utilisez une seule fois par partie, à la place de jouer une
+    carte.
+  details: |-
+    La capacité spéciale d'une **Carte Chef** est soit **Passive**, avec ce symbole, soit **Active** :
+
+    - une capacité **Passive** est toujours en vigueur ;
+    - une capacité **Active** ne peut être utilisée qu'une seule fois par partie. L'utiliser est l'une des trois options d'un tour, avec jouer une carte et passer.
+
+    Chaque **Carte Chef** contient une description de la capacité de ce Chef.
+- id: white-star
+  image: white-star.webp
+  name: Étoile blanche
+  page: 8
+  summary: >-
+    Cette carte fait partie du deck préconstruit de sa faction. Pour débuter,
+    réunissez toutes les cartes à étoile blanche d'une seule faction.
+  details: |-
+    Chaque faction dispose d'un deck préconstruit pour commencer, indiqué par une étoile blanche dans le coin inférieur gauche de chaque carte. Les joueurs peuvent collecter chaque carte à étoile blanche d'une seule faction pour former ce deck.
+
+    Les cartes Skellige avec une étoile **noire** doivent être utilisées dans le deck de réserve du deck préconstruit.
+- id: discard-pile
+  image: discard-pile.webp
+  name: Pile de défausse
+  page: 3
+  summary: >-
+    L'emplacement de votre défausse. Toute carte qui quitte le champ de bataille
+    va dans la pile du joueur qui la contrôle, y compris un Espion.
+  details: |-
+    Ce crâne marque, sur le plateau, l'emplacement de la pile de défausse de chaque joueur.
+
+    Lorsqu'une carte quitte le champ de bataille, elle va dans la pile de défausse de son contrôleur. Cela inclut les cartes Espion <Symbol id="spy" />.
+
+    À la fin de la manche, toutes les cartes, y compris les **Cartes Spéciales**, sont retirées du champ de bataille et placées dans les piles de défausse de leurs contrôleurs.
+
+    Sur une carte, le même crâne représente l'Incinération <Symbol id="scorch-card" />.
+- id: leader-slot
+  image: leader-slot.webp
+  name: Emplacement de la Carte Chef
+  page: 3
+  summary: >-
+    Avant le combat, posez ici votre Carte Chef, face visible. Elle vous donne
+    une capacité spéciale.
+  details: |-
+    Cette couronne marque, sur le plateau, la zone de la **Carte Chef** de chaque joueur.
+
+    La **Carte Chef** est choisie avant le combat et placée face visible dans cette zone. Elle confère à son joueur une capacité spéciale, soit **Passive** <Symbol id="passive" />, soit **Active**.
+- id: horn-slot
+  image: horn-slot.webp
+  name: Emplacement de la Sonnerie de la charge
+  page: 3
+  summary: >-
+    La place d'une carte Sonnerie de la charge, au bout de chaque ligne de
+    combat. Une seule peut être jouée par ligne.
+  details: |-
+    Cette trompette marque, sur le plateau, l'emplacement de la Sonnerie de la charge. Il y en a un au bout de chacune des trois lignes de combat de chaque joueur.
+
+    Une seule **Carte Spéciale** Sonnerie de la charge <Symbol id="commanders-horn-card" /> peut être jouée par rangée.

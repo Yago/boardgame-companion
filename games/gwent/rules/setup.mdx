@@ -1,0 +1,437 @@
+import boardLayout from "../assets/board-layout.webp"
+
+<Block id="deck-building" title="Faction et deck" page={2}>
+<Summary>
+
+Chacun choisit une faction, dont la capacité passive est dans la Fiche : <Symbol id="monsters" /> Monstres, <Symbol id="nilfgaard" /> Nilfgaard, <Symbol id="northern-realms" /> Royaumes du Nord, <Symbol id="scoiatael" /> Scoia’tael ou <Symbol id="skellige" /> Skellige.
+
+On construit ensuite son deck, avec les seules cartes de la couleur de sa faction :
+
+- **1** Carte Chef
+- **22** Cartes Unité au minimum
+- **10** Cartes Spéciales au maximum
+
+</Summary>
+
+Chaque joueur choisit une faction et construit un deck. Toutes les cartes du deck doivent afficher la couleur de la faction choisie.
+
+Chaque faction encourage un style de jeu spécifique et possède une capacité passive. Cette capacité est décrite sur la **Carte d’Aide** de la faction, qui porte le nom et le symbole de la faction en haut et inclut des descriptions des capacités des **Cartes Unité** et **Spéciale**. Cette capacité est aussi dans la Fiche de chaque faction :
+
+- <Symbol id="monsters" /> Monstres
+- <Symbol id="nilfgaard" /> Nilfgaard
+- <Symbol id="northern-realms" /> Royaumes du Nord
+- <Symbol id="scoiatael" /> Scoia’tael
+- <Symbol id="skellige" /> Skellige
+
+Un deck doit être composé des éléments suivants :
+
+- **1 seule Carte Chef**
+- **Minimum 22 Cartes Unité**
+- **Maximum 10 Cartes Spéciales**
+
+_Corrigé : le Livret imprime « Maximum 22 Cartes Unités ». Les modes Avancé et Tournois et la version anglaise disent « minimum »._
+
+> **Astuce utile**
+>
+> Les joueurs peuvent inclure plus de **Cartes Unité** dans leur deck que le minimum recommandé. N’oubliez pas qu’augmenter le nombre total de cartes réduit les chances de trouver les meilleures.
+
+</Block>
+
+<Block
+  id="advanced-deck"
+  title="Avancé : composition du deck"
+  variant="advanced"
+  rulebook="game-modes"
+  page={2}
+>
+<Summary>
+
+Remplace les limites de « Faction et deck » :
+
+- **1** Carte Chef
+- **22** Cartes Unité au minimum
+- **5** Cartes Spéciales au maximum
+- **2** <Symbol id="spy" /> Espions au maximum
+- **2** <Symbol id="medic" /> Médecins au maximum
+- **130** de <Symbol id="strength" /> Force au maximum, toutes unités réunies
+
+Les Héros comptent dans les 22 cartes et dans les 130 de Force (notre lecture). Le deck de réserve ne compte ni dans les 130 de Force (version anglaise), ni dans les 22 cartes (notre lecture).
+
+</Summary>
+
+Remplace les limites de « Faction et deck ».
+
+Dans cette version du jeu, il y a plus de contraintes pour la composition du deck. Cela offre une confrontation plus équilibrée entre les différents decks et joueurs.
+
+Un deck doit être composé de :
+
+- **1 carte Chef seulement**
+- **22 cartes Unité Minimum**
+- **5 cartes Spéciales Maximum**
+- **2 cartes** <Symbol id="spy" /> **Espion Maximum**
+- **2 cartes** <Symbol id="medic" /> **Médecin Maximum**
+
+La **Force** combinée de toutes les unités d’un deck ne peut pas dépasser **130**.
+
+_D’après la version anglaise (absent du Livret) : les cartes du deck de réserve ne comptent pas dans ce total de **Force**._
+
+_Notre lecture (le Livret ne le précise pas) : les **Héros** comptent dans les 22 cartes Unité et dans les 130 de **Force** ; le deck de réserve ne compte pas non plus dans les 22 cartes._
+
+</Block>
+
+<Block
+  id="tournament-decks"
+  title="Tournois : trois decks"
+  variant="tournament"
+  rulebook="game-modes"
+  page={2}
+>
+<Summary>
+
+Remplace les limites de « Faction et deck ». Chacun construit **3 decks**, de 3 factions différentes, sans mettre le même Héros dans plusieurs decks. Dans chaque deck :
+
+- **1** Carte Chef
+- **22** Cartes Unité au minimum
+- **5** Cartes Spéciales au maximum
+- **2** <Symbol id="spy" /> Espions au maximum
+- **2** <Symbol id="medic" /> Médecins au maximum
+- **130** de <Symbol id="strength" /> Force au maximum, toutes unités réunies
+
+Les Héros comptent dans les 22 cartes et dans les 130 de Force, mais pas le deck de réserve (notre lecture).
+
+Avant la première partie, lancer une pièce pour savoir qui choisit son premier deck en premier.
+
+</Summary>
+
+Remplace les limites de « Faction et deck ».
+
+En mode Tournoi, chaque joueur devra montrer sa maîtrise du jeu en jouant plusieurs decks pour atteindre la victoire. Chaque joueur construit trois decks distincts appartenant à trois factions différentes. Le même **Héros** ne peut pas exister dans plusieurs decks.
+
+Un deck doit être composé de :
+
+- **1 carte Chef seulement**
+- **22 cartes Unité Minimum**
+- **5 cartes Spéciales Maximum**
+- **2 cartes** <Symbol id="spy" /> **Espion Maximum**
+- **2 cartes** <Symbol id="medic" /> **Médecin Maximum**
+
+La **Force** combinée de toutes les unités d’un deck ne peut pas dépasser **130**.
+
+_Corrigé : le Livret imprime « 1 carte Leader seulement »._
+
+_Notre lecture (le Livret ne le précise pas) : comme en Avancé, les **Héros** comptent dans les 22 cartes Unité et dans les 130 de **Force**, mais pas le deck de réserve._
+
+Avant la première partie, lancez une pièce pour décider qui choisira son premier deck en premier.
+
+</Block>
+
+<Block
+  id="two-vs-two-teams"
+  title="2 VS 2 : équipes"
+  variant="two-vs-two"
+  rulebook="game-modes"
+  page={4}
+>
+<Summary>
+
+Deux équipes de 2, avec les règles standard sauf ce que disent les Blocs « 2 VS 2 ». Entre coéquipiers :
+
+- deux factions différentes ;
+- on peut regarder la main de l’autre.
+
+</Summary>
+
+Deux joueurs s’associent pour affronter une autre équipe dans ce mode de jeu. Toutes les règles standard s’appliquent, avec des différences.
+
+Au sein de la même équipe :
+
+- **Les joueurs ne peuvent pas utiliser la même faction.**
+- **Les joueurs peuvent regarder la main de l’autre.**
+
+</Block>
+
+<Block
+  id="solo-decks"
+  title="Gwent Solo : factions et decks"
+  variant="solo"
+  rulebook="game-modes"
+  page={5}
+>
+<Summary>
+
+Remplace la construction du deck, sauf avec l’option construction de deck.
+
+1. Choisir une faction pour soi et une pour l’adversaire, différentes (version anglaise).
+2. Réunir toutes les cartes de chaque faction en un seul deck. Les decks de réserve restent à part.
+3. Mélanger le deck de l’adversaire et le poser du côté opposé du plateau.
+4. Retirer de son propre deck toutes les cartes Météo, sauf <Symbol id="clear-weather" /> Temps dégagé, puis le mélanger et le poser dans sa zone.
+
+</Summary>
+
+Remplace la construction du deck de « Faction et deck », sauf avec l’option construction de deck.
+
+Le joueur choisit une faction pour lui-même et une pour son adversaire. En mode Gwent Solo, toutes les cartes de la faction sont combinées pour former un seul deck (bien que les decks de réserve restent séparés).
+
+_D’après la version anglaise (absent du Livret) : les deux factions sont différentes._
+
+1. Mélangez et placez le deck de la faction ennemie du côté opposé du plateau.
+2. Le joueur retire ensuite toutes les cartes Météo de son deck, à l’exception de « Temps dégagé » <Symbol id="clear-weather" />, puis le mélange et le place dans la zone de deck.
+
+</Block>
+
+<Block
+  id="solo-deck-building"
+  title="Gwent Solo : option construction de deck"
+  variant="solo"
+  rulebook="game-modes"
+  page={6}
+>
+<Summary>
+
+On peut aussi jouer avec la construction de deck de « Faction et deck ». Le deck du joueur reste sans carte Météo (version anglaise), sauf <Symbol id="clear-weather" /> Temps dégagé (notre lecture) ; l’adversaire garde les siennes (notre lecture).
+
+</Summary>
+
+Les joueurs peuvent également jouer en mode Gwent Solo avec les règles de construction de deck standard de Gwent (voir « Faction et deck »). Cependant, les cartes Météo ne peuvent toujours pas être jouées.
+
+_D’après la version anglaise (absent du Livret) : les cartes Météo ne peuvent pas faire partie du deck du joueur._
+
+_Notre lecture (le Livret ne le précise pas) : l’adversaire garde les siennes, et « Temps dégagé » <Symbol id="clear-weather" /> reste permis dans le deck du joueur._
+
+</Block>
+
+<Block id="starter-decks" title="Initiation : les decks préconstruits" page={8}>
+<Summary>
+
+Pour débuter, réunir toutes les cartes à étoile blanche <Symbol id="white-star" /> d’une seule faction : c’est son deck préconstruit. Les cartes Skellige à étoile **noire** vont dans le deck de réserve. Le style de jeu de chaque faction est dans sa Fiche.
+
+</Summary>
+
+Chaque faction dispose d’un deck préconstruit pour commencer, indiqué par une étoile blanche <Symbol id="white-star" /> dans le coin inférieur gauche de chaque carte. Les joueurs peuvent collecter chaque carte à étoile blanche d’une seule faction pour former le deck préconstruit.
+
+Les cartes Skellige avec une étoile noire doivent être utilisées dans le deck de réserve du deck préconstruit.
+
+Les principaux thèmes de chaque faction sont décrits dans leurs Fiches : <Symbol id="monsters" /> Monstres, <Symbol id="nilfgaard" /> Nilfgaard, <Symbol id="northern-realms" /> Royaumes du Nord, <Symbol id="scoiatael" /> Scoia’tael et <Symbol id="skellige" /> Skellige.
+
+</Block>
+
+<Block id="player-components" title="Matériel de chaque joueur" page={2}>
+<Summary>
+
+Chacun prend 2 jetons gemmes, 2 Aides de jeu et 2 jetons de score.
+
+</Summary>
+
+Les joueurs reçoivent également :
+
+- **2 Jetons gemmes**
+- **2 Aides de jeu**
+- **2 Jetons de score**
+
+</Block>
+
+<Block id="board-layout" title="Disposition du plateau" page={3}>
+<Summary>
+
+Chacun a sa moitié du plateau. Au début de la partie, poser ses gemmes (8) et sa Carte Chef face visible (11).
+
+<Figure
+  src={boardLayout}
+  hiddenWith="free-for-all"
+  alt="Le plateau vu de dessus, en deux moitiés, une par joueur. Au centre, les trois lignes de chaque joueur, du milieu vers son bord : combat rapproché (3), combat à distance (4), combat de siège (5), avec un emplacement de Sonnerie de la charge (6) au bout gauche de chaque ligne. À gauche, de haut en bas : la défausse (1) et le deck (2) du joueur du haut, la zone Météo commune (12), puis les aides de jeu (9 et 10) et la Carte Chef (11) du joueur du bas. À droite, de haut en bas : la Carte Chef (11) et les aides de jeu (10 et 9) du joueur du haut, les échelles de score (7) entre les jetons gemmes (8), puis le deck (2) et la défausse (1) du joueur du bas."
+/>
+
+- <Symbol id="discard-pile" /> Défausse (1) et deck (2)
+- Lignes de combat : <Symbol id="melee" /> rapproché (3), <Symbol id="ranged" /> à distance (4), <Symbol id="siege" /> de siège (5), chacune avec sa place de <Symbol id="horn-slot" /> Sonnerie de la charge (6)
+- Échelle de score (7) et gemmes (8)
+- Aides de jeu (9 et 10)
+- <Symbol id="leader-slot" /> Carte Chef (11)
+- <Symbol id="biting-frost" /> Zone Météo (12), **commune** aux deux joueurs
+
+</Summary>
+
+<Figure
+  src={boardLayout}
+  hiddenWith="free-for-all"
+  alt="Le plateau vu de dessus, en deux moitiés, une par joueur. Au centre, les trois lignes de chaque joueur, du milieu vers son bord : combat rapproché (3), combat à distance (4), combat de siège (5), avec un emplacement de Sonnerie de la charge (6) au bout gauche de chaque ligne. À gauche, de haut en bas : la défausse (1) et le deck (2) du joueur du haut, la zone Météo commune (12), puis les aides de jeu (9 et 10) et la Carte Chef (11) du joueur du bas. À droite, de haut en bas : la Carte Chef (11) et les aides de jeu (10 et 9) du joueur du haut, les échelles de score (7) entre les jetons gemmes (8), puis le deck (2) et la défausse (1) du joueur du bas."
+/>
+
+1. <Symbol id="discard-pile" /> Pile de défausse
+2. Deck
+3. <Symbol id="melee" /> Ligne de combat rapproché
+4. <Symbol id="ranged" /> Ligne de combat à distance
+5. <Symbol id="siege" /> Ligne de combat de siège
+6. <Symbol id="horn-slot" /> Sonnerie de la charge
+7. Échelle de score
+8. Jetons gemmes
+9. Aide de jeu 1
+10. Aide de jeu 2
+11. <Symbol id="leader-slot" /> Carte Chef
+12. <Symbol id="biting-frost" /> Carte Météo
+
+Chaque joueur a sa moitié du plateau. La zone Météo (12) est commune aux deux joueurs.
+
+Au début de la partie, chaque joueur place ses jetons gemmes dans leur zone (8), et sa **Carte Chef** face visible dans la sienne (11).
+
+</Block>
+
+<Block
+  id="two-vs-two-board"
+  title="2 VS 2 : plateau partagé"
+  variant="two-vs-two"
+  rulebook="game-modes"
+  page={4}
+>
+<Summary>
+
+Remplace la moitié de plateau, la défausse, les gemmes et la Force totale de chaque joueur. L’équipe partage :
+
+- le même plateau ;
+- une seule pile de défausse <Symbol id="discard-pile" /> ;
+- 2 gemmes au total ;
+- une seule Force totale, à laquelle s’ajoute chaque carte jouée.
+
+</Summary>
+
+Remplace ce qui est propre à chaque joueur (la moitié de plateau, la défausse, les gemmes et la **Force** totale) dans « Matériel de chaque joueur », « Disposition du plateau », « Résolution de la manche » (Tour de jeu) et « Fin de partie » (Fin & décompte).
+
+Au sein de la même équipe :
+
+- **Les joueurs partagent le même plateau.**
+- **Les joueurs ont une pile de défausse** <Symbol id="discard-pile" /> **commune et partagent deux jetons gemmes au total.**
+- **Chaque carte jouée ajoute à la Force totale de l’équipe.**
+
+</Block>
+
+<Block
+  id="solo-leader-cards"
+  title="Gwent Solo : Cartes Chef et gemmes"
+  variant="solo"
+  rulebook="game-modes"
+  page={5}
+>
+<Summary>
+
+Remplace, pour l’adversaire, le choix du Chef et sa pose face visible.
+
+- Choisir son Chef et le poser dans sa zone <Symbol id="leader-slot" />.
+- Mélanger toutes les Cartes Chef de la faction ennemie et les poser en pile, face cachée, dans la zone opposée. Inutile sans l’option Chef (notre lecture).
+- Poser les gemmes comme d’habitude.
+
+</Summary>
+
+Remplace, pour l’adversaire, le choix du **Chef** de « Cartes Chef » (Aperçu) et sa pose face visible de « Disposition du plateau ».
+
+Un **Chef** doit être choisi et placé dans la zone de **Carte Chef** <Symbol id="leader-slot" />.
+
+Toutes les **Cartes Chef** de la faction ennemie sont mélangées en une pile et placées face cachée dans la zone de **Carte Chef** opposée.
+
+Enfin, les jetons gemmes sont placés comme d’habitude.
+
+_Notre lecture (le Livret ne le précise pas) : cette pile est inutile sans l’option Chef (voir « Gwent Solo : option Chef », dans « Tour de jeu »)._
+
+</Block>
+
+<Block id="reserve-deck" title="Deck de réserve" page={5}>
+<Summary>
+
+Certaines cartes en invoquent d’autres ou se transforment en d’autres : <Symbol id="berserker" /> Berserker, <Symbol id="summon-avenger" /> Invocation de vengeur. Ces autres cartes ne commencent **pas** dans le deck : on les garde à part, près de la zone de jeu, jusqu’à ce qu’elles servent.
+
+</Summary>
+
+Certaines cartes, comme le Berserker <Symbol id="berserker" /> de la faction Skellige <Symbol id="skellige" />, ont la capacité de se transformer en d’autres cartes ou d’en invoquer.
+
+Ces autres cartes ne doivent pas commencer dans votre deck, mais doivent plutôt être conservées dans le deck de réserve, près de la zone de jeu, jusqu’à ce qu’elles soient nécessaires.
+
+</Block>
+
+<Block id="first-player" title="Premier joueur" page={6}>
+<Summary>
+
+Lancer une pièce, sauf si un Chef ou une faction en décide autrement : <Symbol id="scoiatael" /> Scoia’tael choisit qui commence.
+
+</Summary>
+
+Lancez une pièce pour décider qui commence la partie. Dans certains cas, les capacités des **Chefs** et des factions peuvent déterminer qui commence la partie.
+
+</Block>
+
+<Block
+  id="free-for-all-start"
+  title="Chacun pour soi : joueurs et premier joueur"
+  variant="free-for-all"
+  rulebook="game-modes"
+  page={3}
+>
+<Summary>
+
+Remplace les jetons de chaque joueur et le lancer de pièce. De 3 à 5 joueurs, avec les règles standard sauf ce que disent les Blocs « Chacun pour soi ».
+
+- Premier joueur au hasard.
+- Pas de plateau, points notés sur papier (version anglaise).
+- Pas de jetons gemmes (notre lecture).
+
+</Summary>
+
+Remplace les jetons de « Matériel de chaque joueur » et le lancer de pièce de « Premier joueur ».
+
+De trois à cinq joueurs peuvent jouer en mode Chacun pour soi en même temps ! Les règles standard s’appliquent dans la plupart des cas, mais quelques modifications sont nécessaires pour s’adapter aux adversaires supplémentaires.
+
+Les joueurs déterminent aléatoirement qui commence la partie.
+
+_D’après la version anglaise (absent du Livret) : ce mode se joue sans le plateau, et les points se notent sur papier._
+
+_Notre lecture (le Livret ne le précise pas) : les jetons gemmes ne servent pas non plus._
+
+</Block>
+
+<Block id="starting-hand" title="Main de départ" page={6}>
+<Summary>
+
+1. Mélanger son deck et piocher **10 cartes**.
+2. Si on veut, défausser jusqu’à **2 cartes** et en piocher autant, une par une si on préfère.
+3. Une fois toutes ces cartes piochées (version anglaise), remélanger les cartes défaussées dans le deck.
+
+Cette main sert pour **toute la partie** : on ne repioche pas entre les manches, sauf capacité.
+
+</Summary>
+
+1. Chaque joueur mélange son deck et pioche 10 cartes.
+2. Ensuite, les deux joueurs peuvent, sans obligation, défausser jusqu’à deux cartes de leur main et piocher autant de cartes de leur deck. Ils peuvent le faire une carte à la fois.
+3. Les cartes défaussées sont ensuite mélangées dans le deck.
+
+_Corrigé : le Livret imprime « Ils doivent le faire une carte à la fois ». La version anglaise dit « peuvent »._
+
+_D’après la version anglaise (absent du Livret) : on remélange les cartes défaussées après avoir pioché toutes les cartes de remplacement._
+
+Ces 10 cartes constituent la main du joueur pour le reste de la partie.
+
+> **Astuce utile**
+>
+> Normalement, les joueurs ne piochent de nouvelles cartes qu’une seule fois, au début de la partie. Certaines capacités permettent de piocher des cartes supplémentaires, mais la plupart du temps, les joueurs doivent répartir leur main de départ sur les deux ou trois manches. Choisissez judicieusement le moment de jouer une carte et rappelez-vous que passer son tour est parfois la meilleure stratégie.
+
+</Block>
+
+<Block
+  id="solo-first-player"
+  title="Gwent Solo : premier joueur et main de départ"
+  variant="solo"
+  rulebook="game-modes"
+  page={5}
+>
+<Summary>
+
+Remplace « Premier joueur » et, pour l’adversaire, « Main de départ ».
+
+- L’adversaire joue toujours le premier tour d’une manche. Exception : avec <Symbol id="scoiatael" /> Scoia’tael, le joueur commence la première manche et celle qui suit chacune de ses victoires.
+- Le joueur pioche sa main de départ comme d’habitude ; l’adversaire n’a pas de main.
+
+</Summary>
+
+Remplace « Premier joueur » et, pour l’adversaire, « Main de départ ».
+
+L’adversaire joue toujours le premier tour d’une manche (voir « Gwent Solo : tour de l’adversaire », dans « Tour de jeu »). Si le joueur contrôle <Symbol id="scoiatael" /> Scoia’tael, voir « Gwent Solo : capacités des factions », dans la même Section.
+
+La partie commence avec le joueur qui pioche sa main de départ comme d’habitude. L’adversaire n’a pas de main.
+
+</Block>

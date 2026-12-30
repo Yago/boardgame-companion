@@ -1,0 +1,31 @@
+{
+  "name": "@games/gwent",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "check": "game-kit check",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run"
+  },
+  "exports": {
+    ".": "./game.ts"
+  },
+  "dependencies": {
+    "@workspace/game-kit": "workspace:*",
+    "@workspace/ui": "workspace:*",
+    "cn": "^0.5.2"
+  },
+  "devDependencies": {
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^24",
+    "@types/react": "^19.3.4",
+    "typescript": "~6.0.2",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "@mdx-js/react": "^3.1.1",
+    "react": "^19.3.1"
+  }
+}

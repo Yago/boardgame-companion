@@ -1,0 +1,150 @@
+- id: agile
+  image: agile.webp
+  name: Agilité
+  page: 9
+  summary: >-
+    Posez cette unité, au choix, sur votre ligne de combat rapproché <Symbol
+    id="melee" /> ou de combat à distance <Symbol id="ranged" />. Une fois
+    posée, elle ne peut plus être déplacée.
+  details: |-
+    Placez la carte soit sur la rangée de combat rapproché <Symbol id="melee" />, soit sur celle de combat à distance <Symbol id="ranged" />. Une fois posée, elle ne peut plus être déplacée.
+
+    Sur la carte que montre le Livret, la position est l'icône <Symbol id="melee-or-ranged" />, qui réunit les deux lignes.
+- id: commanders-horn-ability
+  image: commanders-horn-ability.webp
+  name: Sonnerie de la charge (capacité)
+  page: 9
+  summary: >-
+    Tant que cette unité est en jeu, la Force des autres Unités de sa rangée est
+    doublée, sauf celle des Héros. Sans effet si une carte Sonnerie de la charge
+    <Symbol id="commanders-horn-card" /> s'y trouve déjà.
+  details: |-
+    Double la **Force** de toutes les autres **Cartes Unité** sur cette rangée, à moins qu'une carte Sonnerie de la charge <Symbol id="commanders-horn-card" /> s'y trouve déjà.
+
+    Les **Héros** <Symbol id="hero-strength" /> ne sont pas affectés.
+
+    L'effet reste actif tant que la carte est sur le champ de bataille.
+
+    Si une **Carte Unité** est affectée par plusieurs effets en même temps, calculez d'abord la carte Météo, puis le Lien étroit <Symbol id="tight-bond" />, puis le Moral regonflé <Symbol id="morale-boost" />, et enfin la Sonnerie de la charge.
+- id: medic
+  image: medic.webp
+  name: Médecin
+  page: 9
+  summary: >-
+    Quand vous posez cette unité, choisissez une Carte Unité dans la pile de
+    défausse, sauf un Héros, et jouez-la immédiatement.
+  details: |-
+    Choisissez une **Carte Unité** dans la pile de défausse, à l'exclusion des **Héros** <Symbol id="hero-strength" />, et jouez-la immédiatement.
+
+    _D'après la version anglaise (absent du Livret) : c'est la pile de défausse du joueur qui pose le Médecin._
+- id: morale-boost
+  image: morale-boost.webp
+  name: Moral regonflé
+  page: 9
+  summary: >-
+    Tant que cette unité est en jeu, les autres Unités de sa rangée gagnent 1 de
+    Force, sauf les Héros.
+  details: |-
+    Ajoutez 1 de **Force** à toutes les **Unités** de sa rangée, excluant elle-même.
+
+    Les **Héros** <Symbol id="hero-strength" /> ne sont pas affectés.
+
+    L'effet reste actif tant que la carte est sur le champ de bataille.
+
+    Si une **Carte Unité** est affectée par plusieurs effets en même temps, calculez d'abord la carte Météo, puis le Lien étroit <Symbol id="tight-bond" />, puis le Moral regonflé, et enfin la Sonnerie de la charge.
+- id: muster
+  image: muster.webp
+  name: Rassemblement
+  page: 9
+  summary: >-
+    Quand vous posez cette unité, cherchez dans votre deck et dans votre main
+    toutes les cartes spécifiées et jouez-les immédiatement. Mélangez ensuite
+    votre deck.
+  details: |-
+    Trouvez dans votre deck et dans votre main toutes les cartes spécifiées et jouez-les immédiatement, puis mélangez votre deck.
+- id: tight-bond
+  image: tight-bond.webp
+  name: Lien étroit
+  page: 10
+  summary: >-
+    Tant que cette unité est en jeu, sa Force est multipliée par le nombre
+    d'alliés du même nom. Trois cartes de Force 4 valent ainsi 12 chacune.
+  details: |-
+    Multiplie la **Force** de cette unité par le nombre d'alliés du même nom.
+
+    Exemple : si trois **Cartes Unité** ayant « Lien étroit », avec une **Force** imprimée de 4, sont en jeu, leur **Force** est multipliée par trois, ce qui donne 12 de **Force** chacune.
+
+    L'effet reste actif tant que la carte est sur le champ de bataille.
+
+    Si une **Carte Unité** est affectée par plusieurs effets en même temps, calculez d'abord la carte Météo, puis le Lien étroit, puis le Moral regonflé <Symbol id="morale-boost" />, et enfin la Sonnerie de la charge.
+- id: scorch-row
+  image: scorch-row.webp
+  name: Incinération (rangée)
+  page: 10
+  summary: >-
+    Quand vous posez cette unité, si la rangée adverse opposée a une Force
+    totale de 10 ou plus, ses Unités les plus fortes vont à la défausse. Les
+    Héros sont épargnés.
+  details: |-
+    Si l'adversaire a une **Force** totale de 10 ou plus sur la rangée opposée à cette carte, les **Cartes Unité** avec la plus haute **Force**, à l'exclusion des **Héros** <Symbol id="hero-strength" />, sont envoyées dans la pile de défausse.
+
+    La **Carte Spéciale** Incinération <Symbol id="scorch-card" />, au crâne sans cornes, touche tout le champ de bataille.
+
+    _Notre lecture (le Livret ne le précise pas) : la **Force** des **Héros** compte dans ce total de 10, mais ils ne sont pas défaussés._
+- id: spy
+  image: spy.webp
+  name: Espion
+  page: 10
+  summary: >-
+    Posez cette unité du côté de l'adversaire : sa Force compte pour lui.
+    Piochez ensuite deux cartes de votre deck.
+  details: |-
+    Jouez cette carte sur le champ de bataille de l'adversaire, sa **Force** comptant pour le total de l'adversaire, et piochez deux cartes du deck.
+
+    Comme toute carte qui quitte le champ de bataille, un Espion va dans la pile de défausse <Symbol id="discard-pile" /> de son contrôleur.
+
+    _D'après la version anglaise (absent du Livret) : un Espion va dans la défausse du joueur chez qui il est posé._
+- id: summon-avenger
+  image: summon-avenger.webp
+  name: Invocation de vengeur
+  page: 10
+  summary: >-
+    Quand cette unité est défaussée du champ de bataille, même à la fin d'une
+    manche, remplacez-la par la carte correspondante de votre deck de réserve.
+  details: |-
+    Lorsque cette carte est défaussée du champ de bataille, y compris à la fin d'une manche, elle est remplacée par la carte correspondante du deck de réserve.
+
+    _Carte d'Aide (absent du Livret) : trouvez la carte spécifiée dans votre deck de réserve et jouez-la immédiatement._
+
+    _D'après la version anglaise (absent du Livret) :_
+
+    - _« Kambi » amène « Hemdall », un Héros de Force 11 en combat rapproché <Symbol id="melee" />, limité à un en jeu par joueur ;_
+    - _« Cow » amène « Bovine Defence Force », de Force 8 en combat rapproché, qu'un Médecin <Symbol id="medic" /> ne peut pas ramener._
+- id: berserker
+  image: berserker.webp
+  name: Berserker
+  page: 10
+  summary: >-
+    Quand l'effet Mardrome <Symbol id="mardrome-card" /> agit sur sa ligne,
+    jouez à la place de cette unité la carte spécifiée de votre deck de réserve.
+    Le Berserker est retiré du jeu, pas défaussé.
+  details: |-
+    La transformation est déclenchée par l'effet Mardrome sur la ligne du Berserker, que ce soit celui de la **Carte Spéciale** <Symbol id="mardrome-card" /> ou celui de la capacité d'une unité <Symbol id="mardrome-ability" />.
+
+    La carte spécifiée est jouée depuis le deck de réserve, tandis que le « Berserker » est retiré du jeu entièrement, et non envoyé dans la pile de défausse.
+
+    _D'après la version anglaise (absent du Livret) :_
+
+    - _« Berserker » devient « Transformed Vildkaarl », de Force 14 en combat rapproché <Symbol id="melee" />, avec Moral regonflé <Symbol id="morale-boost" /> ;_
+    - _« Young Berserker » devient « Transformed Young Vildkaarl », de Force 8 en combat à distance <Symbol id="ranged" />, avec Lien étroit <Symbol id="tight-bond" />._
+- id: mardrome-ability
+  image: mardrome-ability.webp
+  name: Mardrome (capacité)
+  page: 10
+  summary: >-
+    Tant que cette unité est en jeu, elle transforme toutes les cartes Berserker
+    <Symbol id="berserker" /> de sa ligne.
+  details: |-
+    Déclenche la transformation de toutes les cartes « Berserker » <Symbol id="berserker" /> sur sa ligne.
+
+    L'effet reste actif tant que la carte est sur le champ de bataille.

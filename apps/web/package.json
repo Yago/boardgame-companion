@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@games/7-wonders-duel": "workspace:*",
+    "@games/gwent": "workspace:*",
     "@mdx-js/react": "^3.1.1",
     "@tanstack/react-router": "^1.171.0",
     "@workspace/game-kit": "workspace:*",
